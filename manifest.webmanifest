@@ -1,7 +1,7 @@
 {
   "name": "Akshara: learn Indian scripts",
   "short_name": "Akshara",
-  "description": "Learn and compare Tamil, Malayalam, Kannada, Telugu and Devanagari (Hindi / Sanskrit) letters, combinations and words.",
+  "description": "Learn and compare Tamil, Malayalam, Kannada, Telugu, Hindi, Marathi, Sanskrit and Urdu letters, combinations and words.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

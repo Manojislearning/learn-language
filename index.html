@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Akshara: learn Indian scripts</title>
-<meta name="claude:search" content="A Duolingo-style app for learning and comparing the letters of Tamil, Malayalam, Kannada, Telugu and Devanagari (Hindi and Sanskrit). It has levels from vowels to consonant groups, vowel signs and three-letter words taught letter by letter, a chart lining up every letter by sound, a full table of consonant and vowel combinations, and a mixed mode of look-alike and sound-alike letters, with hearts, XP and a streak.">
+<meta name="claude:search" content="A Duolingo-style app for learning and comparing the letters of Tamil, Malayalam, Kannada, Telugu, Hindi, Marathi, Sanskrit and Urdu. It has levels from vowels to consonant groups, vowel signs and three-letter words taught letter by letter, a chart lining up every letter by sound, a full table of consonant and vowel combinations, and a mixed mode of look-alike and sound-alike letters, with hearts, XP and a streak.">
 <meta name="theme-color" content="#c8102e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Noto+Sans+Tamil:wght@500&family=Noto+Sans+Malayalam:wght@500&family=Noto+Sans+Kannada:wght@500&family=Noto+Sans+Telugu:wght@500&family=Noto+Sans+Devanagari:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Noto+Sans+Tamil:wght@500&family=Noto+Sans+Malayalam:wght@500&family=Noto+Sans+Kannada:wght@500&family=Noto+Sans+Telugu:wght@500&family=Noto+Sans+Devanagari:wght@500&family=Noto+Nastaliq+Urdu:wght@500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: bright, curious, a classroom wall chart come alive
-   IDEA: the akshara chart printed in every Indian school, five scripts side by side
+   IDEA: the akshara chart printed in every Indian school, many scripts side by side
    PICTURE: the level path and comparison tables; each script keeps its own colour
    COLOUR and TYPE: jasmine white ground, kumkum red lead, one colour per script; Baloo 2 + Noto Sans per script
    LAYOUT: one narrow column, sticky header with tabs, rows that line up by sound */
@@ -25,7 +25,7 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3p
 .btn{background:var(--red);color:#fff;border:0;border-radius:14px;padding:12px 18px;min-height:48px;font-weight:800;font-size:17px;box-shadow:0 4px 0 var(--redd);width:100%}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--redd)}.btn:disabled{background:var(--line);color:var(--mut);box-shadow:none}
 .wrap{max-width:680px;margin:0 auto;padding:0 12px}.ro{color:var(--mut);font-size:15px}
-.ta{font-family:"Noto Sans Tamil",sans-serif}.ml{font-family:"Noto Sans Malayalam",sans-serif}.kn{font-family:"Noto Sans Kannada",sans-serif}.te{font-family:"Noto Sans Telugu",sans-serif}.hi{font-family:"Noto Sans Devanagari",sans-serif}
+.ta{font-family:"Noto Sans Tamil",sans-serif}.ml{font-family:"Noto Sans Malayalam",sans-serif}.kn{font-family:"Noto Sans Kannada",sans-serif}.te{font-family:"Noto Sans Telugu",sans-serif}.hi,.mr,.sa,.dev{font-family:"Noto Sans Devanagari",sans-serif}.ur{font-family:"Noto Nastaliq Urdu",serif;direction:rtl;unicode-bidi:isolate;line-height:1.9}
 .vs{font-size:14px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:10px 0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -43,7 +43,7 @@ header svg.k{position:absolute;inset:0;width:100%;height:100%;opacity:.2}
 </style>
 <header>
 <svg class="k" aria-hidden="true"><defs><pattern id="kp" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="18" cy="18" r="2.2" fill="#fff"/><path d="M18 6 L30 18 L18 30 L6 18Z" fill="none" stroke="#fff" stroke-width="1.4"/><circle cx="0" cy="0" r="7" fill="none" stroke="#fff" stroke-width="1.2"/><circle cx="36" cy="36" r="7" fill="none" stroke="#fff" stroke-width="1.2"/><circle cx="36" cy="0" r="7" fill="none" stroke="#fff" stroke-width="1.2"/><circle cx="0" cy="36" r="7" fill="none" stroke="#fff" stroke-width="1.2"/></pattern></defs><rect width="100%" height="100%" fill="url(#kp)"/></svg>
-<div class="hd"><h1>Akshara<small><span class="ta">அ</span> <span class="ml">അ</span> <span class="kn">ಅ</span> <span class="te">అ</span> <span class="hi">अ</span> — one sound, five scripts</small></h1><div class="st"><span id="sStreak">0 days</span><span id="sXp">0 XP</span></div></div>
+<div class="hd"><h1>Akshara<small><span class="ta">அ</span> <span class="ml">അ</span> <span class="kn">ಅ</span> <span class="te">అ</span> <span class="hi">अ</span> <span class="ur" style="line-height:1">ا</span> — one sound, many scripts</small></h1><div class="st"><span id="sStreak">0 days</span><span id="sXp">0 XP</span></div></div>
 <div class="tabs"><button data-tab="lv" aria-pressed="true">Levels</button><button data-tab="chart" aria-pressed="false">Chart</button><button data-tab="cmb" aria-pressed="false">Combos</button><button data-tab="mix" aria-pressed="false">Mixed</button><button data-tab="info" aria-pressed="false">Info</button></div>
 </header>
 
@@ -69,6 +69,7 @@ h2.h{font-size:26px;line-height:1.1;margin:8px 0 4px}h3{font-size:20px;margin:20
 .rc b{font-size:17px;display:block}.rc span{font-size:11px;color:var(--mut)}.rc.more b::after{content:" ›";color:var(--red)}
 .cl{border:0;background:none;font-size:clamp(20px,6vw,28px);min-height:56px;padding:0;border-left:1px solid var(--line)}
 .cl:active{background:light-dark(#fff3c4,#3a2f0a)}.cl.no{font-size:16px;color:var(--line);display:grid;place-items:center}
+.cl small.dt{display:block;font-size:10px;color:var(--mut);font-family:"Baloo 2";line-height:1;direction:ltr}.cl.ur{line-height:1.4}
 .cl.gr{position:relative}.cl.gr::after{content:"g";position:absolute;top:2px;right:4px;font-size:10px;color:var(--mut);font-family:"Baloo 2"}
 .sn{display:none}@media(max-width:480px){.fn{display:none}.sn{display:inline}}
 .note{font-size:14px;color:var(--mut);margin:6px 2px 0}
@@ -83,7 +84,7 @@ table.bk td button:active{background:light-dark(#fff3c4,#3a2f0a)}
 .grp .ls{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .grp .ls button{border:2px solid var(--line);background:var(--soft);border-radius:12px;min-width:64px;min-height:64px;padding:2px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
 .grp .ls b{font-size:30px;font-weight:500}.grp .ls span{font-size:12px;color:var(--mut)}
-.fam{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center;margin:12px 0}
+.fam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;margin:12px 0}
 .fam div{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 2px}.fam b{display:block;font-size:30px;font-weight:500}.fam span{font-size:12px;color:var(--mut)}
 #info p{margin:0 0 12px}#info b{color:var(--red)}
 </style>
@@ -96,12 +97,14 @@ table.bk td button:active{background:light-dark(#fff3c4,#3a2f0a)}
 
 <section class="view" id="chart">
 <h2 class="h">Letter chart</h2>
-<p class="ro">Each row is one sound in five scripts. Tap a letter to hear it. Tap a consonant's sound (like <b>ka ›</b>) to see all its vowel forms in every script. Tap a script to hide or show its column.</p>
+<p class="ro">Each row is one sound across six scripts. Hindi, Marathi and Sanskrit share the Devanagari column: a small H, M or S shows letters only some of them use. Tap a letter to hear it. Tap a consonant's sound (like <b>ka ›</b>) to see all its vowel forms in every script. Tap a script to hide or show its column.</p>
 <div class="chips" id="cShow"></div>
 <h3>Vowels</h3><div id="tV"></div>
 <p class="note">— means no separate letter. Devanagari has one e (ए) and one o (ओ). "S" sounds ṝ and ḷ are Sanskrit vowels, also kept in Kannada, Telugu and Malayalam.</p>
 <h3>Consonants</h3><div id="tC"></div>
 <p class="note">Tamil has no kha, ga, gha and the like: க is said ka or ga by position. "g" marks Tamil grantha letters, added for borrowed sounds.</p>
+<h3>Extra sounds (Persian, Arabic, English)</h3><div id="tX"></div>
+<p class="note">Tamil writes f and z with ஃ in front (ஃப, ஃஜ); Kannada adds a dot below (ಫ಼, ಜ಼).</p>
 <h3>Vowel signs (on ka)</h3><div id="tS"></div>
 </section>
 
@@ -116,7 +119,7 @@ table.bk td button:active{background:light-dark(#fff3c4,#3a2f0a)}
 
 <section class="view" id="mix">
 <h2 class="h">Mixed mode</h2>
-<p class="ro">Similar and confusing letters from all five scripts: look-alikes, sound-alikes, and the Kannada–Telugu twins. The mixed lesson throws them all together.</p>
+<p class="ro">Similar and confusing letters from all the scripts: look-alikes, sound-alikes, and the Kannada–Telugu twins. The mixed lesson throws them all together.</p>
 <div style="margin:12px 0"><button class="btn" id="xGo">Play mixed lesson</button></div>
 <div class="lab2">Show look-alikes for</div><div class="chips" id="xSc"></div>
 <div id="xList"></div>
@@ -124,15 +127,16 @@ table.bk td button:active{background:light-dark(#fff3c4,#3a2f0a)}
 
 <section class="view" id="info">
 <h2 class="h">How these scripts relate</h2>
-<div class="fam"><div><b class="ta">க</b><span>Tamil</span></div><div><b class="ml">ക</b><span>Malayalam</span></div><div><b class="kn">ಕ</b><span>Kannada</span></div><div><b class="te">క</b><span>Telugu</span></div><div><b class="hi">क</b><span>Hindi / Sanskrit</span></div></div>
-<p>All five come from the ancient <b>Brahmi</b> script, so they share one <b>order of sounds</b>: vowels, then consonants grouped by mouth position (k, c, ṭ, t, p groups), then y r l v ś ṣ s h. Learn the order once and it works for every script.</p>
-<p><b>Hindi and Sanskrit</b> are two languages written in the same script, <b>Devanagari</b>, with the same letters, so they share one column here. Sanskrit uses a few extra letters (ṝ, ḷ) and says the final "a" of a word (Sanskrit kamala, Hindi kamal).</p>
+<div class="fam"><div><b class="ta">க</b><span>Tamil</span></div><div><b class="ml">ക</b><span>Malayalam</span></div><div><b class="kn">ಕ</b><span>Kannada</span></div><div><b class="te">క</b><span>Telugu</span></div><div><b class="hi">क</b><span>Devanagari: Hindi, Marathi, Sanskrit</span></div><div><b class="ur">ک</b><span>Urdu</span></div></div>
+<p>The first five come from the ancient <b>Brahmi</b> script, so they share one <b>order of sounds</b>: vowels, then consonants grouped by mouth position (k, c, ṭ, t, p groups), then y r l v ś ṣ s h. Learn the order once and it works for every script.</p>
+<p><b>Hindi, Marathi and Sanskrit</b> are three languages written in one script, <b>Devanagari</b>. The letters are the same; the differences are small: <b>Marathi</b> uses ळ (ḷa) and ॲ / ऑ for English sounds, and says च ज as "ts" "dz" before a, o, u. <b>Hindi</b> adds dotted letters for Persian and English sounds (क़ ख़ ग़ ज़ फ़) and ड़ ढ़. <b>Sanskrit</b> keeps the old vowels ॠ ऌ, uses ः (visarga) a lot, and says the final "a" of every word (Sanskrit kamala, Hindi kamal).</p>
+<p><b>Urdu</b> is a different family: it uses the <b>Perso-Arabic</b> script, written <b>right to left</b>. Letters join and change shape, and short vowels are usually not written (قلم is q-l-m, read qalam). Spoken Urdu and Hindi are very close, so most Urdu letters match a Devanagari letter by sound. Urdu also has its own sounds: ق q, خ x, غ ġ, ز z, ف f.</p>
 <p><b>Kannada and Telugu</b> are near-twins: most letters differ only by a small tick or curl on top. Mixed mode drills this.</p>
 <p><b>Malayalam</b> has the full Sanskrit set plus ഴ (ḻa) and റ (ṟa), shared with Tamil. <b>Tamil</b> is the smallest: 12 vowels and 18 consonants.</p>
 <p><b>How to use this app:</b> one level a day. Pick a script you already read under "I know", so every new letter is shown next to one you know. Finish the letter levels, then the word levels teach you three-letter words, one letter at a time.</p>
 <p><b>Install as an app:</b> open the page in Chrome, tap the ⋮ menu, then "Add to Home screen" or "Install app". It works offline after the first visit.</p>
 <div class="vs" data-vs></div>
-<p class="ro">If a speaker button is silent: on Android open Settings → Text-to-speech → Google and install voice data for Tamil, Malayalam, Kannada, Telugu and Hindi. Missing voices fall back to the Hindi voice, which reads the matching letters.</p>
+<p class="ro">If a speaker button is silent: on Android open Settings → Text-to-speech → Google and install voice data for Tamil, Malayalam, Kannada, Telugu, Hindi, Marathi and Urdu. Missing voices fall back to the Hindi voice, which reads the matching letters.</p>
 </section>
 </main>
 
@@ -179,156 +183,202 @@ table.bk td button:active{background:light-dark(#fff3c4,#3a2f0a)}
 
 <script>
 {
-/* ---------- data ---------- */
-const SC=[{id:'ta',n:'Tamil',b:0x0B80,c:'#c8102e'},{id:'ml',n:'Malayalam',b:0x0D00,c:'#1f7a3a'},{id:'kn',n:'Kannada',b:0x0C80,c:'#f2b705',k:1},{id:'te',n:'Telugu',b:0x0C00,c:'#1d5fa8'},{id:'hi',n:'Hindi / Sanskrit',sh:'Dev',b:0x0900,c:'#d4560b'}];
-const SI={};SC.forEach(s=>SI[s.id]=s);
-/* rows: [Unicode offset, sound, English hint, scripts without it, Tamil grantha]; all five scripts share these offsets */
-const VR=[[5,'a','a in "about"'],[6,'ā','a in "father"'],[7,'i','i in "sit"'],[8,'ī','ee in "see"'],[9,'u','u in "put"'],[10,'ū','oo in "moon"'],[11,'ṛ','ri in "rishi"','ta'],[0x60,'ṝ','long ṛ (Sanskrit)','ta'],[12,'ḷ','lri (Sanskrit, rare)','ta'],
-[14,'e','e in "bed"','hi'],[15,'ē','ay in "say"'],[16,'ai','ai in "eye"'],[18,'o','o in "omit"','hi'],[19,'ō','o in "go"'],[20,'au','ow in "cow"'],[2,'aṃ','anusvara: nasal m/n dot','ta'],[3,'aḥ','visarga: soft h breath','ta']];
+/* ---------- languages and scripts ---------- */
+const LG=[{id:'ta',n:'Tamil',sc:'ta',b:0x0B80,c:'#c8102e'},{id:'ml',n:'Malayalam',sc:'ml',b:0x0D00,c:'#1f7a3a'},{id:'kn',n:'Kannada',sc:'kn',b:0x0C80,c:'#f2b705',k:1},{id:'te',n:'Telugu',sc:'te',b:0x0C00,c:'#1d5fa8'},
+{id:'hi',n:'Hindi',sc:'dev',b:0x0900,c:'#d4560b'},{id:'mr',n:'Marathi',sc:'dev',b:0x0900,c:'#9c2a6b'},{id:'sa',n:'Sanskrit',sc:'dev',b:0x0900,c:'#0b6e6e'},{id:'ur',n:'Urdu',sc:'ur',c:'#374151'}];
+const LI={};LG.forEach(l=>LI[l.id]=l);
+const SCR=[{id:'ta',n:'Tamil',c:'#c8102e'},{id:'ml',n:'Malayalam',c:'#1f7a3a'},{id:'kn',n:'Kannada',c:'#f2b705',k:1},{id:'te',n:'Telugu',c:'#1d5fa8'},{id:'dev',n:'Devanagari',sh:'Dev',c:'#d4560b'},{id:'ur',n:'Urdu',c:'#374151'}];
+const SII={};SCR.forEach(s=>SII[s.id]=s);
+const DEV=['hi','mr','sa'];
+const fc=l=>LI[l]?(LI[l].sc==='dev'?'hi':l):(l==='dev'?'hi':l);
+/* rows: [Unicode offset, sound, English hint, languages without it, Tamil grantha]; the Brahmi-family scripts share these offsets */
+const VR=[[5,'a','a in "about"'],[6,'ā','a in "father"'],[7,'i','i in "sit"'],[8,'ī','ee in "see"'],[9,'u','u in "put"'],[10,'ū','oo in "moon"'],[11,'ṛ','ri in "rishi"','ta'],[0x60,'ṝ','long ṛ (Sanskrit)','ta hi mr'],[12,'ḷ','lri (Sanskrit, rare)','ta hi mr'],
+[14,'e','e in "bed"','hi mr sa'],[15,'ē','ay in "say"'],[16,'ai','ai in "eye"'],[18,'o','o in "omit"','hi mr sa'],[19,'ō','o in "go"'],[20,'au','ow in "cow"'],[2,'aṃ','anusvara: nasal m/n dot','ta'],[3,'aḥ','visarga: soft h breath','ta']];
 const CR=[[0x15,'ka','k in "kite"'],[0x16,'kha','k + breath','ta'],[0x17,'ga','g in "go"','ta'],[0x18,'gha','g + breath','ta'],[0x19,'ṅa','ng in "sing"'],
 [0x1A,'ca','ch in "church"'],[0x1B,'cha','ch + breath','ta'],[0x1C,'ja','j in "jam"','',1],[0x1D,'jha','j + breath','ta'],[0x1E,'ña','ny in "canyon"'],
 [0x1F,'ṭa','t in "top", tongue curled'],[0x20,'ṭha','ṭ + breath','ta'],[0x21,'ḍa','d in "dog", tongue curled','ta'],[0x22,'ḍha','ḍ + breath','ta'],[0x23,'ṇa','n, tongue curled'],
-[0x24,'ta','soft t, tongue on teeth'],[0x25,'tha','soft t + breath','ta'],[0x26,'da','th in "the"','ta'],[0x27,'dha','soft d + breath','ta'],[0x28,'na','n in "nut"'],[0x29,'ṉa','n inside words (Tamil)','ml kn te hi'],
+[0x24,'ta','soft t, tongue on teeth'],[0x25,'tha','soft t + breath','ta'],[0x26,'da','th in "the"','ta'],[0x27,'dha','soft d + breath','ta'],[0x28,'na','n in "nut"'],[0x29,'ṉa','n inside words (Tamil)','ml kn te hi mr sa'],
 [0x2A,'pa','p in "pen"'],[0x2B,'pha','p + breath','ta'],[0x2C,'ba','b in "bat"','ta'],[0x2D,'bha','b + breath','ta'],[0x2E,'ma','m in "man"'],
-[0x2F,'ya','y in "yes"'],[0x30,'ra','r in "rat", tapped'],[0x31,'ṟa','strong rolled r','kn te hi'],[0x32,'la','l in "lamp"'],[0x33,'ḷa','l, tongue curled','hi'],[0x34,'ḻa','"zh", tongue curled far back','kn te hi'],[0x35,'va','v in "van"'],
+[0x2F,'ya','y in "yes"'],[0x30,'ra','r in "rat", tapped'],[0x31,'ṟa','strong rolled r','kn te hi mr sa'],[0x32,'la','l in "lamp"'],[0x33,'ḷa','l, tongue curled','hi sa'],[0x34,'ḻa','"zh", tongue curled far back','kn te hi mr sa'],[0x35,'va','v in "van"'],
 [0x36,'śa','sh in "shop"','ta'],[0x37,'ṣa','sh, tongue curled','',1],[0x38,'sa','s in "sun"','',1],[0x39,'ha','h in "hat"','',1]];
-const SR=[[0,'a','no sign: built-in a'],[0x3E,'ā','sign for ā'],[0x3F,'i','sign for i'],[0x40,'ī','sign for ī'],[0x41,'u','sign for u'],[0x42,'ū','sign for ū'],[0x43,'ṛ','sign for ṛ','ta'],[0x46,'e','sign for e','hi'],[0x47,'ē','sign for ē'],[0x48,'ai','sign for ai'],[0x4A,'o','sign for o','hi'],[0x4B,'ō','sign for ō'],[0x4C,'au','sign for au'],[0x4D,'','virama / pulli: no vowel']];
+const SR=[[0,'a','no sign: built-in a'],[0x3E,'ā','sign for ā'],[0x3F,'i','sign for i'],[0x40,'ī','sign for ī'],[0x41,'u','sign for u'],[0x42,'ū','sign for ū'],[0x43,'ṛ','sign for ṛ','ta'],[0x46,'e','sign for e','hi mr sa'],[0x47,'ē','sign for ē'],[0x48,'ai','sign for ai'],[0x4A,'o','sign for o','hi mr sa'],[0x4B,'ō','sign for ō'],[0x4C,'au','sign for au'],[0x4D,'','virama / pulli: no vowel']];
+/* Urdu (Perso-Arabic): letter for each sound; vowels shown with their marks */
+const UV={5:'اَ',6:'آ',7:'اِ',8:'اِی',9:'اُ',10:'اُو',15:'اے',16:'اَے',19:'او',20:'اَو'};
+const UC={0x15:'ک',0x16:'کھ',0x17:'گ',0x18:'گھ',0x1A:'چ',0x1B:'چھ',0x1C:'ج',0x1D:'جھ',0x1F:'ٹ',0x20:'ٹھ',0x21:'ڈ',0x22:'ڈھ',0x24:'ت',0x25:'تھ',0x26:'د',0x27:'دھ',0x28:'ن',0x2A:'پ',0x2B:'پھ',0x2C:'ب',0x2D:'بھ',0x2E:'م',0x2F:'ی',0x30:'ر',0x32:'ل',0x35:'و',0x36:'ش',0x38:'س',0x39:'ہ'};
+const US={0:'',0x3E:'ا',0x3F:'ِ',0x40:'ِی',0x41:'ُ',0x42:'ُو',0x47:'ے',0x48:'َے',0x4B:'و',0x4C:'َو',0x4D:'ْ'};
+const UALT={0x24:'also ط',0x38:'also ص ث',0x39:'also ح'};
+/* extra sounds: explicit letter per language */
+const XR=[
+{id:'ae',k:'xv',r:'æ',h:'a in "bat" (English words)',f:{mr:'ॲ'}},{id:'aw',k:'xv',r:'ô',h:'o in "coffee" (English words)',f:{hi:'ऑ',mr:'ऑ'}},
+{id:'q',k:'xc',r:'qa',h:'q: k from deep in the throat',f:{hi:'क़',ur:'ق'}},{id:'x',k:'xc',r:'xa',h:'kh as in Scottish "loch"',f:{hi:'ख़',ur:'خ'}},{id:'gh',k:'xc',r:'ġa',h:'throaty g, like French r',f:{hi:'ग़',ur:'غ'}},
+{id:'z',k:'xc',r:'za',h:'z in "zoo"',f:{hi:'ज़',ur:'ز',ta:'ஃஜ',kn:'ಜ಼'}},{id:'f',k:'xc',r:'fa',h:'f in "fan"',f:{hi:'फ़',ur:'ف',ta:'ஃப',kn:'ಫ಼'}},{id:'zh',k:'xc',r:'zha',h:'s in "measure"',f:{ur:'ژ'}},
+{id:'rr',k:'xc',r:'ṛa',h:'flapped r (tongue curled, flicked)',f:{hi:'ड़',ur:'ڑ'}},{id:'rrh',k:'xc',r:'ṛha',h:'flapped r + breath',f:{hi:'ढ़',ur:'ڑھ'}},{id:'ain',k:'xc',r:'ʿa',h:'ʿain: throat sound, often silent',f:{ur:'ع'}}];
 const mk=(k,a)=>({k,off:a[0],r:a[1],h:a[2],no:(a[3]||'').split(' ').filter(Boolean),g:!!a[4]});
 const VRS=VR.map(a=>mk('v',a)),CRS=CR.map(a=>mk('c',a)),SRS=SR.map(a=>mk('s',a));
-const has=(row,s)=>!!row&&!row.no.includes(s);
-const ch=(s,o)=>String.fromCharCode(SI[s].b+o);
+const has=(row,l)=>{if(!row)return false;if(l==='dev')return DEV.some(d=>has(row,d));if(row.f)return !!row.f[l];if(l==='ur')return(row.k==='v'?UV:row.k==='c'?UC:US)[row.off]!==undefined;return !row.no.includes(l)};
+const chr=(l,o)=>String.fromCharCode(LI[l].b+o);
 const cons=r=>r.replace(/a$/,'');
-/* an item is any letter we can show in every script */
-const itV=v=>({key:'v'+v.off,r:v.r,h:v.h,g:false,in:s=>has(v,s)?(v.off<4?ch(s,5)+ch(s,v.off):ch(s,v.off)):''});
-const itC=(c,sg)=>{sg=sg||SRS[0];return{key:'c'+c.off+'s'+sg.off,c,sg,r:cons(c.r)+sg.r,h:sg.off?`${c.r} + ${sg.h}`:c.h,g:c.g,in:s=>has(c,s)&&has(sg,s)?ch(s,c.off)+(sg.off?ch(s,sg.off):''):''}};
-const ITV=VRS.map(itV),ITC=CRS.map(c=>itC(c));
-/* three-letter words (three aksharas) per script: word, how it is said, meaning */
+function render(base,signs,l){
+  if(l==='dev'){for(const d of DEV){const t=render(base,signs,d);if(t)return t}return ''}
+  if(base.f)return signs.length?'':base.f[l]||'';
+  if(!has(base,l)||signs.some(g=>!has(g,l)))return '';
+  if(l==='ur'){if(base.k==='v')return signs.length?'':UV[base.off];return UC[base.off]+signs.map(g=>US[g.off]).join('')}
+  if(base.k==='v'&&base.off<4)return chr(l,5)+chr(l,base.off);
+  return chr(l,base.off)+signs.map(g=>chr(l,g.off)).join('');
+}
+const devTags=it=>{const L=DEV.filter(d=>it.in(d));return L.length&&L.length<3?L.map(d=>d[0].toUpperCase()).join(' '):''};
+const itV=v=>({key:'v'+v.off,r:v.r,h:v.h,in:l=>render(v,[],l)});
+const itC=(c,sg)=>{sg=sg||SRS[0];return{key:'c'+c.off+'s'+sg.off,c,sg,r:cons(c.r)+sg.r,h:sg.off?`${c.r} + ${sg.h}`:c.h+(UALT[c.off]?` · Urdu ${UALT[c.off]}`:''),g:c.g,in:l=>render(c,sg.off?[sg]:[],l)}};
+const itX=x=>({key:'x'+x.id,r:x.r,h:x.h,x:1,in:l=>render(x,[],l)});
+const ITV=VRS.map(itV),ITC=CRS.map(c=>itC(c)),ITX=XR.map(itX);
+const byRef=o=>typeof o==='string'?ITX.find(x=>x.key==='x'+o):(o<0x15||o===0x60?ITV.find(x=>x.key==='v'+o):ITC.find(x=>x.c.off===o));
+/* three-letter words per language: word, how it is said, meaning (Urdu adds a Devanagari spelling for the voice) */
 const W={
 ta:[['கடல்','kaḍal','sea'],['மரம்','maram','tree'],['பழம்','paḻam','fruit'],['படம்','paḍam','picture / film'],['பணம்','paṇam','money'],['கதவு','kadavu','door'],['குதிரை','kudirai','horse'],['பறவை','paṟavai','bird'],['தமிழ்','tamiḻ','Tamil'],['அம்மா','ammā','mother']],
 ml:[['കടൽ','kaḍal','sea'],['മകൻ','makan','son'],['കതക്','katak','door'],['കവിത','kavita','poem'],['കുതിര','kutira','horse'],['പറവ','paṟava','bird'],['കസേര','kasēra','chair'],['താമര','tāmara','lotus'],['നഗരം','nagaram','city'],['പവിഴം','paviḻam','coral']],
 kn:[['ಕಮಲ','kamala','lotus'],['ನಗರ','nagara','city'],['ಕುದುರೆ','kudure','horse'],['ಹುಡುಗ','huḍuga','boy'],['ಮಗಳು','magaḷu','daughter'],['ಬಾಗಿಲು','bāgilu','door'],['ಕವಿತೆ','kavite','poem'],['ಸಮಯ','samaya','time'],['ಕಾಗದ','kāgada','paper'],['ಹಸಿರು','hasiru','green']],
 te:[['కమలం','kamalam','lotus'],['నగరం','nagaram','city'],['పడవ','paḍava','boat'],['సమయం','samayam','time'],['కాగితం','kāgitam','paper'],['తలుపు','talupu','door'],['మనిషి','maniṣi','person'],['అడవి','aḍavi','forest'],['జీవితం','jīvitam','life'],['కోడలు','kōḍalu','daughter-in-law']],
-hi:[['कमल','kamal','lotus'],['नगर','nagar','city'],['कलम','kalam','pen'],['मकान','makān','house'],['बादल','bādal','cloud'],['गमला','gamlā','flowerpot'],['जहाज','jahāj','ship'],['बकरी','bakrī','goat'],['किताब','kitāb','book'],['समय','samay','time']]};
+hi:[['कमल','kamal','lotus'],['नगर','nagar','city'],['कलम','kalam','pen'],['मकान','makān','house'],['बादल','bādal','cloud'],['गमला','gamlā','flowerpot'],['जहाज','jahāj','ship'],['बकरी','bakrī','goat'],['किताब','kitāb','book'],['समय','samay','time']],
+mr:[['कमळ','kamaḷ','lotus'],['बदक','badak','duck'],['कपाट','kapāṭ','cupboard'],['डोंगर','ḍoṅgar','hill'],['पाऊस','pāūs','rain'],['कागद','kāgad','paper'],['सकाळ','sakāḷ','morning'],['आवाज','āvāj','voice'],['बाजार','bājār','market'],['मुलगा','mulgā','boy']],
+sa:[['फलम्','phalam','fruit'],['जलम्','jalam','water'],['वनम्','vanam','forest'],['गृहम्','gṛham','house'],['सुखम्','sukham','happiness'],['दिनम्','dinam','day'],['मुखम्','mukham','face'],['बालकः','bālakaḥ','boy'],['वानरः','vānaraḥ','monkey'],['पवनः','pavanaḥ','wind']],
+ur:[['قلم','qalam','pen','क़लम'],['شہر','shahar','city','शहर'],['صبح','subah','morning','सुबह'],['نمک','namak','salt','नमक'],['سفر','safar','journey','सफ़र'],['بدن','badan','body','बदन'],['قدم','qadam','step','क़दम'],['وقت','vaqt','time','वक़्त'],['کمر','kamar','waist','कमर'],['غزل','ġazal','ghazal (a poem)','ग़ज़ल']]};
+const WNOTE={hi:'In Hindi the last "a" of a word is usually silent: क-म-ल is said kamal.',mr:'Like Hindi, Marathi usually drops the last "a": क-म-ळ is said kamaḷ. ळ is a Marathi letter.',sa:'In Sanskrit every "a" is said, even the last one. ् (virama) stops the vowel: म् = m. ः (visarga) is a soft h breath.',ur:'Urdu is read right to left and usually leaves out short vowels: <span class="ur">ق ل م</span> is read qalam. Tap the letters in reading order (right to left).'};
+/* Urdu letters used in the word list: sound row and name */
+const UL={'ق':['q','qāf'],'ل':[0x32,'lām'],'م':[0x2E,'mīm'],'ش':[0x36,'shīn'],'ہ':[0x39,'choṭī he'],'ر':[0x30,'re'],'ص':[0x38,'svād, an Arabic s'],'ب':[0x2C,'be'],'ح':[0x39,'baṛī he, an Arabic h'],'ن':[0x28,'nūn'],'ک':[0x15,'kāf'],'س':[0x38,'sīn'],'ف':['f','fe'],'د':[0x26,'dāl'],'و':[0x35,'vāo'],'ت':[0x24,'te'],'غ':['gh','ġain'],'ز':['z','ze']};
 const CHIL={0x7A:0x23,0x7B:0x28,0x7C:0x30,0x7D:0x32,0x7E:0x33};
 const isMark=o=>(o>=1&&o<=3)||o===0x3C||(o>=0x3E&&o<=0x4D)||(o>=0x55&&o<=0x57)||o===0x62||o===0x63;
-/* split a word into aksharas and explain each one */
-function aksharas(w,s){const b=SI[s].b,out=[];for(const c of w){const o=c.charCodeAt(0)-b;if(isMark(o)&&out.length)out[out.length-1].push(o);else out.push([o])}
-  return out.map(p=>{const o=p[0],mk2=p.slice(1);let base,parts=[],r='';
-    if(CHIL[o]!==undefined&&s==='ml'){const c=CRS.find(x=>x.off===CHIL[o]);return{key:'w'+o,r:cons(c.r),h:`chillu: ${ch('ml',c.off)} (${c.r}) with no vowel`,g:false,t:String.fromCharCode(b+o),in:x=>x==='ml'?String.fromCharCode(b+o):has(c,x)?ch(x,c.off)+ch(x,0x4D):''}}
-    const v=VRS.find(x=>x.off===o),c=CRS.find(x=>x.off===o);base=v||c;if(!base)return null;
+/* split a word into letters (aksharas) and explain each one */
+function aksharas(w,l){
+  if(l==='ur')return [...w].map(c=>{const[ref,name]=UL[c],it=byRef(ref);return{key:'u'+c,t:c,r:cons(it.r),h:name,in:x=>x==='ur'?c:it.in(x)}});
+  const b=LI[l].b,out=[];for(const c of w){const o=c.charCodeAt(0)-b;if(isMark(o)&&out.length)out[out.length-1].push(o);else out.push([o])}
+  return out.map(p=>{const o=p[0],m=p.slice(1);
+    if(CHIL[o]!==undefined&&l==='ml'){const c=CRS.find(x=>x.off===CHIL[o]),t=String.fromCharCode(b+o);return{key:'w'+o,r:cons(c.r),h:`chillu: ${chr('ml',c.off)} (${c.r}) with no vowel`,t,in:x=>x==='ml'?t:render(c,[SRS[13]],x)}}
+    const v=VRS.find(x=>x.off===o),c=CRS.find(x=>x.off===o),base=v||c;if(!base)return null;
     let vow=c?'a':v.r;const signs=[];
-    mk2.forEach(m=>{const sg=SRS.find(x=>x.off===m&&m);if(sg){signs.push(sg);vow=sg.r}else if(m===2){signs.push({off:2,no:['ta'],h:'anusvara (m)'});vow+='m'}else if(m===3){signs.push({off:3,no:['ta'],h:'visarga (h)'});vow+='ḥ'}});
-    r=c?cons(c.r)+vow:vow;
-    const t=String.fromCharCode(...p.map(x=>b+x));
-    const h=signs.length?`${ch(s,o)} (${base.r}) + ${signs.map(g=>'◌'+ch(s,g.off)+' '+(g.r!==undefined?(g.off===0x4D?'(no vowel)':'('+g.r+')'):g.h)).join(' + ')}`:(c?`${base.r}: ${c.h}`:`vowel ${base.r}`);
-    return{key:'w'+p.join('-'),r,h,g:false,t,in:x=>x===s?t:has(base,x)&&signs.every(g=>has(g,x))?ch(x,o)+signs.map(g=>ch(x,g.off)).join(''):''}}).filter(Boolean)}
+    m.forEach(k=>{const sg=SRS.find(x=>x.off===k&&k);if(sg){signs.push(sg);vow=sg.r}else if(k===2){signs.push({k:'s',off:2,no:['ta'],h:'anusvara (m)'});vow+='m'}else if(k===3){signs.push({k:'s',off:3,no:['ta'],h:'visarga (h)'});vow+='ḥ'}});
+    const t=String.fromCharCode(...p.map(x=>b+x)),r=c?cons(c.r)+vow:vow;
+    const h=signs.length?`${chr(l,o)} (${base.r}) + ${signs.map(g=>'◌'+chr(l,g.off)+' '+(g.r!==undefined?(g.off===0x4D?'(no vowel)':'('+g.r+')'):g.h)).join(' + ')}`:(c?`${base.r}: ${c.h}`:`vowel ${base.r}`);
+    return{key:'w'+p.join('-'),r,h,t,in:x=>x===l?t:(x==='ur'&&signs.some(g=>g.off<4))?'':render(base,signs,x)}}).filter(Boolean)}
 /* levels */
 const LV=[
 {id:'v1',sec:'Letters',name:'Vowels 1',k:'v',offs:[5,6,7,8,9,10]},{id:'v2',name:'Vowels 2',k:'v',offs:[11,0x60,12,14,15,16,18,19,20,2,3]},
 {id:'c1',name:'k-group',k:'c',offs:[0x15,0x16,0x17,0x18,0x19]},{id:'c2',name:'c-group',k:'c',offs:[0x1A,0x1B,0x1C,0x1D,0x1E]},{id:'c3',name:'ṭ-group (curled)',k:'c',offs:[0x1F,0x20,0x21,0x22,0x23]},
 {id:'c4',name:'t-group (teeth)',k:'c',offs:[0x24,0x25,0x26,0x27,0x28,0x29]},{id:'c5',name:'p-group',k:'c',offs:[0x2A,0x2B,0x2C,0x2D,0x2E]},{id:'c6',name:'y r l v',k:'c',offs:[0x2F,0x30,0x31,0x32,0x33,0x34,0x35]},{id:'c7',name:'ś ṣ s h',k:'c',offs:[0x36,0x37,0x38,0x39]},
+{id:'x1',name:'Extra sounds',k:'x'},
 {id:'s1',sec:'Combinations',name:'Signs ā i ī u ū',k:'s',sg:[0x3E,0x3F,0x40,0x41,0x42]},{id:'s2',name:'Signs e ē ai o ō au',k:'s',sg:[0x46,0x47,0x48,0x4A,0x4B,0x4C]},{id:'s3',name:'No-vowel mark & ṛ',k:'s',sg:[0x4D,0x43]},
 {id:'w1',sec:'Words',name:'Words 1',k:'w',ws:[0,1,2,3,4]},{id:'w2',name:'Words 2',k:'w',ws:[5,6,7,8,9]}];
-/* confusing groups: look-alikes per script (offsets) and sound-alikes for all */
+/* confusing groups: look-alikes per language (offsets, or extra-sound ids) and sound-alikes for all */
+const LHI=[[0x18,0x27],[0x2D,0x2E],[0x2C,0x35],[0x25,0x2F],[0x26,0x21],[0x19,0x21]];
 const LOOK={ta:[[0x23,0x29],[0x32,0x33,0x34],[0x2A,0x2F,0x2E],[0x24,0x28],[0x30,0x31]],ml:[[0x28,0x23],[0x32,0x33,0x34],[0x30,0x31],[0x24,0x1F],[14,15],[18,19]],
 kn:[[0x2C,18],[0x2E,0x2F],[0x26,0x27],[0x2C,0x2D],[0x2A,0x2B],[0x21,0x22],[14,15],[18,19]],te:[[0x2C,18],[0x2E,0x2F],[0x26,0x27],[0x2C,0x2D],[0x2A,0x2B],[0x21,0x22],[14,15],[18,19]],
-hi:[[0x18,0x27],[0x2D,0x2E],[0x2C,0x35],[0x25,0x2F],[0x26,0x21],[0x19,0x21]]};
-const SOUND=[['Curled vs teeth t',[0x1F,0x24]],['Curled vs teeth d',[0x21,0x26]],['Three n sounds',[0x23,0x28,0x29]],['Three l sounds',[0x32,0x33,0x34]],['Two r sounds',[0x30,0x31]],['Three s/sh sounds',[0x36,0x37,0x38]],['k with and without breath',[0x15,0x16]],['b with and without breath',[0x2C,0x2D]]];
-const byOff=o=>o<0x15||o===0x60?ITV.find(x=>x.key==='v'+o):ITC.find(x=>x.c.off===o);
+hi:LHI.concat([[0x21,'rr'],[0x1C,'z']]),mr:LHI.concat([[0x32,0x33]]),sa:LHI,ur:[[0x2C,0x2A,0x24,0x1F],[0x1C,0x1A,'x'],[0x26,0x21],[0x30,'rr','z','zh'],[0x38,0x36],['ain','gh']]};
+const SOUND=[['Curled vs teeth t',[0x1F,0x24]],['Curled vs teeth d',[0x21,0x26]],['Three n sounds',[0x23,0x28,0x29]],['Three l sounds',[0x32,0x33,0x34]],['Two r sounds',[0x30,0x31]],['s and sh sounds',[0x36,0x37,0x38]],['k with and without breath',[0x15,0x16]],['b with and without breath',[0x2C,0x2D]],['k, q and x',[0x15,'q','x']],['j and z',[0x1C,'z']]];
 
 /* ---------- state ---------- */
 const K='akshara-v2',$=id=>document.getElementById(id);
-let S={xp:0,streak:0,last:'',show:SC.map(s=>s.id),from:'kn',to:'ta',done:{},bs:'ta',xs:'ta'};
+let S={xp:0,streak:0,last:'',show:SCR.map(s=>s.id),from:'kn',to:'ta',done:{},bs:'ta',xs:'ta'};
 try{const v=JSON.parse(localStorage.getItem(K));if(v)S=Object.assign(S,v)}catch(e){}
+if(!S.show.includes('dev')&&!S.show.includes('ur'))S.show=SCR.map(s=>s.id);if(S.bs==='hi')S.bs='dev';
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const dstr=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* ---------- voice ---------- */
+/* ---------- voice: the language's own voice, else the Hindi voice reading a Devanagari spelling ---------- */
 const HAS='speechSynthesis' in window;const V={};
-function findV(){if(HAS)try{const vs=speechSynthesis.getVoices();SC.forEach(s=>V[s.id]=vs.find(v=>v.lang.toLowerCase().startsWith(s.id))||null)}catch(e){}vstat()}
-function vstat(){const t=!HAS?'Sound: speech is blocked here. Open the page in Chrome to hear letters.':'Voices on this device: '+SC.map(s=>(s.sh||s.n)+(V[s.id]?' ✓':' ✗')).join(', ')+(SC.some(s=>!V[s.id])?(V.hi?'. Missing ones use the Hindi voice (close, not exact).':'. See Info to install voices.'):'.');document.querySelectorAll('[data-vs]').forEach(e=>e.textContent=t)}
-const toDeva=(t,s)=>t.replace(/./g,c=>{let d=c.charCodeAt(0)-SI[s].b;if(d>=0x7A&&d<=0x7E)return String.fromCharCode(0x900+CHIL[d],0x94D);return d>=0&&d<128?String.fromCharCode(0x900+d):c});
-function say(t,s){if(!HAS||!t)return;try{if(!Object.keys(V).length)findV();speechSynthesis.cancel();let u;
-  if(V[s]){u=new SpeechSynthesisUtterance(t);u.voice=V[s];u.lang=V[s].lang}else if(V.hi){u=new SpeechSynthesisUtterance(toDeva(t,s));u.voice=V.hi;u.lang=V.hi.lang}else{u=new SpeechSynthesisUtterance(t);u.lang=s+'-IN'}
+function findV(){if(HAS)try{const vs=speechSynthesis.getVoices();LG.forEach(l=>V[l.id]=vs.find(v=>v.lang.toLowerCase().startsWith(l.id))||null)}catch(e){}vstat()}
+function vstat(){const t=!HAS?'Sound: speech is blocked here. Open the page in Chrome to hear letters.':'Voices on this device: '+LG.map(l=>l.n+(V[l.id]?' ✓':' ✗')).join(', ')+(LG.some(l=>!V[l.id])?(V.hi?'. Missing ones use the Hindi voice (close, not exact).':'. See Info to install voices.'):'.');document.querySelectorAll('[data-vs]').forEach(e=>e.textContent=t)}
+const toDeva=(t,l)=>!LI[l]||!LI[l].b?'':t.replace(/./g,c=>{let d=c.charCodeAt(0)-LI[l].b;if(d>=0x7A&&d<=0x7E)return String.fromCharCode(0x900+CHIL[d],0x94D);return d>=0&&d<128?String.fromCharCode(0x900+d):c});
+function say(t,l,alt){if(!HAS||!t)return;if(l==='dev')l='hi';try{if(!Object.keys(V).length)findV();speechSynthesis.cancel();let u;
+  if(V[l]){u=new SpeechSynthesisUtterance(t);u.voice=V[l];u.lang=V[l].lang}else if(V.hi&&(alt||toDeva(t,l))){u=new SpeechSynthesisUtterance(alt||toDeva(t,l));u.voice=V.hi;u.lang=V.hi.lang}else{u=new SpeechSynthesisUtterance(t);u.lang=l+'-IN'}
   u.rate=.75;speechSynthesis.speak(u)}catch(e){}}
+const altOf=it=>it?(it.in('dev')||''):'';
 try{findV();speechSynthesis.onvoiceschanged=findV}catch(e){vstat()}
 const SPK='<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 const HEART='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.5 2.3 4.5 6 4.5c2.2 0 3.5 1.2 4.2 2.4h3.6c.7-1.2 2-2.4 4.2-2.4 3.7 0 5.6 4 4 7.2C19.5 16.4 12 21 12 21z"/></svg>';
-const tag=s=>`<span class="tag ${SI[s].k?'kc':''}" style="background:${SI[s].c}">${SI[s].n}</span>`;
-const spk=(t,s,cls)=>t?`<button class="spk ${cls||''}" data-say="${esc(t)}" data-s="${s}" aria-label="Play">${SPK}</button>`:'';
-const chipS=(attr,val,dis)=>SC.map(s=>`<button class="chip ${s.k?'kc':''}" style="--c:${s.c}" data-${attr}="${s.id}" aria-pressed="${val===s.id}" ${dis===s.id?'disabled':''}>${s.n}</button>`).join('');
+const nm=l=>(LI[l]||SII[l]).n;
+const tag=l=>{const o=LI[l]||SII[l];return `<span class="tag ${o.k?'kc':''}" style="background:${o.c}">${o.n}</span>`};
+const sa=(t,l,alt)=>`data-say="${esc(t)}" data-s="${l}" data-alt="${esc(alt||'')}"`;
+const spk=(t,l,alt,cls)=>t?`<button class="spk ${cls||''}" ${sa(t,l,alt)} aria-label="Play">${SPK}</button>`:'';
+const chipL=(attr,val,dis)=>LG.map(l=>`<button class="chip ${l.k?'kc':''}" style="--c:${l.c}" data-${attr}="${l.id}" aria-pressed="${val===l.id}" ${dis===l.id?'disabled':''}>${l.n}</button>`).join('');
+const chipS=(attr,val)=>SCR.map(s=>`<button class="chip ${s.k?'kc':''}" style="--c:${s.c}" data-${attr}="${s.id}" aria-pressed="${val===s.id}">${s.n}</button>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b&&!b.closest('#qb .opts')&&!b.closest('.tiles')&&!b.closest('.ansl'))say(b.dataset.say,b.dataset.s,b.dataset.alt)});
 
 /* ---------- levels view ---------- */
 function lvItems(L,T,F){
-  if(L.k==='v'||L.k==='c')return L.offs.map(byOff).filter(x=>x&&x.in(T));
-  if(L.k==='s'){const cs=shuf(CRS.filter(c=>has(c,T)&&has(c,F))).slice(0,3);return L.sg.flatMap(o=>{const sg=SRS.find(x=>x.off===o);return has(sg,T)?[itC(CRS[0],sg)].concat(cs.filter(c=>c.off!==0x15).slice(0,2).map(c=>itC(c,sg))):[]}).filter(x=>x.in(T))}
-  return L.ws.map(i=>W[T][i]).map(([w,r,m])=>({w,r,m,aks:aksharas(w,T)}));
+  if(L.k==='v'||L.k==='c')return L.offs.map(byRef).filter(x=>x&&x.in(T));
+  if(L.k==='x')return ITX.filter(x=>x.in(T));
+  if(L.k==='s'){const cs=shuf(CRS.filter(c=>has(c,T)&&has(c,F)&&c.off!==0x15)).slice(0,2);return L.sg.flatMap(o=>{const sg=SRS.find(x=>x.off===o);return has(sg,T)?[itC(CRS[0],sg)].concat(cs.map(c=>itC(c,sg))):[]}).filter(x=>x.in(T))}
+  return L.ws.map(i=>W[T][i]).map(([w,r,m,dev])=>({w,r,m,dev:dev||(DEV.includes(T)?w:toDeva(w,T)),aks:aksharas(w,T)}));
 }
 function levels(){
   $('sStreak').textContent=S.streak+' day'+(S.streak===1?'':'s');$('sXp').textContent=S.xp+' XP';
-  $('pFrom').innerHTML=chipS('from',S.from,S.to);$('pTo').innerHTML=chipS('to',S.to,S.from);
-  const T=S.to;let h='',nx=LV.find(L=>!S.done[T+L.id]);
+  $('pFrom').innerHTML=chipL('from',S.from,S.to);$('pTo').innerHTML=chipL('to',S.to,S.from);
+  const T=S.to,c=fc(T);let h='',nx=LV.find(L=>!S.done[T+L.id]&&lvItems(L,T,S.from).length);
   LV.forEach(L=>{if(L.sec)h+=(h?'</div>':'')+`<div class="sec">${L.sec}</div><div class="lvl">`;
-    const it=lvItems(L,T,S.from);const g=L.k==='w'?it.slice(0,2).map(x=>x.w).join(' '):(L.k==='s'?it.filter((_,i)=>i%3===0):it).slice(0,5).map(x=>x.in(T)).join(' ');
-    h+=`<button class="lc ${S.done[T+L.id]?'done':''} ${nx===L?'next':''}" data-lv="${L.id}"><b>${L.name}</b><span class="g ${T}">${g}</span><small>${L.k==='w'?'5 three-letter words':it.length+' letters'}</small></button>`});
+    const it=lvItems(L,T,S.from);if(!it.length)return;
+    const g=L.k==='w'?it.slice(0,2).map(x=>x.w).join(' '):(L.k==='s'?it.filter((_,i)=>i%3===0):it).slice(0,5).map(x=>x.in(T)).join(' ');
+    h+=`<button class="lc ${S.done[T+L.id]?'done':''} ${nx===L?'next':''}" data-lv="${L.id}"><b>${L.name}</b><span class="g ${c}">${g}</span><small>${L.k==='w'?'5 three-letter words':it.length+' letters'}</small></button>`});
   $('lvls').innerHTML=h+'</div>';vstat();
 }
 $('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
-  if(b.dataset.from){S.from=b.dataset.from;save();levels()}if(b.dataset.to){S.to=b.dataset.to;S.bs=S.to;S.xs=S.to;save();levels();combos();mixed()}
+  if(b.dataset.from){S.from=b.dataset.from;save();levels()}if(b.dataset.to){S.to=b.dataset.to;S.bs=LI[S.to].sc;S.xs=S.to;save();levels();combos();mixed()}
   if(b.dataset.lv)startLevel(LV.find(L=>L.id===b.dataset.lv))});
 
 /* ---------- chart ---------- */
-function table(rows,make){const cols=SC.filter(s=>S.show.includes(s.id));
+function table(rows,make){const cols=SCR.filter(s=>S.show.includes(s.id));
   return `<div class="tb" style="--n:${cols.length}"><div class="tr"><div class="th">Sound</div>${cols.map(s=>`<div class="th ${s.k?'kc':''}" style="background:${s.c}"><span class="fn">${s.n}</span><span class="sn">${s.sh||s.n.slice(0,3)}</span></div>`).join('')}</div>`+
-  rows.map((r,i)=>`<div class="tr"><button class="rc ${r.more?'more':''}" data-row="${r.more?r.more:''}" data-rs="${esc(make(r,cols[0].id))}" data-s="${cols[0].id}"><b>${r.r}${r.sk?' <small>S</small>':''}</b><span>${r.h}</span></button>${cols.map(s=>{const t=make(r,s.id);return t?`<button class="cl ${s.id} ${r.g&&s.id==='ta'?'gr':''}" data-say="${t}" data-s="${s.id}" aria-label="${s.n} ${r.r}">${t}</button>`:'<div class="cl no">—</div>'}).join('')}</div>`).join('')+'</div>'}
+  rows.map(r=>`<div class="tr"><button class="rc ${r.more?'more':''}" ${r.more?`data-row="${r.more}"`:sa(make(r,cols[0].id),cols[0].id,altOf(r))}><b>${r.r||'(no vowel)'}</b><span>${esc(r.h)}</span></button>${cols.map(s=>{const t=make(r,s.id),tg=s.id==='dev'&&r.in?devTags(r):'';return t?`<button class="cl ${fc(s.id)} ${r.g&&s.id==='ta'?'gr':''}" ${sa(t,s.id==='dev'?(DEV.find(d=>r.in(d))||'hi'):s.id,altOf(r))} aria-label="${s.n} ${r.r}">${t}${tg?`<small class="dt">${tg}</small>`:''}</button>`:'<div class="cl no">—</div>'}).join('')}</div>`).join('')+'</div>'}
 function chart(){
-  $('cShow').innerHTML=SC.map(s=>`<button class="chip ${s.k?'kc':''}" style="--c:${s.c}" data-show="${s.id}" aria-pressed="${S.show.includes(s.id)}">${s.n}</button>`).join('');
-  $('tV').innerHTML=table(ITV.map(x=>Object.assign({},x,{sk:/Sanskrit/.test(x.h)})),(r,s)=>r.in(s));
-  $('tC').innerHTML=table(ITC.map(x=>Object.assign({},x,{r:x.c.r,more:x.c.off})),(r,s)=>r.in(s));
-  $('tS').innerHTML=table(SRS.map(sg=>itC(CRS[0],sg)),(r,s)=>r.in(s));
+  $('cShow').innerHTML=SCR.map(s=>`<button class="chip ${s.k?'kc':''}" style="--c:${s.c}" data-show="${s.id}" aria-pressed="${S.show.includes(s.id)}">${s.n}</button>`).join('');
+  const mk2=(r,s)=>r.in(s);
+  $('tV').innerHTML=table(ITV.concat(ITX.filter(x=>XR.find(y=>'x'+y.id===x.key).k==='xv')),mk2);
+  $('tC').innerHTML=table(ITC.map(x=>Object.assign({},x,{r:x.c.r,more:x.c.off})),mk2);
+  $('tX').innerHTML=table(ITX.filter(x=>XR.find(y=>'x'+y.id===x.key).k==='xc'),mk2);
+  $('tS').innerHTML=table(SRS.map(sg=>itC(CRS[0],sg)),mk2);
 }
 function sheet(off){const c=CRS.find(x=>x.off===off);$('sht').textContent=c.r+' — all vowel forms';
-  $('shb').innerHTML=`<p class="ro">${c.h}</p>`+table(SRS.map(sg=>itC(c,sg)),(r,s)=>r.in(s));
+  $('shb').innerHTML=`<p class="ro">${esc(c.h)}</p>`+table(SRS.map(sg=>itC(c,sg)),(r,s)=>r.in(s));
   $('sh').style.display='flex';document.body.style.overflow='hidden'}
 $('chart').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.show){const s=b.dataset.show;S.show=S.show.includes(s)?S.show.filter(x=>x!==s):SC.map(x=>x.id).filter(x=>x===s||S.show.includes(x));if(!S.show.length)S.show=[s];save();chart()}
-  else if(b.dataset.row)sheet(+b.dataset.row);else if(b.dataset.rs)say(b.dataset.rs,b.dataset.s);else if(b.dataset.say)say(b.dataset.say,b.dataset.s)});
-$('shb').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say,b.dataset.s)});
+  if(b.dataset.show){const s=b.dataset.show;S.show=S.show.includes(s)?S.show.filter(x=>x!==s):SCR.map(x=>x.id).filter(x=>x===s||S.show.includes(x));if(!S.show.length)S.show=[s];save();chart()}
+  else if(b.dataset.row)sheet(+b.dataset.row)});
 $('shx').onclick=()=>{$('sh').style.display='none';document.body.style.overflow=''};
 
 /* ---------- combinations ---------- */
 function combos(){const s=S.bs;$('bSc').innerHTML=chipS('bs',s);
   const sg=SRS.filter(x=>has(x,s)),cs=CRS.filter(x=>has(x,s));
-  $('bTab').innerHTML=`<tr><th class="c0">${esc(SI[s].sh||SI[s].n.slice(0,3))}</th>${sg.map(x=>`<th>${x.off?'◌'+ch(s,x.off):''}<br>${x.off===0x4D?'no vowel':'+'+x.r}</th>`).join('')}</tr>`+
-  cs.map(c=>`<tr><th class="c0 ${s}">${ch(s,c.off)}<br><small>${c.r}</small></th>${sg.map(x=>{const it=itC(c,x);return `<td><button class="${s}" data-b="${c.off}-${x.off}">${it.in(s)}</button></td>`}).join('')}</tr>`).join('');
+  $('bTab').setAttribute('dir',s==='ur'?'rtl':'ltr');
+  $('bTab').innerHTML=`<tr><th class="c0">${esc(SII[s].sh||SII[s].n.slice(0,3))}</th>${sg.map(x=>`<th>${x.off&&s!=='ur'?'◌'+render(CRS[0],[x],s).slice(1):''}<br>${x.off===0x4D?'no vowel':'+'+x.r}</th>`).join('')}</tr>`+
+  cs.map(c=>{const b0=itC(c);return `<tr><th class="c0 ${fc(s)}">${b0.in(s)}<br><small>${c.r}</small></th>${sg.map(x=>`<td><button class="${fc(s)}" data-b="${c.off}-${x.off}">${itC(c,x).in(s)}</button></td>`).join('')}</tr>`}).join('');
 }
 $('cmb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.bs){S.bs=b.dataset.bs;save();combos();$('bDet').textContent='Tap any letter below.'}
-  if(b.dataset.b){const[c,g]=b.dataset.b.split('-').map(Number),it=itC(CRS.find(x=>x.off===c),SRS.find(x=>x.off===g)),s=S.bs;
-    $('bDet').innerHTML=`<span class="${s}" style="font-size:30px">${it.in(s)}</span> = <span class="${s}">${ch(s,c)}</span> (${CRS.find(x=>x.off===c).r})${g?` + <span class="${s}">◌${ch(s,g)}</span> (${g===0x4D?'no vowel':it.sg.r})`:''} → <b>${it.r||cons(it.c.r)}</b>`;say(it.in(s),s)}
-  if(b.id==='bGo'){const s=S.bs,ref=S.from===s?(s==='kn'?'te':'kn'):S.from;const items=shuf(CRS.filter(c=>has(c,s)).flatMap(c=>SRS.filter(g=>has(g,s)).map(g=>itC(c,g)))).slice(0,10);
-    run({T:s,F:ref,learn:items.slice(0,4),Q:shuf(items.map((x,i)=>i%2?{k:'sound',x,a:s}:{k:'same',x,a:s,b:ref}).filter(q=>q.k==='sound'||q.x.in(ref)))
-    .concat([{k:'match',xs:items.slice(0,5).filter(x=>x.in(ref)),a:ref,b:s}]),pool:items,restart:()=>$('bGo').click()})}});
+  if(b.dataset.b){const[c,g]=b.dataset.b.split('-').map(Number),cc=CRS.find(x=>x.off===c),sg=SRS.find(x=>x.off===g),it=itC(cc,sg),s=S.bs,f=fc(s);
+    $('bDet').innerHTML=`<span class="${f}" style="font-size:30px">${it.in(s)}</span> = <span class="${f}">${itC(cc).in(s)}</span> (${cc.r})${g?` + ${g===0x4D?'no vowel':sg.h}`:''} → <b>${it.r||cons(cc.r)}</b>`;say(it.in(s),s==='dev'?'hi':s,altOf(it))}
+  if(b.id==='bGo'){const s=S.bs,l=s==='dev'?'hi':s,ref=S.from===l||fc(S.from)===fc(l)?(l==='kn'?'te':'kn'):S.from;
+    const items=shuf(CRS.filter(c=>has(c,l)).flatMap(c=>SRS.filter(g=>has(g,l)).map(g=>itC(c,g)))).slice(0,10);
+    run({T:l,F:ref,learn:items.slice(0,4),Q:shuf(items.map((x,i)=>i%2?{k:'sound',x,a:l}:{k:'same',x,a:l,b:ref}).filter(q=>q.k==='sound'||q.x.in(ref)))
+      .concat([{k:'match',xs:items.slice(0,5).filter(x=>x.in(ref)),a:ref,b:l}]),pool:items,restart:()=>$('bGo').click()})}});
 
 /* ---------- mixed ---------- */
-function mixed(){const s=S.xs;$('xSc').innerHTML=chipS('xs',s);
-  const grp=(title,offs,sc)=>{const its=offs.map(byOff).filter(x=>x&&x.in(sc));return its.length>1?`<div class="grp"><b>${title}</b><div class="ls">${its.map(x=>`<button data-say="${x.in(sc)}" data-s="${sc}"><b class="${sc}">${x.in(sc)}</b><span>${x.r}</span></button>`).join('')}</div></div>`:''};
-  let h=`<h3>Look-alikes in ${SI[s].n}</h3>`+LOOK[s].map(g=>grp(g.map(o=>byOff(o).r).join(' vs '),g,s)).join('');
-  h+=`<h3>Sound-alikes in ${SI[s].n}</h3>`+SOUND.map(([t,g])=>grp(t,g,s)).join('');
-  h+=`<h3>Kannada – Telugu twins</h3><p class="ro">Same sound, almost the same shape. Kannada first, Telugu second.</p><div class="grp"><div class="ls">${ITC.concat(ITV).filter(x=>x.in('kn')&&x.in('te')).map(x=>`<button data-say="${x.in('kn')}" data-s="kn"><b><span class="kn">${x.in('kn')}</span> <span class="te">${x.in('te')}</span></b><span>${x.r}</span></button>`).join('')}</div></div>`;
+function mixed(){const l=S.xs;$('xSc').innerHTML=chipL('xs',l);const f=fc(l);
+  const grp=(title,refs)=>{const its=refs.map(byRef).filter(x=>x&&x.in(l));return its.length>1?`<div class="grp"><b>${title}</b><div class="ls">${its.map(x=>`<button ${sa(x.in(l),l,altOf(x))}><b class="${f}">${x.in(l)}</b><span>${x.r}</span></button>`).join('')}</div></div>`:''};
+  let h=`<h3>Look-alikes in ${nm(l)}</h3>`+LOOK[l].map(g=>grp(g.map(o=>byRef(o).r).join(' vs '),g)).join('');
+  h+=`<h3>Sound-alikes in ${nm(l)}</h3>`+SOUND.map(([t,g])=>grp(t,g)).join('');
+  h+=`<h3>Kannada – Telugu twins</h3><p class="ro">Same sound, almost the same shape. Kannada first, Telugu second.</p><div class="grp"><div class="ls">${ITC.concat(ITV).filter(x=>x.in('kn')&&x.in('te')).map(x=>`<button ${sa(x.in('kn'),'kn',altOf(x))}><b><span class="kn">${x.in('kn')}</span> <span class="te">${x.in('te')}</span></b><span>${x.r}</span></button>`).join('')}</div></div>`;
+  h+=`<h3>Hindi – Urdu sound pairs</h3><p class="ro">Same sound, completely different script.</p><div class="grp"><div class="ls">${ITC.concat(ITX).filter(x=>x.in('hi')&&x.in('ur')).map(x=>`<button ${sa(x.in('hi'),'hi')}><b><span class="hi">${x.in('hi')}</span> <span class="ur">${x.in('ur')}</span></b><span>${x.r}</span></button>`).join('')}</div></div>`;
   $('xList').innerHTML=h}
 function mixedLesson(){
-  const all=ITV.concat(ITC),Q=[];
-  for(let i=0;i<4;i++){const s=SC[Math.floor(Math.random()*5)].id,g=shuf(LOOK[s])[0].map(byOff).filter(x=>x.in(s));const x=shuf(g)[0];Q.push({k:'conf',x,a:s,grp:g})}
-  for(let i=0;i<2;i++){const[t,o]=shuf(SOUND)[0];const s=shuf(SC.filter(sc=>o.map(byOff).filter(x=>x.in(sc.id)).length>1))[0].id,g=o.map(byOff).filter(x=>x.in(s));Q.push({k:'conf',x:shuf(g)[0],a:s,grp:g})}
-  shuf(all.filter(x=>x.in('kn')&&x.in('te'))).slice(0,3).forEach(x=>Q.push({k:'twin',x,s:Math.random()<.5?'kn':'te'}));
-  shuf(all.filter(x=>x.in('ta')&&x.in('hi'))).slice(0,2).forEach(x=>Q.push({k:'which',x}));
-  shuf(all).slice(0,3).forEach(x=>{const sc=shuf(SC.filter(s=>x.in(s.id)));if(sc.length>1)Q.push({k:'same',x,a:sc[0].id,b:sc[1].id})});
+  const all=ITV.concat(ITC,ITX),Q=[],pickL=()=>LG[Math.floor(Math.random()*LG.length)].id;
+  for(let i=0;i<4;i++){const l=pickL(),g=shuf(LOOK[l])[0].map(byRef).filter(x=>x.in(l));if(g.length>1)Q.push({k:'conf',x:shuf(g)[0],a:l,grp:g})}
+  for(let i=0;i<2;i++){const[,o]=shuf(SOUND)[0];const ls=LG.filter(x=>o.map(byRef).filter(y=>y.in(x.id)).length>1);if(!ls.length)continue;const l=shuf(ls)[0].id,g=o.map(byRef).filter(x=>x.in(l));Q.push({k:'conf',x:shuf(g)[0],a:l,grp:g})}
+  shuf(all.filter(x=>x.in('kn')&&x.in('te'))).slice(0,2).forEach(x=>Q.push({k:'twin',x,s:Math.random()<.5?'kn':'te'}));
+  shuf(all.filter(x=>x.in('ta')&&x.in('dev')&&x.in('ur'))).slice(0,2).forEach(x=>Q.push({k:'which',x}));
+  shuf(all).slice(0,3).forEach(x=>{const ls=shuf(['ta','ml','kn','te','hi','ur'].filter(l=>x.in(l)));if(ls.length>1)Q.push({k:'same',x,a:ls[0],b:ls[1]})});
   run({T:S.to,F:S.from,Q:shuf(Q),pool:all,restart:mixedLesson})}
 $('mix').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.xs){S.xs=b.dataset.xs;save();mixed()}else if(b.dataset.say)say(b.dataset.say,b.dataset.s);else if(b.id==='xGo')mixedLesson()});
+  if(b.dataset.xs){S.xs=b.dataset.xs;save();mixed()}else if(b.id==='xGo')mixedLesson()});
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.tab));scrollTo(0,0);findV()});
 
 /* ---------- lessons ---------- */
@@ -338,7 +388,7 @@ function startLevel(L){
     it.forEach(w=>{Q.push({k:'wmean',w},{k:'wbuild',w})});
     shuf(aks).slice(0,4).forEach(x=>Q.push({k:'sound',x,a:T}));shuf(aks.filter(x=>x.in(F))).slice(0,3).forEach(x=>Q.push({k:'same',x,a:T,b:F}));
     return run({T,F,L,words:it,Q:shuf(Q),pool:aks,restart:()=>startLevel(L)})}
-  const pool=(L.k==='v'?ITV:L.k==='c'?ITC:it).filter(x=>x.in(T));const both=it.filter(x=>x.in(F));
+  const pool=(L.k==='v'?ITV:L.k==='c'?ITC:L.k==='x'?ITX.concat(ITC):it).filter(x=>x.in(T));const both=it.filter(x=>x.in(F));
   both.forEach(x=>Q.push({k:'same',x,a:F,b:T}));shuf(both).slice(0,3).forEach(x=>Q.push({k:'same',x,a:T,b:F}));shuf(it).slice(0,4).forEach(x=>Q.push({k:'sound',x,a:T}));
   Q=shuf(Q).slice(0,L.k==='s'?12:14);if(both.length>=3)Q.splice(Math.floor(Q.length/2),0,{k:'match',xs:shuf(both).slice(0,5),a:F,b:T});
   run({T,F,L,learn:L.k==='s'?it.filter((_,i)=>i%3===0):it,Q,pool,restart:()=>startLevel(L)});
@@ -347,39 +397,39 @@ let R,cur,mode,qi,hp,miss;
 function run(r){R=r;qi=0;hp=5;miss=0;$('ov').style.display='flex';document.body.style.overflow='hidden';if(r.words||r.learn)learn();else show()}
 function hearts(){$('qhp').innerHTML=HEART+hp;$('qbar').style.width=(100*qi/R.Q.length)+'%'}
 function foot(st,fb,fa,lbl,dis){$('qf').className='foot'+(st?' '+st:'');$('fb').textContent=fb;$('fa').innerHTML=fa;$('qgo').textContent=lbl;$('qgo').disabled=!!dis}
-function learn(){mode='learn';hearts();const{T,F}=R;let h='';
-  if(R.words){h=`<div class="lab">Learn these words, one letter at a time</div>`+R.words.map(w=>`<div class="card"><div class="row"><div><div class="big ${T}" style="font-size:44px">${w.w}</div><div><b>${w.r}</b> — ${w.m}</div></div>${spk(w.w,T)}</div><div class="aks">${w.aks.map(a=>`<button class="ak" data-say="${a.t}" data-s="${T}"><b class="${T}">${a.t}</b><i>${a.r}</i><span>${a.h}</span>${a.in(F)?`<span>${SI[F].n}: <span class="${F}" style="font-size:20px;color:var(--ink)">${a.in(F)}</span></span>`:''}</button>`).join('')}</div></div>`).join('')+(T==='hi'?'<p class="ro">In Hindi the last "a" of a word is usually silent: क-म-ल is said kamal. In Sanskrit it is kamala.</p>':'')}
-  else h=`<div class="lab">New in this lesson</div>`+R.learn.map(x=>`<div class="card"><div class="row"><div><span class="big ${T}" style="font-size:44px">${x.in(T)}</span>${x.in(F)?` <span class="ro">${SI[F].n}:</span> <span class="${F}" style="font-size:30px">${x.in(F)}</span>`:''}<div><b>${x.r||'(no vowel)'}</b> — ${esc(x.h)}${x.g&&T==='ta'?' · grantha letter':''}</div></div>${spk(x.in(T),T)}</div></div>`).join('');
+function learn(){mode='learn';hearts();const{T,F}=R,tc=fc(T),ff=fc(F);let h='';
+  if(R.words){h=`<div class="lab">Learn these words, one letter at a time</div>`+(WNOTE[T]?`<p class="ro">${WNOTE[T]}</p>`:'')+R.words.map(w=>`<div class="card"><div class="row"><div><div class="big ${tc}" style="font-size:44px">${w.w}</div><div><b>${w.r}</b> — ${w.m}</div></div>${spk(w.w,T,w.dev)}</div><div class="aks" ${T==='ur'?'dir="rtl"':''}>${w.aks.map(a=>`<button class="ak" ${sa(a.t,T,altOf(a))}><b class="${tc}">${a.t}</b><i>${a.r}</i><span>${esc(a.h)}</span>${a.in(F)?`<span dir="ltr">${nm(F)}: <span class="${ff}" style="font-size:20px;color:var(--ink)">${a.in(F)}</span></span>`:''}</button>`).join('')}</div></div>`).join('')}
+  else h=`<div class="lab">New in this lesson</div>`+R.learn.map(x=>`<div class="card"><div class="row"><div><span class="big ${tc}" style="font-size:44px">${x.in(T)}</span>${x.in(F)?` <span class="ro">${nm(F)}:</span> <span class="${ff}" style="font-size:30px">${x.in(F)}</span>`:''}<div><b>${x.r||'(no vowel)'}</b> — ${esc(x.h)}${x.g&&T==='ta'?' · grantha letter':''}</div></div>${spk(x.in(T),T,altOf(x))}</div></div>`).join('');
   $('qb').innerHTML=h;$('qb').scrollTop=0;foot('','','','Start practice',false)}
 const opts=(x,pool,key,ok)=>{const o=[x];for(const y of shuf(pool)){if(o.length>3)break;if(ok(y)&&!o.some(z=>key(z)===key(y)))o.push(y)}return shuf(o)};
-const prm=(t,s,sub)=>`<div class="prm">${spk(t,s)}<div><div class="big ${s}">${t}</div>${sub||tag(s)}</div></div>`;
+const prm=(t,l,alt,sub)=>`<div class="prm">${spk(t,l,alt)}<div><div class="big ${fc(l)}">${t}</div>${sub||tag(l)}</div></div>`;
+const sayIt=(x,l)=>say(x.in(l),l,altOf(x));
 function show(){
   mode='q';cur={};hearts();const q=R.Q[qi],x=q.x;let h='';
-  if(q.k==='same'){cur.o=opts(x,R.pool,y=>y.in(q.b),y=>!!y.in(q.b));h=`<div class="lab">Find the same letter in ${SI[q.b].n}</div>${prm(x.in(q.a),q.a)}<div class="opts">${cur.o.map((o,j)=>`<button class="op L ${q.b}" data-o="${j}">${o.in(q.b)}</button>`).join('')}</div>`}
-  if(q.k==='sound'){cur.o=opts(x,R.pool,y=>y.r,y=>!!y.in(q.a));h=`<div class="lab">What sound is this ${SI[q.a].n} letter?</div>${prm(x.in(q.a),q.a)}<div class="opts">${cur.o.map((o,j)=>`<button class="op" data-o="${j}"><b>${o.r||'(no vowel)'}</b></button>`).join('')}</div>`}
-  if(q.k==='conf'){cur.o=shuf(q.grp);h=`<div class="lab">Tap the ${SI[q.a].n} letter that says <b>${x.r}</b></div><p class="ro">${esc(x.h)}</p><div class="opts">${cur.o.map((o,j)=>`<button class="op L ${q.a}" data-o="${j}">${o.in(q.a)}</button>`).join('')}</div>`}
-  if(q.k==='twin'){cur.sc=['kn','te'];cur.o=null;h=`<div class="lab">Kannada or Telugu?</div><div class="prm"><div class="big ${q.s}">${x.in(q.s)}</div><div class="ro">sound: ${x.r}</div></div><div class="opts">${cur.sc.map((s,j)=>`<button class="op" data-o="${j}">${SI[s].n}</button>`).join('')}</div>`}
-  if(q.k==='which'){q.s=q.s||shuf(SC.filter(s=>x.in(s.id)))[0].id;cur.sc=shuf([q.s].concat(shuf(SC.map(s=>s.id).filter(s=>s!==q.s)).slice(0,3)));h=`<div class="lab">Which script is this?</div><div class="prm"><div class="big ${q.s}">${x.in(q.s)}</div><div class="ro">sound: ${x.r}</div></div><div class="opts">${cur.sc.map((s,j)=>`<button class="op" data-o="${j}">${SI[s].n}</button>`).join('')}</div>`}
-  if(q.k==='match'){cur.l=shuf(q.xs);cur.r=shuf(q.xs);cur.left=-1;cur.n=0;h=`<div class="lab">Match ${SI[q.a].n} to ${SI[q.b].n}</div><div class="mgrid"><div class="opts">${cur.l.map((o,j)=>`<button class="op L ${q.a}" data-ml="${j}">${o.in(q.a)}</button>`).join('')}</div><div class="opts">${cur.r.map((o,j)=>`<button class="op L ${q.b}" data-mr="${j}">${o.in(q.b)}</button>`).join('')}</div></div>`}
-  if(q.k==='wmean'){const w=q.w;cur.o=opts(w,R.words.concat(W[R.T].map(([w,r,m])=>({w,r,m}))),y=>y.m,()=>true);h=`<div class="lab">What does this word mean?</div>${prm(w.w,R.T,`<div class="ro">${w.r}</div>`)}<div class="opts">${cur.o.map((o,j)=>`<button class="op" data-o="${j}">${o.m}</button>`).join('')}</div>`}
+  if(q.k==='same'){cur.o=opts(x,R.pool,y=>y.in(q.b),y=>!!y.in(q.b));h=`<div class="lab">Find the same letter in ${nm(q.b)}</div>${prm(x.in(q.a),q.a,altOf(x))}<div class="opts">${cur.o.map((o,j)=>`<button class="op L ${fc(q.b)}" data-o="${j}">${o.in(q.b)}</button>`).join('')}</div>`}
+  if(q.k==='sound'){cur.o=opts(x,R.pool,y=>y.r,y=>!!y.in(q.a));h=`<div class="lab">What sound is this ${nm(q.a)} letter?</div>${prm(x.in(q.a),q.a,altOf(x))}<div class="opts">${cur.o.map((o,j)=>`<button class="op" data-o="${j}"><b>${o.r||'(no vowel)'}</b></button>`).join('')}</div>`}
+  if(q.k==='conf'){cur.o=shuf(q.grp);h=`<div class="lab">Tap the ${nm(q.a)} letter that says <b>${x.r}</b></div><p class="ro">${esc(x.h)}</p><div class="opts">${cur.o.map((o,j)=>`<button class="op L ${fc(q.a)}" data-o="${j}">${o.in(q.a)}</button>`).join('')}</div>`}
+  if(q.k==='twin'){cur.sc=['kn','te'];h=`<div class="lab">Kannada or Telugu?</div><div class="prm"><div class="big ${q.s}">${x.in(q.s)}</div><div class="ro">sound: ${x.r}</div></div><div class="opts">${cur.sc.map((s,j)=>`<button class="op" data-o="${j}">${nm(s)}</button>`).join('')}</div>`}
+  if(q.k==='which'){q.s=q.s||shuf(SCR.filter(s=>x.in(s.id)))[0].id;cur.sc=shuf([q.s].concat(shuf(SCR.map(s=>s.id).filter(s=>s!==q.s)).slice(0,3)));h=`<div class="lab">Which script is this?</div><div class="prm"><div class="big ${fc(q.s)}">${x.in(q.s)}</div><div class="ro">sound: ${x.r}</div></div><div class="opts">${cur.sc.map((s,j)=>`<button class="op" data-o="${j}">${nm(s)}${s==='dev'?'<br><small class="ro">Hindi · Marathi · Sanskrit</small>':''}</button>`).join('')}</div>`}
+  if(q.k==='match'){cur.l=shuf(q.xs);cur.r=shuf(q.xs);cur.left=-1;cur.n=0;h=`<div class="lab">Match ${nm(q.a)} to ${nm(q.b)}</div><div class="mgrid"><div class="opts">${cur.l.map((o,j)=>`<button class="op L ${fc(q.a)}" data-ml="${j}">${o.in(q.a)}</button>`).join('')}</div><div class="opts">${cur.r.map((o,j)=>`<button class="op L ${fc(q.b)}" data-mr="${j}">${o.in(q.b)}</button>`).join('')}</div></div>`}
+  if(q.k==='wmean'){const w=q.w;cur.o=opts(w,R.words.concat(W[R.T].map(([w,r,m])=>({w,r,m}))),y=>y.m,()=>true);h=`<div class="lab">What does this word mean?</div>${prm(w.w,R.T,w.dev,`<div class="ro">${w.r}</div>`)}<div class="opts">${cur.o.map((o,j)=>`<button class="op" data-o="${j}">${o.m}</button>`).join('')}</div>`}
   if(q.k==='wbuild'){const w=q.w,ex=shuf(R.pool.filter(a=>!w.aks.some(b=>b.t===a.t))).map(a=>a.t);cur.tiles=shuf(w.aks.map(a=>a.t).concat([...new Set(ex)].slice(0,3)));cur.ans=[];
-    h=`<div class="lab">Build the word for "${w.m}"</div><p class="ro">Tap the 3 letters in order (${w.r})</p><div class="ansl ${R.T}" id="ansl"></div><div class="tiles">${cur.tiles.map((t,j)=>`<button class="tile ${R.T}" data-t="${j}">${t}</button>`).join('')}</div>`}
+    h=`<div class="lab">Build the word for "${w.m}"</div><p class="ro">Tap the ${w.aks.length} letters in reading order${R.T==='ur'?' (right to left)':''} — ${w.r}</p><div class="ansl ${fc(R.T)}" id="ansl" ${R.T==='ur'?'dir="rtl"':''}></div><div class="tiles">${cur.tiles.map((t,j)=>`<button class="tile ${fc(R.T)}" data-t="${j}">${t}</button>`).join('')}</div>`}
   $('qb').innerHTML=h;$('qb').scrollTop=0;foot('','','','Check',true);
-  if(q.k==='same'||q.k==='sound')setTimeout(()=>say(x.in(q.a),q.a),200);
+  if(q.k==='same'||q.k==='sound')setTimeout(()=>sayIt(x,q.a),200);
 }
-const allF=x=>SC.filter(s=>x.in(s.id)).map(s=>`<span class="${s.id}">${x.in(s.id)}</span>`).join(' · ')+`<br><small>${x.r||'(no vowel)'} — ${esc(x.h)}</small>`;
-const wordF=w=>`<span class="${R.T}">${w.w}</span> · ${w.r} — ${w.m}<br><small>${w.aks.map(a=>`${a.t} = ${a.r}`).join(' + ')}</small>`;
-function drawAns(){$('ansl').innerHTML=cur.ans.map((j,p)=>`<button class="tile ${R.T}" data-a="${p}">${cur.tiles[j]}</button>`).join('');document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('used',cur.ans.includes(+b.dataset.t)));$('qgo').disabled=!cur.ans.length}
+const allF=x=>SCR.filter(s=>x.in(s.id)).map(s=>`<span class="${fc(s.id)}">${x.in(s.id)}</span>`).join(' · ')+`<br><small>${x.r||'(no vowel)'} — ${esc(x.h)}</small>`;
+const wordF=w=>`<span class="${fc(R.T)}">${w.w}</span> · ${w.r} — ${w.m}<br><small>${w.aks.map(a=>`${a.t} = ${a.r}`).join(' + ')}</small>`;
+function drawAns(){$('ansl').innerHTML=cur.ans.map((j,p)=>`<button class="tile ${fc(R.T)}" data-a="${p}">${cur.tiles[j]}</button>`).join('');document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('used',cur.ans.includes(+b.dataset.t)));$('qgo').disabled=!cur.ans.length}
 $('qb').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.say)return say(b.dataset.say,b.dataset.s);
   if(mode!=='q'||cur.done)return;const q=R.Q[qi];
-  if(b.dataset.o!==undefined){document.querySelectorAll('.op').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');cur.pick=+b.dataset.o;$('qgo').disabled=false;if(q.k==='same')say(cur.o[cur.pick].in(q.b),q.b);if(q.k==='conf')say(cur.o[cur.pick].in(q.a),q.a)}
-  if(b.dataset.t!==undefined){cur.ans.push(+b.dataset.t);drawAns();say(cur.tiles[+b.dataset.t],R.T)}
+  if(b.dataset.o!==undefined){document.querySelectorAll('.op').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');cur.pick=+b.dataset.o;$('qgo').disabled=false;if(q.k==='same')sayIt(cur.o[cur.pick],q.b);if(q.k==='conf')sayIt(cur.o[cur.pick],q.a)}
+  if(b.dataset.t!==undefined){cur.ans.push(+b.dataset.t);drawAns();const a=R.pool.find(p=>p.t===cur.tiles[+b.dataset.t]);say(cur.tiles[+b.dataset.t],R.T,altOf(a))}
   if(b.dataset.a!==undefined){cur.ans.splice(+b.dataset.a,1);drawAns()}
-  if(b.dataset.ml!==undefined){document.querySelectorAll('[data-ml]').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');cur.left=+b.dataset.ml;say(cur.l[cur.left].in(q.a),q.a)}
+  if(b.dataset.ml!==undefined){document.querySelectorAll('[data-ml]').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');cur.left=+b.dataset.ml;sayIt(cur.l[cur.left],q.a)}
   if(b.dataset.mr!==undefined&&cur.left>-1){const lb=document.querySelector(`[data-ml="${cur.left}"]`),r=cur.r[+b.dataset.mr];
-    if(cur.l[cur.left]===r){lb.className='op L gone';b.className='op L gone';cur.left=-1;say(r.in(q.b),q.b);if(++cur.n===cur.l.length){cur.done=1;qi++;hearts();foot('ok','All matched!','','Continue',false)}}
+    if(cur.l[cur.left]===r){lb.className='op L gone';b.className='op L gone';cur.left=-1;sayIt(r,q.b);if(++cur.n===cur.l.length){cur.done=1;qi++;hearts();foot('ok','All matched!','','Continue',false)}}
     else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),500)}}
 });
 function check(){
@@ -390,9 +440,9 @@ function check(){
   else right=cur.o[cur.pick]===x;
   cur.done=1;
   document.querySelectorAll('.op').forEach((o,j)=>{const ok=q.k==='twin'||q.k==='which'?cur.sc[j]===q.s:q.k==='wmean'?cur.o[j].m===q.w.m:cur.o[j]===x;if(ok)o.classList.add('ok');else if(j===cur.pick)o.classList.add('no')});
-  const extra=q.k==='twin'||q.k==='which'?`This is ${SI[q.s].n}. `:'';
+  const extra=q.k==='twin'||q.k==='which'?`This is ${nm(q.s)}. `:'';
   const fa=q.w?wordF(q.w):extra+allF(x);
-  if(q.w&&right)say(q.w.w,R.T);
+  if(q.w&&right)say(q.w.w,R.T,q.w.dev);
   if(right)foot('ok',['Correct!','Nice!','Super!','Well done!'][Math.floor(Math.random()*4)],fa,'Continue',false);
   else{hp--;miss++;R.Q.push(q);foot('no','Not quite.',fa,hp>0?'Got it':'See result',false)}
   qi++;hearts();
@@ -400,7 +450,7 @@ function check(){
 function finish(){
   mode='done';const won=hp>0;$('qbar').style.width='100%';let gain=0;
   if(won){gain=R.L&&!S.done[R.T+R.L.id]?15:10;if(R.L)S.done[R.T+R.L.id]=1;S.xp+=gain;const t=dstr(new Date()),y=new Date();y.setDate(y.getDate()-1);if(S.last!==t){S.streak=S.last===dstr(y)?S.streak+1:1;S.last=t}save()}
-  $('qb').innerHTML=won?`<div class="end"><div class="big">Excellent!</div><p class="lab"><span class="ta">அருமை</span> · <span class="ml">കൊള്ളാം</span> · <span class="kn">ಚೆನ್ನಾಗಿದೆ</span> · <span class="te">బాగుంది</span> · <span class="hi">बढ़िया</span></p><p>+${gain} XP · ${miss} mistake${miss===1?'':'s'} · streak ${S.streak} day${S.streak===1?'':'s'}</p></div>`:`<div class="end"><div class="big" style="color:var(--red)">Try again</div><p>You ran out of hearts. Look at these letters in the chart, then play again.</p></div>`;
+  $('qb').innerHTML=won?`<div class="end"><div class="big">Excellent!</div><p class="lab"><span class="ta">அருமை</span> · <span class="ml">കൊള്ളാം</span> · <span class="kn">ಚೆನ್ನಾಗಿದೆ</span> · <span class="te">బాగుంది</span> · <span class="hi">बढ़िया · छान · उत्तमम्</span> · <span class="ur">بہت خوب</span></p><p>+${gain} XP · ${miss} mistake${miss===1?'':'s'} · streak ${S.streak} day${S.streak===1?'':'s'}</p></div>`:`<div class="end"><div class="big" style="color:var(--red)">Try again</div><p>You ran out of hearts. Look at these letters in the chart, then play again.</p></div>`;
   foot('','','',won?'Back':'Play again',false);
 }
 $('qgo').onclick=()=>{

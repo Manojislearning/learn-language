@@ -1,16 +1,17 @@
 # Akshara — learn Indian scripts
 
-A Duolingo-style app for learning and comparing the letters of five scripts:
-**Tamil, Malayalam, Kannada, Telugu and Devanagari (Hindi / Sanskrit)**.
+A Duolingo-style app for learning and comparing the letters of eight languages:
+**Tamil, Malayalam, Kannada, Telugu, Hindi, Marathi, Sanskrit and Urdu**.
+Hindi, Marathi and Sanskrit share the Devanagari script; Urdu uses the Perso-Arabic script (right to left).
 
 Live app: https://manojislearning.github.io/learn-language/
 
 ## What's inside
 
 - **Levels**: pick a script you know and one you're learning. Levels go from vowels → consonant groups (k, c, ṭ, t, p, y r l v, ś ṣ s h) → vowel signs → three-letter words, each word taught one letter at a time.
-- **Chart**: every letter lined up by sound across all five scripts. Tap a consonant to see all its vowel forms.
+- **Chart**: every letter lined up by sound across six scripts (Devanagari letters used by only some of Hindi / Marathi / Sanskrit are tagged H, M, S), plus extra sounds like q, x, ġ, z, f. Tap a consonant to see all its vowel forms.
 - **Combos**: the full table of every consonant with every vowel sign, for any script.
-- **Mixed**: look-alike letters, sound-alike letters and the Kannada–Telugu twins, plus a mixed quiz.
+- **Mixed**: look-alike letters, sound-alike letters, Kannada–Telugu twins and Hindi–Urdu sound pairs, plus a mixed quiz.
 - Hearts, XP and a daily streak, saved on your device.
 - Works offline and installs as an app (Chrome → ⋮ → Add to Home screen / Install app).
 
@@ -30,9 +31,9 @@ The app appears at `https://manojislearning.github.io/learn-language/` within a 
 
 ## Adding words
 
-Words live in the `W` object near the top of the script in `index.html`, as `[word, how it is said, meaning]`.
+Words live in the `W` object near the top of the script in `index.html`, as `[word, how it is said, meaning]` (Urdu adds a Devanagari spelling used by the voice).
 Keep them to three letters (aksharas) with no joined consonants so each letter can be taught on its own.
 
 ## Sound
 
-Uses the phone's built-in text-to-speech. Install voices on Android at Settings → Text-to-speech → Google → install voice data (Tamil, Malayalam, Kannada, Telugu, Hindi). Missing voices fall back to the Hindi voice.
+Uses the phone's built-in text-to-speech. Install voices on Android at Settings → Text-to-speech → Google → install voice data (Tamil, Malayalam, Kannada, Telugu, Hindi, Marathi, Urdu). Missing voices fall back to the Hindi voice.
