@@ -8,7 +8,7 @@ Live app: https://manojislearning.github.io/learn-language/
 
 ## What's inside
 
-- **Levels**: pick a script you know and one you're learning. Levels go from vowels → consonant groups (k, c, ṭ, t, p, y r l v, ś ṣ s h) → vowel signs → three-letter words, each word taught one letter at a time.
+- **Levels**: pick a script you know and one you're learning. Levels go from vowels → consonant groups (k, c, ṭ, t, p, y r l v, ś ṣ s h) → vowel signs → 20 picture words per language (4 levels). Each word is shown with a picture, then taught one letter at a time, with a "See in chart" button for every letter.
 - **Chart**: every letter lined up by sound across six scripts (Devanagari letters used by only some of Hindi / Marathi / Sanskrit are tagged H, M, S), plus extra sounds like q, x, ġ, z, f. Tap a consonant to see all its vowel forms.
 - **Combos**: the full table of every consonant with every vowel sign, for any script.
 - **Mixed**: look-alike letters, sound-alike letters, Kannada–Telugu twins and Hindi–Urdu sound pairs, plus a mixed quiz.
@@ -31,8 +31,8 @@ The app appears at `https://manojislearning.github.io/learn-language/` within a 
 
 ## Adding words
 
-Words live in the `W` object near the top of the script in `index.html`, as `[word, how it is said, meaning]` (Urdu adds a Devanagari spelling used by the voice).
-Keep them to three letters (aksharas) with no joined consonants so each letter can be taught on its own.
+Words live in the `W` object near the top of the script in `index.html`, as `[word, how it is said, meaning, picture emoji]` (Urdu adds a Devanagari spelling used by the voice, and an optional list marking letters that act as vowels).
+Keep them short (about three letters) with no joined consonants so each letter can be taught on its own. Five words make one level; add a level in `LV` for each new set of five.
 
 ## Sound
 

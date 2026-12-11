@@ -1,5 +1,5 @@
 // Offline cache for Akshara. Bump VERSION after changing any file so phones get the update.
-const VERSION = 'akshara-v2';
+const VERSION = 'akshara-v3';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
