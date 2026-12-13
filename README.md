@@ -9,6 +9,7 @@ Live app: https://manojislearning.github.io/learn-language/
 ## What's inside
 
 - **Levels**: pick a script you know and one you're learning. Levels go from vowels → consonant groups (k, c, ṭ, t, p, y r l v, ś ṣ s h) → vowel signs → 20 picture words per language (4 levels). Each word is shown with a picture, then taught one letter at a time, with a "See in chart" button for every letter.
+- **Kindergarten**: numbers 1–10, colours, body parts, fruits and family (the usual LKG/UKG themes), in every language, with pictures and letter-by-letter teaching.
 - **Chart**: every letter lined up by sound across six scripts (Devanagari letters used by only some of Hindi / Marathi / Sanskrit are tagged H, M, S), plus extra sounds like q, x, ġ, z, f. Tap a consonant to see all its vowel forms.
 - **Combos**: the full table of every consonant with every vowel sign, for any script.
 - **Mixed**: look-alike letters, sound-alike letters, Kannada–Telugu twins and Hindi–Urdu sound pairs, plus a mixed quiz.

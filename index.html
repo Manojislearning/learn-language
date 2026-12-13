@@ -257,12 +257,67 @@ ur:[['قلم','qalam','pen','🖊️','क़लम'],['شہر','shahar','city',
 ['شمع','shamʿ','candle','🕯️','शमा'],['ہرن','hiran','deer','🦌','हिरन'],['نہر','nahar','canal','🏞️','नहर'],['شجر','shajar','tree','🌳','शजर'],['برف','barf','snow / ice','❄️','बर्फ़'],['شیر','sher','lion','🦁','शेर',[0,'ē',0]],['مور','mor','peacock','🦚','मोर',[0,'ō',0]],['تیر','tīr','arrow','🏹','तीर',[0,'ī',0]],['سیب','seb','apple','🍎','सेब',[0,'ē',0]],['قفل','qufl','lock','🔒','क़ुफ़्ल']]};
 const WNOTE={hi:'In Hindi the last "a" of a word is usually silent: क-म-ल is said kamal.',mr:'Like Hindi, Marathi usually drops the last "a": क-म-ळ is said kamaḷ. ळ is a Marathi letter.',sa:'In Sanskrit every "a" is said, even the last one. ् (virama) stops the vowel: म् = m. ः (visarga) is a soft h breath.',ur:'Urdu is read right to left and usually leaves out short vowels: <span class="ur">ق ل م</span> is read qalam. Tap the letters in reading order (right to left).'};
 /* Urdu letters used in the word list: sound row and name */
-const UL={'ق':['q','qāf'],'ل':[0x32,'lām'],'م':[0x2E,'mīm'],'ش':[0x36,'shīn'],'ہ':[0x39,'choṭī he'],'ر':[0x30,'re'],'ص':[0x38,'svād, an Arabic s'],'ب':[0x2C,'be'],'ح':[0x39,'baṛī he, an Arabic h'],'ن':[0x28,'nūn'],'ک':[0x15,'kāf'],'س':[0x38,'sīn'],'ف':['f','fe'],'د':[0x26,'dāl'],'و':[0x35,'vāo'],'ت':[0x24,'te'],'غ':['gh','ġain'],'ز':['z','ze'],'ع':['ain','ʿain'],'ج':[0x1C,'jīm'],'ی':[0x2F,'choṭī ye']};
+const UL={'ق':['q','qāf'],'ل':[0x32,'lām'],'م':[0x2E,'mīm'],'ش':[0x36,'shīn'],'ہ':[0x39,'choṭī he'],'ر':[0x30,'re'],'ص':[0x38,'svād, an Arabic s'],'ب':[0x2C,'be'],'ح':[0x39,'baṛī he, an Arabic h'],'ن':[0x28,'nūn'],'ک':[0x15,'kāf'],'س':[0x38,'sīn'],'ف':['f','fe'],'د':[0x26,'dāl'],'و':[0x35,'vāo'],'ت':[0x24,'te'],'غ':['gh','ġain'],'ز':['z','ze'],'ع':['ain','ʿain'],'ج':[0x1C,'jīm'],'ی':[0x2F,'choṭī ye'],'ا':['V6','alif'],'آ':['V6','alif madd'],'ے':['V15','baṛī ye'],'ٹ':[0x1F,'ṭe'],'چ':[0x1A,'che'],'پ':[0x2A,'pe'],'گ':[0x17,'gāf'],'ڈ':[0x21,'ḍāl'],'ں':['V2','nūn ghunna: nasal sound'],'ئ':['V7','hamza']};
+/* kindergarten themes (from common Indian LKG/UKG syllabus topics): meaning and picture per item, then each language's word and how it is said (Urdu adds Devanagari for the voice and vowel letters) */
+const KG={
+num:{n:'Numbers',m:['one (1)','two (2)','three (3)','four (4)','five (5)','six (6)','seven (7)','eight (8)','nine (9)','ten (10)'],e:['1️⃣','2️⃣','3️⃣','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣','🔟'],
+ta:[['ஒன்று','oṉṟu'],['இரண்டு','iraṇḍu'],['மூன்று','mūṉṟu'],['நான்கு','nāṉku'],['ஐந்து','aintu'],['ஆறு','āṟu'],['ஏழு','ēḻu'],['எட்டு','eṭṭu'],['ஒன்பது','oṉpatu'],['பத்து','pattu']],
+ml:[['ഒന്ന്','onnŭ'],['രണ്ട്','raṇṭŭ'],['മൂന്ന്','mūnnŭ'],['നാല്','nālŭ'],['അഞ്ച്','añcŭ'],['ആറ്','āṟŭ'],['ഏഴ്','ēḻŭ'],['എട്ട്','eṭṭŭ'],['ഒമ്പത്','ompatŭ'],['പത്ത്','pattŭ']],
+kn:[['ಒಂದು','ondu'],['ಎರಡು','eraḍu'],['ಮೂರು','mūru'],['ನಾಲ್ಕು','nālku'],['ಐದು','aidu'],['ಆರು','āru'],['ಏಳು','ēḷu'],['ಎಂಟು','eṇṭu'],['ಒಂಬತ್ತು','ombattu'],['ಹತ್ತು','hattu']],
+te:[['ఒకటి','okaṭi'],['రెండు','reṇḍu'],['మూడు','mūḍu'],['నాలుగు','nālugu'],['ఐదు','aidu'],['ఆరు','āru'],['ఏడు','ēḍu'],['ఎనిమిది','enimidi'],['తొమ్మిది','tommidi'],['పది','padi']],
+hi:[['एक','ek'],['दो','do'],['तीन','tīn'],['चार','cār'],['पाँच','pā̃c'],['छह','chah'],['सात','sāt'],['आठ','āṭh'],['नौ','nau'],['दस','das']],
+mr:[['एक','ek'],['दोन','don'],['तीन','tīn'],['चार','cār'],['पाच','pāc'],['सहा','sahā'],['सात','sāt'],['आठ','āṭh'],['नऊ','naū'],['दहा','dahā']],
+sa:[['एकम्','ekam'],['द्वे','dve'],['त्रीणि','trīṇi'],['चत्वारि','catvāri'],['पञ्च','pañca'],['षट्','ṣaṭ'],['सप्त','sapta'],['अष्ट','aṣṭa'],['नव','nava'],['दश','daśa']],
+ur:[['ایک','ek','एक',['-','ē',0]],['دو','do','दो',[0,'ō']],['تین','tīn','तीन',[0,'ī',0]],['چار','cār','चार'],['پانچ','pā̃c','पाँच'],['چھ','chah','छह'],['سات','sāt','सात'],['آٹھ','āṭh','आठ'],['نو','nau','नौ',[0,'au']],['دس','das','दस']]},
+col:{n:'Colours',m:['red','yellow','green','blue','black','white'],e:['🔴','🟡','🟢','🔵','⚫','⚪'],
+ta:[['சிவப்பு','sivappu'],['மஞ்சள்','mañjaḷ'],['பச்சை','paccai'],['நீலம்','nīlam'],['கருப்பு','karuppu'],['வெள்ளை','veḷḷai']],
+ml:[['ചുവപ്പ്','cuvappŭ'],['മഞ്ഞ','mañña'],['പച്ച','pacca'],['നീല','nīla'],['കറുപ്പ്','kaṟuppŭ'],['വെള്ള','veḷḷa']],
+kn:[['ಕೆಂಪು','kempu'],['ಹಳದಿ','haḷadi'],['ಹಸಿರು','hasiru'],['ನೀಲಿ','nīli'],['ಕಪ್ಪು','kappu'],['ಬಿಳಿ','biḷi']],
+te:[['ఎరుపు','erupu'],['పసుపు','pasupu'],['ఆకుపచ్చ','ākupacca'],['నీలం','nīlam'],['నలుపు','nalupu'],['తెలుపు','telupu']],
+hi:[['लाल','lāl'],['पीला','pīlā'],['हरा','harā'],['नीला','nīlā'],['काला','kālā'],['सफ़ेद','safed']],
+mr:[['लाल','lāl'],['पिवळा','pivaḷā'],['हिरवा','hirvā'],['निळा','niḷā'],['काळा','kāḷā'],['पांढरा','pāṇḍhrā']],
+sa:[['रक्तः','raktaḥ'],['पीतः','pītaḥ'],['हरितः','haritaḥ'],['नीलः','nīlaḥ'],['कृष्णः','kṛṣṇaḥ'],['श्वेतः','śvetaḥ']],
+ur:[['لال','lāl','लाल'],['پیلا','pīlā','पीला',[0,'ī',0,0]],['ہرا','harā','हरा'],['نیلا','nīlā','नीला',[0,'ī',0,0]],['کالا','kālā','काला'],['سفید','safed','सफ़ेद',[0,0,'ē',0]]]},
+body:{n:'My body',m:['eye','ear','nose','mouth','hand','leg / foot','head','tooth'],e:['👁️','👂','👃','👄','✋','🦶','👤','🦷'],
+ta:[['கண்','kaṇ'],['காது','kādu'],['மூக்கு','mūkku'],['வாய்','vāy'],['கை','kai'],['கால்','kāl'],['தலை','talai'],['பல்','pal']],
+ml:[['കണ്ണ്','kaṇṇŭ'],['ചെവി','cevi'],['മൂക്ക്','mūkkŭ'],['വായ','vāya'],['കൈ','kai'],['കാൽ','kāl'],['തല','tala'],['പല്ല്','pallŭ']],
+kn:[['ಕಣ್ಣು','kaṇṇu'],['ಕಿವಿ','kivi'],['ಮೂಗು','mūgu'],['ಬಾಯಿ','bāyi'],['ಕೈ','kai'],['ಕಾಲು','kālu'],['ತಲೆ','tale'],['ಹಲ್ಲು','hallu']],
+te:[['కన్ను','kannu'],['చెవి','cevi'],['ముక్కు','mukku'],['నోరు','nōru'],['చేయి','cēyi'],['కాలు','kālu'],['తల','tala'],['పన్ను','pannu']],
+hi:[['आँख','ā̃kh'],['कान','kān'],['नाक','nāk'],['मुँह','mũh'],['हाथ','hāth'],['पैर','pair'],['सिर','sir'],['दाँत','dā̃t']],
+mr:[['डोळा','ḍoḷā'],['कान','kān'],['नाक','nāk'],['तोंड','toṇḍ'],['हात','hāt'],['पाय','pāy'],['डोके','ḍoke'],['दात','dāt']],
+sa:[['नेत्रम्','netram'],['कर्णः','karṇaḥ'],['नासिका','nāsikā'],['मुखम्','mukham'],['हस्तः','hastaḥ'],['पादः','pādaḥ'],['शिरः','śiraḥ'],['दन्तः','dantaḥ']],
+ur:[['آنکھ','ā̃kh','आँख'],['کان','kān','कान'],['ناک','nāk','नाक'],['منہ','mũh','मुँह'],['ہاتھ','hāth','हाथ'],['پیر','pair','पैर',[0,'ai',0]],['سر','sir','सिर'],['دانت','dā̃t','दाँत']]},
+fruit:{n:'Fruits',m:['banana','mango','apple','orange','grapes','coconut'],e:['🍌','🥭','🍎','🍊','🍇','🥥'],
+ta:[['வாழைப்பழம்','vāḻaippaḻam'],['மாம்பழம்','māmbaḻam'],['ஆப்பிள்','āppiḷ'],['ஆரஞ்சு','ārañju'],['திராட்சை','tirāṭcai'],['தேங்காய்','tēṅkāy']],
+ml:[['പഴം','paḻam'],['മാങ്ങ','māṅṅa'],['ആപ്പിൾ','āppiḷ'],['ഓറഞ്ച്','ōṟañcŭ'],['മുന്തിരി','muntiri'],['തേങ്ങ','tēṅṅa']],
+kn:[['ಬಾಳೆಹಣ್ಣು','bāḷehaṇṇu'],['ಮಾವಿನಹಣ್ಣು','māvinahaṇṇu'],['ಸೇಬು','sēbu'],['ಕಿತ್ತಳೆ','kittaḷe'],['ದ್ರಾಕ್ಷಿ','drākṣi'],['ತೆಂಗಿನಕಾಯಿ','teṅginakāyi']],
+te:[['అరటిపండు','araṭipaṇḍu'],['మామిడిపండు','māmiḍipaṇḍu'],['ఆపిల్','āpil'],['నారింజ','nāriñja'],['ద్రాక్ష','drākṣa'],['కొబ్బరికాయ','kobbarikāya']],
+hi:[['केला','kelā'],['आम','ām'],['सेब','seb'],['संतरा','santarā'],['अंगूर','aṅgūr'],['नारियल','nāriyal']],
+mr:[['केळ','keḷ'],['आंबा','āmbā'],['सफरचंद','sapharcand'],['संत्रे','santre'],['द्राक्षे','drākṣe'],['नारळ','nāraḷ']],
+sa:[['कदलीफलम्','kadalīphalam'],['आम्रम्','āmram'],['सेवम्','sevam'],['नारङ्गम्','nāraṅgam'],['द्राक्षा','drākṣā'],['नारिकेलम्','nārikelam']],
+ur:[['کیلا','kelā','केला',[0,'ē',0,0]],['آم','ām','आम'],['سیب','seb','सेब',[0,'ē',0]],['سنترہ','santarā','संतरा',[0,0,0,0,'ā']],['انگور','angūr','अंगूर',['a',0,0,'ū',0]],['ناریل','nāriyal','नारियल']]},
+fam:{n:'My family',m:['mother','father','brother','sister','grandmother','grandfather'],e:['👩','👨','👦','👧','👵','👴'],
+ta:[['அம்மா','ammā'],['அப்பா','appā'],['அண்ணா','aṇṇā'],['அக்கா','akkā'],['பாட்டி','pāṭṭi'],['தாத்தா','tāttā']],
+ml:[['അമ്മ','amma'],['അച്ഛൻ','acchan'],['ചേട്ടൻ','cēṭṭan'],['ചേച്ചി','cēcci'],['മുത്തശ്ശി','muttaśśi'],['മുത്തച്ഛൻ','muttacchan']],
+kn:[['ಅಮ್ಮ','amma'],['ಅಪ್ಪ','appa'],['ಅಣ್ಣ','aṇṇa'],['ಅಕ್ಕ','akka'],['ಅಜ್ಜಿ','ajji'],['ಅಜ್ಜ','ajja']],
+te:[['అమ్మ','amma'],['నాన్న','nānna'],['అన్న','anna'],['అక్క','akka'],['అమ్మమ్మ','ammamma'],['తాత','tāta']],
+hi:[['माँ','mā̃'],['पिता','pitā'],['भाई','bhāī'],['बहन','bahan'],['दादी','dādī'],['दादा','dādā']],
+mr:[['आई','āī'],['बाबा','bābā'],['भाऊ','bhāū'],['बहीण','bahīṇ'],['आजी','ājī'],['आजोबा','ājobā']],
+sa:[['माता','mātā'],['पिता','pitā'],['भ्राता','bhrātā'],['भगिनी','bhaginī'],['पितामही','pitāmahī'],['पितामहः','pitāmahaḥ']],
+ur:[['ماں','mā̃','माँ'],['ابو','abbū','अब्बू',['a',0,'ū']],['بھائی','bhāī','भाई',[0,0,'-','ī']],['بہن','bahan','बहन'],['دادی','dādī','दादी',[0,0,0,'ī']],['دادا','dādā','दादा']]}};
+const KGW=(th,T)=>KG[th][T].map((a,i)=>T==='ur'?[a[0],a[1],KG[th].m[i],KG[th].e[i],a[2],a[3]]:[a[0],a[1],KG[th].m[i],KG[th].e[i]]);
+const NUK={0x15:'q',0x16:'x',0x17:'gh',0x1C:'z',0x2B:'f',0x21:'rr',0x22:'rrh'};
+
 const CHIL={0x7A:0x23,0x7B:0x28,0x7C:0x30,0x7D:0x32,0x7E:0x33};
 const isMark=o=>(o>=1&&o<=3)||o===0x3C||(o>=0x3E&&o<=0x4D)||(o>=0x55&&o<=0x57)||o===0x62||o===0x63;
 /* split a word into letters (aksharas) and explain each one */
 function aksharas(w,l,ov){
-  if(l==='ur')return [...w].map((c,i)=>{let[ref,name]=UL[c],it=byRef(ref),r=cons(it.r);const v=ov&&ov[i];if(v){it=ITV.find(x=>x.r===v);r=v;name+=`, here the vowel ${v}`}return{key:'u'+c+(v||''),t:c,r,h:name,item:it,in:x=>x==='ur'?c:it.in(x)}});
+  if(l==='ur'){const units=[];for(const c of w){if(c==='ھ'&&units.length){units[units.length-1].t+=c;units[units.length-1].asp=1}else units.push({t:c})}
+    return units.map((u,i)=>{let[ref,name]=UL[u.t[0]];const isV=typeof ref==='string'&&ref[0]==='V';let it=isV?ITV.find(x=>x.key==='v'+ref.slice(1)):byRef(typeof ref==='number'&&u.asp?ref+1:ref);
+      if(u.asp)name+=' + do-chashmī he (adds breath)';let r=ref==='V2'?'ṃ':isV?it.r:cons(it.r);const v=ov&&ov[i];
+      if(v==='-')return{key:'u'+u.t+'-',t:u.t,r:'',h:name+', silent here (it carries the vowel)',item:null,in:x=>x==='ur'?u.t:''};
+      if(v){it=ITV.find(x=>x.r===v);r=v;name+=`, here the vowel ${v}`}
+      return{key:'u'+u.t+(v||''),t:u.t,r,h:name,item:it,in:x=>x==='ur'?u.t:it.in(x)}})}
   const b=LI[l].b,out=[];for(const c of w){const o=c.charCodeAt(0)-b;if(isMark(o)&&out.length)out[out.length-1].push(o);else out.push([o])}
   return out.map(p=>{const o=p[0],m=p.slice(1);
     if(CHIL[o]!==undefined&&l==='ml'){const c=CRS.find(x=>x.off===CHIL[o]),t=String.fromCharCode(b+o);return{key:'w'+o,item:itC(c,SRS[13]),r:cons(c.r),h:`chillu: ${chr('ml',c.off)} (${c.r}) with no vowel`,t,in:x=>x==='ml'?t:render(c,[SRS[13]],x)}}
@@ -270,6 +325,7 @@ function aksharas(w,l,ov){
     let vow=c?'a':v.r;const signs=[];
     m.forEach(k=>{const sg=SRS.find(x=>x.off===k&&k);if(sg){signs.push(sg);vow=sg.r}else if(k===2){signs.push({k:'s',off:2,no:['ta'],h:'anusvara (m)'});vow+='m'}else if(k===3){signs.push({k:'s',off:3,no:['ta'],h:'visarga (h)'});vow+='ḥ'}});
     const t=String.fromCharCode(...p.map(x=>b+x)),r=c?cons(c.r)+vow:vow;
+    if(m.includes(0x3C)&&NUK[o]){const xi=byRef(NUK[o]);return{key:'w'+p.join('-'),item:xi,r:cons(xi.r)+vow,h:`${chr(l,o)} + dot below (nukta) = ${xi.r}: ${xi.h}`,t,in:x=>x===l?t:(signs.length?'':xi.in(x))}}
     const h=signs.length?`${chr(l,o)} (${base.r}) + ${signs.map(g=>'◌'+chr(l,g.off)+' '+(g.r!==undefined?(g.off===0x4D?'(no vowel)':'('+g.r+')'):g.h)).join(' + ')}`:(c?`${base.r}: ${c.h}`:`vowel ${base.r}`);
     return{key:'w'+p.join('-'),item:c?itC(c,signs.find(g=>SRS.includes(g))||SRS[0]):itV(v),r,h,t,in:x=>x===l?t:(x==='ur'&&signs.some(g=>g.off<4))?'':render(base,signs,x)}}).filter(Boolean)}
 /* levels */
@@ -279,6 +335,7 @@ const LV=[
 {id:'c4',name:'t-group (teeth)',k:'c',offs:[0x24,0x25,0x26,0x27,0x28,0x29]},{id:'c5',name:'p-group',k:'c',offs:[0x2A,0x2B,0x2C,0x2D,0x2E]},{id:'c6',name:'y r l v',k:'c',offs:[0x2F,0x30,0x31,0x32,0x33,0x34,0x35]},{id:'c7',name:'ś ṣ s h',k:'c',offs:[0x36,0x37,0x38,0x39]},
 {id:'x1',name:'Extra sounds',k:'x'},
 {id:'s1',sec:'Combinations',name:'Signs ā i ī u ū',k:'s',sg:[0x3E,0x3F,0x40,0x41,0x42]},{id:'s2',name:'Signs e ē ai o ō au',k:'s',sg:[0x46,0x47,0x48,0x4A,0x4B,0x4C]},{id:'s3',name:'No-vowel mark & ṛ',k:'s',sg:[0x4D,0x43]},
+{id:'k1',sec:'Kindergarten',name:'Numbers 1–5',k:'w',src:'num',ws:[0,1,2,3,4]},{id:'k2',name:'Numbers 6–10',k:'w',src:'num',ws:[5,6,7,8,9]},{id:'k3',name:'Colours',k:'w',src:'col',ws:[0,1,2,3,4,5]},{id:'k4',name:'My body 1',k:'w',src:'body',ws:[0,1,2,3]},{id:'k5',name:'My body 2',k:'w',src:'body',ws:[4,5,6,7]},{id:'k6',name:'Fruits',k:'w',src:'fruit',ws:[0,1,2,3,4,5]},{id:'k7',name:'My family',k:'w',src:'fam',ws:[0,1,2,3,4,5]},
 {id:'w1',sec:'Words with pictures',name:'Words 1',k:'w',ws:[0,1,2,3,4]},{id:'w2',name:'Words 2',k:'w',ws:[5,6,7,8,9]},{id:'w3',name:'Words 3',k:'w',ws:[10,11,12,13,14]},{id:'w4',name:'Words 4',k:'w',ws:[15,16,17,18,19]}];
 /* confusing groups: look-alikes per language (offsets, or extra-sound ids) and sound-alikes for all */
 const LHI=[[0x18,0x27],[0x2D,0x2E],[0x2C,0x35],[0x25,0x2F],[0x26,0x21],[0x19,0x21]];
@@ -322,7 +379,7 @@ function lvItems(L,T,F){
   if(L.k==='v'||L.k==='c')return L.offs.map(byRef).filter(x=>x&&x.in(T));
   if(L.k==='x')return ITX.filter(x=>x.in(T));
   if(L.k==='s'){const cs=shuf(CRS.filter(c=>has(c,T)&&has(c,F)&&c.off!==0x15)).slice(0,2);return L.sg.flatMap(o=>{const sg=SRS.find(x=>x.off===o);return has(sg,T)?[itC(CRS[0],sg)].concat(cs.map(c=>itC(c,sg))):[]}).filter(x=>x.in(T))}
-  return L.ws.map(i=>W[T][i]).map(([w,r,m,e,dev,ov])=>({w,r,m,e,dev:dev||(DEV.includes(T)?w:toDeva(w,T)),aks:aksharas(w,T,ov)}));
+  return L.ws.map(i=>(L.src?KGW(L.src,T):W[T])[i]).map(([w,r,m,e,dev,ov])=>({w,r,m,e,dev:dev||(DEV.includes(T)?w:toDeva(w,T)),aks:aksharas(w,T,ov)}));
 }
 function levels(){
   $('sStreak').textContent=S.streak+' day'+(S.streak===1?'':'s');$('sXp').textContent=S.xp+' XP';
@@ -331,7 +388,7 @@ function levels(){
   LV.forEach(L=>{if(L.sec)h+=(h?'</div>':'')+`<div class="sec">${L.sec}</div><div class="lvl">`;
     const it=lvItems(L,T,S.from);if(!it.length)return;
     const g=L.k==='w'?it.map(x=>x.e).join(''):(L.k==='s'?it.filter((_,i)=>i%3===0):it).slice(0,5).map(x=>x.in(T)).join(' ');
-    h+=`<button class="lc ${S.done[T+L.id]?'done':''} ${nx===L?'next':''}" data-lv="${L.id}"><b>${L.name}</b><span class="g ${c}">${g}</span><small>${L.k==='w'?it.slice(0,2).map(x=>x.w).join(' ')+' …':it.length+' letters'}</small></button>`});
+    h+=`<button class="lc ${S.done[T+L.id]?'done':''} ${nx===L?'next':''}" data-lv="${L.id}"><b>${L.name}</b><span class="g ${c}">${g}</span><small>${L.k==='w'?it.length+' words':it.length+' letters'}</small></button>`});
   $('lvls').innerHTML=h+'</div>';vstat();
 }
 $('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
@@ -400,7 +457,7 @@ function startLevel(L){
   if(L.k==='w'){const aks=it.flatMap(w=>w.aks);
     it.forEach(w=>{Q.push({k:'wpic',w},{k:'wbuild',w})});shuf(it).slice(0,2).forEach(w=>Q.push({k:'wmean',w}));
     shuf(aks).slice(0,3).forEach(x=>Q.push({k:'sound',x,a:T}));shuf(aks.filter(x=>x.in(F))).slice(0,2).forEach(x=>Q.push({k:'same',x,a:T,b:F}));
-    return run({T,F,L,words:it,Q:shuf(Q),pool:aks,restart:()=>startLevel(L)})}
+    return run({T,F,L,words:it,all:(L.src?KGW(L.src,T):W[T]).map(([w,r,m,e])=>({w,r,m,e})),Q:shuf(Q),pool:aks,restart:()=>startLevel(L)})}
   const pool=(L.k==='v'?ITV:L.k==='c'?ITC:L.k==='x'?ITX.concat(ITC):it).filter(x=>x.in(T));const both=it.filter(x=>x.in(F));
   both.forEach(x=>Q.push({k:'same',x,a:F,b:T}));shuf(both).slice(0,3).forEach(x=>Q.push({k:'same',x,a:T,b:F}));shuf(it).slice(0,4).forEach(x=>Q.push({k:'sound',x,a:T}));
   Q=shuf(Q).slice(0,L.k==='s'?12:14);if(both.length>=3)Q.splice(Math.floor(Q.length/2),0,{k:'match',xs:shuf(both).slice(0,5),a:F,b:T});
@@ -427,7 +484,7 @@ function step(){const st=R.steps[R.si],{T,F}=R,tc=fc(T),ff=fc(F),w=st.w,n=w.aks.
   $('qbar').style.width=(100*R.si/R.steps.length)+'%';
   const strip=on=>`<div class="strip ${tc}" ${rtl}>${w.aks.map((a,j)=>`<span class="${j===on?'on':''}">${a.t}</span>`).join('')}</div>`;
   if(st.t==='w')h=`<div class="lab">New word ${st.wi+1} of ${R.words.length}</div>${st.wi===0&&WNOTE[T]?`<p class="ro">${WNOTE[T]}</p>`:''}<div class="pic">${w.e}</div><div class="card"><div class="row"><div><div class="big ${tc}" style="font-size:52px">${w.w}</div><div><b>${w.r}</b> — ${w.m}</div></div>${spk(w.w,T,w.dev)}</div><p class="ro">This word has ${n} letters. Next, learn them one by one.</p></div>`;
-  if(st.t==='a'){const a=st.a;h=`<div class="lab">Letter ${st.i+1} of ${n} in ${w.m} ${w.e}</div>${strip(st.i)}<div class="card"><div class="row"><div><div class="big ${tc}" style="font-size:72px">${a.t}</div><div style="font-size:20px"><b>${a.r||'(no vowel)'}</b></div></div>${spk(a.t,T,altOf(a))}</div><p style="margin:6px 0">${esc(a.h)}</p>${a.in(F)?`<p class="ro" style="margin:0">In ${nm(F)}: <span class="${ff}" style="font-size:30px;color:var(--ink)">${a.in(F)}</span></p>`:`<p class="ro" style="margin:0">${nm(F)} has no letter for this sound.</p>`}${cbtn(a)}</div>`}
+  if(st.t==='a'){const a=st.a;h=`<div class="lab">Letter ${st.i+1} of ${n} in ${w.m} ${w.e}</div>${strip(st.i)}<div class="card"><div class="row"><div><div class="big ${tc}" style="font-size:72px">${a.t}</div><div style="font-size:20px"><b>${a.r||'(no vowel)'}</b></div></div>${spk(a.t,T,altOf(a))}</div><p style="margin:6px 0">${esc(a.h)}</p>${a.in(F)?`<p class="ro" style="margin:0">In ${nm(F)}: <span class="${ff}" style="font-size:30px;color:var(--ink)">${a.in(F)}</span></p>`:`<p class="ro" style="margin:0">${nm(F)} has no letter for this sound.</p>`}${cbtn((a.item||a.r)?a:null)}</div>`}
   if(st.t==='r')h=`<div class="lab">Put it together</div><div class="pic sm">${w.e}</div>${strip(-1)}<div class="eq" ${rtl}>${w.aks.map(a=>`<b>${a.r||'·'}</b>`).join(' + ')} → <b class="${tc}" style="font-size:34px">${w.w}</b></div><div class="card"><div class="row"><div><b>${w.r}</b> — ${w.m}</div>${spk(w.w,T,w.dev)}</div></div>`;
   $('qb').innerHTML=h;$('qb').scrollTop=0;mode='learn';foot('','','',R.si===R.steps.length-1?'Start practice':'Next',false);
   if(st.t!=='r')setTimeout(()=>st.t==='w'?say(w.w,T,w.dev):say(st.a.t,T,altOf(st.a)),250)}
@@ -442,8 +499,8 @@ function show(){
   if(q.k==='twin'){cur.sc=['kn','te'];h=`<div class="lab">Kannada or Telugu?</div><div class="prm"><div class="big ${q.s}">${x.in(q.s)}</div><div class="ro">sound: ${x.r}</div></div><div class="opts">${cur.sc.map((s,j)=>`<button class="op" data-o="${j}">${nm(s)}</button>`).join('')}</div>`}
   if(q.k==='which'){q.s=q.s||shuf(SCR.filter(s=>x.in(s.id)))[0].id;cur.sc=shuf([q.s].concat(shuf(SCR.map(s=>s.id).filter(s=>s!==q.s)).slice(0,3)));h=`<div class="lab">Which script is this?</div><div class="prm"><div class="big ${fc(q.s)}">${x.in(q.s)}</div><div class="ro">sound: ${x.r}</div></div><div class="opts">${cur.sc.map((s,j)=>`<button class="op" data-o="${j}">${nm(s)}${s==='dev'?'<br><small class="ro">Hindi · Marathi · Sanskrit</small>':''}</button>`).join('')}</div>`}
   if(q.k==='match'){cur.l=shuf(q.xs);cur.r=shuf(q.xs);cur.left=-1;cur.n=0;h=`<div class="lab">Match ${nm(q.a)} to ${nm(q.b)}</div><div class="mgrid"><div class="opts">${cur.l.map((o,j)=>`<button class="op L ${fc(q.a)}" data-ml="${j}">${o.in(q.a)}</button>`).join('')}</div><div class="opts">${cur.r.map((o,j)=>`<button class="op L ${fc(q.b)}" data-mr="${j}">${o.in(q.b)}</button>`).join('')}</div></div>`}
-  if(q.k==='wpic'){const w=q.w;cur.o=opts(w,R.words.concat(W[R.T].map(([w,r,m,e])=>({w,r,m,e}))),y=>y.w,()=>true);h=`<div class="lab">Which word is this?</div><div class="pic">${w.e}</div><div class="opts">${cur.o.map((o,j)=>`<button class="op L ${fc(R.T)}" data-o="${j}" style="font-size:28px">${o.w}</button>`).join('')}</div>`}
-  if(q.k==='wmean'){const w=q.w;cur.o=opts(w,R.words.concat(W[R.T].map(([w,r,m,e])=>({w,r,m,e}))),y=>y.m,()=>true);h=`<div class="lab">What does this word mean?</div>${prm(w.w,R.T,w.dev,`<div class="ro">${w.r}</div>`)}<div class="opts">${cur.o.map((o,j)=>`<button class="op" data-o="${j}"><span style="font-size:30px">${o.e||''}</span><br>${o.m}</button>`).join('')}</div>`}
+  if(q.k==='wpic'){const w=q.w;cur.o=opts(w,R.words.concat(R.all),y=>y.w,()=>true);h=`<div class="lab">Which word is this?</div><div class="pic">${w.e}</div><div class="opts">${cur.o.map((o,j)=>`<button class="op L ${fc(R.T)}" data-o="${j}" style="font-size:28px">${o.w}</button>`).join('')}</div>`}
+  if(q.k==='wmean'){const w=q.w;cur.o=opts(w,R.words.concat(R.all),y=>y.m,()=>true);h=`<div class="lab">What does this word mean?</div>${prm(w.w,R.T,w.dev,`<div class="ro">${w.r}</div>`)}<div class="opts">${cur.o.map((o,j)=>`<button class="op" data-o="${j}"><span style="font-size:30px">${o.e||''}</span><br>${o.m}</button>`).join('')}</div>`}
   if(q.k==='wbuild'){const w=q.w,ex=shuf(R.pool.filter(a=>!w.aks.some(b=>b.t===a.t))).map(a=>a.t);cur.tiles=shuf(w.aks.map(a=>a.t).concat([...new Set(ex)].slice(0,3)));cur.ans=[];
     h=`<div class="lab">Build the word for "${w.m}"</div><div class="pic sm">${w.e}</div><p class="ro">Tap the ${w.aks.length} letters in reading order${R.T==='ur'?' (right to left)':''} — ${w.r}</p><div class="ansl ${fc(R.T)}" id="ansl" ${R.T==='ur'?'dir="rtl"':''}></div><div class="tiles">${cur.tiles.map((t,j)=>`<button class="tile ${fc(R.T)}" data-t="${j}">${t}</button>`).join('')}</div>`}
   $('qb').innerHTML=h;$('qb').scrollTop=0;foot('','','','Check',true);
