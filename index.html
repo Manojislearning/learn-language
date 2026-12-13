@@ -134,6 +134,12 @@ table.bk td button:active{background:light-dark(#fff3c4,#3a2f0a)}
 <p><b>Kannada and Telugu</b> are near-twins: most letters differ only by a small tick or curl on top. Mixed mode drills this.</p>
 <p><b>Malayalam</b> has the full Sanskrit set plus ഴ (ḻa) and റ (ṟa), shared with Tamil. <b>Tamil</b> is the smallest: 12 vowels and 18 consonants.</p>
 <p><b>How to use this app:</b> one level a day. Pick a script you already read under "I know", so every new letter is shown next to one you know. Finish the letter levels, then the word levels teach you three-letter words, one letter at a time.</p>
+<h3 id="voices">Record real voices</h3>
+<p>Phone voices are often wrong for these languages. Ask a native speaker to record each word once: pick their language, tap the red mic beside a word, say it, tap again. From then on the app plays that real voice. You can also record from any lesson card.</p>
+<div class="chips" id="rSc"></div>
+<p class="ro" id="rCount"></p>
+<div class="two"><button class="btn y" id="rExp">Export recordings</button><button class="btn" id="rImp">Import recordings</button></div><input type="file" id="rFile" accept=".json,application/json" hidden>
+<p class="ro">Recordings stay on the phone that made them. To use a friend's recordings, they tap Export and send you the file; you tap Import. Recording needs the app opened in Chrome (not inside the Claude app).</p>
 <p><b>Install as an app:</b> open the page in Chrome, tap the ⋮ menu, then "Add to Home screen" or "Install app". It works offline after the first visit.</p>
 <div class="vs" data-vs></div>
 <p class="ro">If a speaker button is silent: on Android open Settings → Text-to-speech → Google and install voice data for Tamil, Malayalam, Kannada, Telugu, Hindi, Marathi and Urdu. Missing voices fall back to the Hindi voice, which reads the matching letters.</p>
@@ -141,6 +147,10 @@ table.bk td button:active{background:light-dark(#fff3c4,#3a2f0a)}
 </main>
 
 <style>
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#2a1a12;color:#fff;border-radius:12px;padding:10px 14px;max-width:min(92vw,420px);z-index:30;opacity:0;pointer-events:none;transition:opacity .2s;font-size:15px}#toast.on{opacity:1}
+.mic{width:48px;height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--red);flex:none;display:grid;place-items:center;margin-left:6px}.mic.has{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.mic.on{background:var(--red);border-color:var(--red);color:#fff;animation:p 1s infinite}
+.rrow{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid var(--line)}.rrow>div{flex:1}.rrow b{font-size:26px;font-weight:500;margin-right:8px}.rrow span{font-size:13px;color:var(--mut);display:block;line-height:1.3}.del{border:0;background:none;color:var(--mut);min-width:40px;min-height:44px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
 #ov,#sh{position:fixed;inset:0;background:var(--bg);z-index:10;display:none;flex-direction:column}#sh{z-index:12}
 .pic{font-size:96px;text-align:center;line-height:1.2;margin:0 0 6px}.pic.sm{font-size:64px}
 .strip{display:flex;gap:6px;justify-content:center;font-size:34px;margin:4px 0 12px}.strip span{padding:0 12px;border-radius:10px;background:var(--soft);border:2px solid var(--line)}.strip span.on{background:var(--yel);border-color:var(--yeld);color:#2a1a00}
@@ -359,7 +369,7 @@ const HAS='speechSynthesis' in window;const V={};
 function findV(){if(HAS)try{const vs=speechSynthesis.getVoices();LG.forEach(l=>V[l.id]=vs.find(v=>v.lang.toLowerCase().startsWith(l.id))||null)}catch(e){}vstat()}
 function vstat(){const t=!HAS?'Sound: speech is blocked here. Open the page in Chrome to hear letters.':'Voices on this device: '+LG.map(l=>l.n+(V[l.id]?' ✓':' ✗')).join(', ')+(LG.some(l=>!V[l.id])?(V.hi?'. Missing ones use the Hindi voice (close, not exact).':'. See Info to install voices.'):'.');document.querySelectorAll('[data-vs]').forEach(e=>e.textContent=t)}
 const toDeva=(t,l)=>!LI[l]||!LI[l].b?'':t.replace(/./g,c=>{let d=c.charCodeAt(0)-LI[l].b;if(d>=0x7A&&d<=0x7E)return String.fromCharCode(0x900+CHIL[d],0x94D);return d>=0&&d<128?String.fromCharCode(0x900+d):c});
-function say(t,l,alt){if(!HAS||!t)return;if(l==='dev')l='hi';try{if(!Object.keys(V).length)findV();speechSynthesis.cancel();let u;
+function say(t,l,alt){if(!t)return;if(l==='dev')l='hi';if(playRec(t,l))return;if(!HAS)return;try{if(!Object.keys(V).length)findV();speechSynthesis.cancel();let u;
   if(V[l]){u=new SpeechSynthesisUtterance(t);u.voice=V[l];u.lang=V[l].lang}else if(V.hi&&(alt||toDeva(t,l))){u=new SpeechSynthesisUtterance(alt||toDeva(t,l));u.voice=V.hi;u.lang=V.hi.lang}else{u=new SpeechSynthesisUtterance(t);u.lang=l+'-IN'}
   u.rate=.75;speechSynthesis.speak(u)}catch(e){}}
 const altOf=it=>it?(it.in('dev')||''):'';
@@ -477,14 +487,14 @@ function chartSheet(it,label){const mk2=(r,s)=>r.in(s);let h=`<h3>${esc(label||i
 document.addEventListener('click',e=>{const b=e.target.closest('[data-chart]');if(b){const it=REG[+b.dataset.chart];chartSheet(it.item||it,it.t?it.t+' ('+it.r+')':null)}});
 function learn(){mode='learn';hearts();const{T,F}=R,tc=fc(T),ff=fc(F);let h='';
   if(R.words){R.steps=[];R.words.forEach((w,wi)=>{R.steps.push({t:'w',w,wi});w.aks.forEach((a,i)=>R.steps.push({t:'a',w,a,i}));R.steps.push({t:'r',w})});R.si=0;return step()}
-  h=`<div class="lab">New in this lesson</div>`+R.learn.map(x=>`<div class="card"><div class="row"><div><span class="big ${tc}" style="font-size:44px">${x.in(T)}</span>${x.in(F)?` <span class="ro">${nm(F)}:</span> <span class="${ff}" style="font-size:30px">${x.in(F)}</span>`:''}<div><b>${x.r||'(no vowel)'}</b> — ${esc(x.h)}${x.g&&T==='ta'?' · grantha letter':''}</div>${cbtn(x)}</div>${spk(x.in(T),T,altOf(x))}</div></div>`).join('');
+  h=`<div class="lab">New in this lesson</div>`+R.learn.map(x=>`<div class="card"><div class="row"><div><span class="big ${tc}" style="font-size:44px">${x.in(T)}</span>${x.in(F)?` <span class="ro">${nm(F)}:</span> <span class="${ff}" style="font-size:30px">${x.in(F)}</span>`:''}<div><b>${x.r||'(no vowel)'}</b> — ${esc(x.h)}${x.g&&T==='ta'?' · grantha letter':''}</div>${cbtn(x)}</div>${spk(x.in(T),T,altOf(x))}${recBtn(x.in(T),T)}</div></div>`).join('');
   $('qb').innerHTML=h;$('qb').scrollTop=0;foot('','','','Start practice',false)}
 /* word lessons go one step at a time: the word with its picture, then each letter, then the word again */
 function step(){const st=R.steps[R.si],{T,F}=R,tc=fc(T),ff=fc(F),w=st.w,n=w.aks.length,rtl=T==='ur'?'dir="rtl"':'';let h='';
   $('qbar').style.width=(100*R.si/R.steps.length)+'%';
   const strip=on=>`<div class="strip ${tc}" ${rtl}>${w.aks.map((a,j)=>`<span class="${j===on?'on':''}">${a.t}</span>`).join('')}</div>`;
-  if(st.t==='w')h=`<div class="lab">New word ${st.wi+1} of ${R.words.length}</div>${st.wi===0&&WNOTE[T]?`<p class="ro">${WNOTE[T]}</p>`:''}<div class="pic">${w.e}</div><div class="card"><div class="row"><div><div class="big ${tc}" style="font-size:52px">${w.w}</div><div><b>${w.r}</b> — ${w.m}</div></div>${spk(w.w,T,w.dev)}</div><p class="ro">This word has ${n} letters. Next, learn them one by one.</p></div>`;
-  if(st.t==='a'){const a=st.a;h=`<div class="lab">Letter ${st.i+1} of ${n} in ${w.m} ${w.e}</div>${strip(st.i)}<div class="card"><div class="row"><div><div class="big ${tc}" style="font-size:72px">${a.t}</div><div style="font-size:20px"><b>${a.r||'(no vowel)'}</b></div></div>${spk(a.t,T,altOf(a))}</div><p style="margin:6px 0">${esc(a.h)}</p>${a.in(F)?`<p class="ro" style="margin:0">In ${nm(F)}: <span class="${ff}" style="font-size:30px;color:var(--ink)">${a.in(F)}</span></p>`:`<p class="ro" style="margin:0">${nm(F)} has no letter for this sound.</p>`}${cbtn((a.item||a.r)?a:null)}</div>`}
+  if(st.t==='w')h=`<div class="lab">New word ${st.wi+1} of ${R.words.length}</div>${st.wi===0&&WNOTE[T]?`<p class="ro">${WNOTE[T]}</p>`:''}<div class="pic">${w.e}</div><div class="card"><div class="row"><div><div class="big ${tc}" style="font-size:52px">${w.w}</div><div><b>${w.r}</b> — ${w.m}</div></div>${spk(w.w,T,w.dev)}${recBtn(w.w,T)}</div><p class="ro">This word has ${n} letters. Next, learn them one by one.</p></div>`;
+  if(st.t==='a'){const a=st.a;h=`<div class="lab">Letter ${st.i+1} of ${n} in ${w.m} ${w.e}</div>${strip(st.i)}<div class="card"><div class="row"><div><div class="big ${tc}" style="font-size:72px">${a.t}</div><div style="font-size:20px"><b>${a.r||'(no vowel)'}</b></div></div>${spk(a.t,T,altOf(a))}${recBtn(a.t,T)}</div><p style="margin:6px 0">${esc(a.h)}</p>${a.in(F)?`<p class="ro" style="margin:0">In ${nm(F)}: <span class="${ff}" style="font-size:30px;color:var(--ink)">${a.in(F)}</span></p>`:`<p class="ro" style="margin:0">${nm(F)} has no letter for this sound.</p>`}${cbtn((a.item||a.r)?a:null)}</div>`}
   if(st.t==='r')h=`<div class="lab">Put it together</div><div class="pic sm">${w.e}</div>${strip(-1)}<div class="eq" ${rtl}>${w.aks.map(a=>`<b>${a.r||'·'}</b>`).join(' + ')} → <b class="${tc}" style="font-size:34px">${w.w}</b></div><div class="card"><div class="row"><div><b>${w.r}</b> — ${w.m}</div>${spk(w.w,T,w.dev)}</div></div>`;
   $('qb').innerHTML=h;$('qb').scrollTop=0;mode='learn';foot('','','',R.si===R.steps.length-1?'Start practice':'Next',false);
   if(st.t!=='r')setTimeout(()=>st.t==='w'?say(w.w,T,w.dev):say(st.a.t,T,altOf(st.a)),250)}
@@ -551,9 +561,54 @@ $('qgo').onclick=()=>{
 function close(){$('ov').style.display='none';document.body.style.overflow='';try{speechSynthesis.cancel()}catch(e){}levels()}
 $('qx').onclick=close;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('sh').style.display==='flex')$('shx').click();else if($('ov').style.display==='flex')close()}if($('ov').style.display==='flex'&&e.key==='Enter'&&!$('qgo').disabled){e.preventDefault();$('qgo').click()}});
-levels();chart();combos();mixed();vstat();
+/* ---------- real voices: record a native speaker once per word or letter; recordings play instead of the phone voice ---------- */
+const REC=new Set(),URLS={};let idb=null,recNow=null;
+function openDB(){return new Promise(res=>{try{const q=indexedDB.open('akshara-voice',1);q.onupgradeneeded=()=>q.result.createObjectStore('clips');q.onsuccess=()=>{idb=q.result;res(idb)};q.onerror=()=>res(null)}catch(e){res(null)}})}
+const tx=(mode)=>idb.transaction('clips',mode).objectStore('clips');
+const rk=(l,t)=>(l==='dev'?'hi':l)+'|'+t;
+openDB().then(d=>{if(!d)return;const q=tx('readonly').getAllKeys();q.onsuccess=()=>{q.result.forEach(k=>REC.add(k));markRec();recCount()}});
+function getClip(k){return new Promise(res=>{if(!idb)return res(null);const q=tx('readonly').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})}
+function playRec(t,l){const k=rk(l,t);if(!REC.has(k))return false;
+  const go=u=>{try{speechSynthesis.cancel()}catch(e){}const a=new Audio(u);a.play().catch(()=>{})};
+  if(URLS[k])go(URLS[k]);else getClip(k).then(b=>{if(b){URLS[k]=URL.createObjectURL(b);go(URLS[k])}});return true}
+function toast(m){let t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),4000)}
+const MIC='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1a7 7 0 0 0 6-6.9h-2z"/></svg>';
+const recBtn=(t,l)=>t?`<button class="mic ${REC.has(rk(l,t))?'has':''}" data-rec="${esc(t)}" data-rl="${l}" aria-label="Record a real voice for this">${MIC}</button>`:'';
+function markRec(){document.querySelectorAll('[data-rec]').forEach(b=>b.classList.toggle('has',REC.has(rk(b.dataset.rl,b.dataset.rec))))}
+async function startRec(b){
+  if(recNow){recNow.stop();return}
+  if(!idb||!navigator.mediaDevices||!window.MediaRecorder)return toast('Recording is not possible here. Open the app at manojislearning.github.io/learn-language in Chrome.');
+  let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return toast('Microphone blocked. Allow the microphone for this site, or open the app in Chrome.')}
+  const mr=new MediaRecorder(st),parts=[],k=rk(b.dataset.rl,b.dataset.rec);recNow=mr;b.classList.add('on');
+  mr.ondataavailable=e=>e.data.size&&parts.push(e.data);
+  mr.onstop=()=>{st.getTracks().forEach(x=>x.stop());recNow=null;b.classList.remove('on');clearTimeout(mr._t);
+    const blob=new Blob(parts,{type:mr.mimeType||'audio/webm'});if(blob.size<800)return toast('Too short. Tap the mic, say it, then tap again.');
+    tx('readwrite').put(blob,k).onsuccess=()=>{REC.add(k);if(URLS[k])URL.revokeObjectURL(URLS[k]);URLS[k]=URL.createObjectURL(blob);markRec();recCount();new Audio(URLS[k]).play().catch(()=>{});toast('Saved. This voice now plays instead of the phone voice.')}};
+  mr.start();mr._t=setTimeout(()=>mr.state==='recording'&&mr.stop(),5000);toast('Recording… say it now, then tap the mic again (stops after 5 seconds).')}
+function delRec(k){tx('readwrite').delete(k).onsuccess=()=>{REC.delete(k);if(URLS[k]){URL.revokeObjectURL(URLS[k]);delete URLS[k]}markRec();recCount();if(recList.l)recList(recList.l)}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rec]');if(b){e.stopPropagation();startRec(b)}const d=e.target.closest('[data-del]');if(d)delRec(d.dataset.del)},true);
+function recCount(){const e=$('rCount');if(e)e.textContent=REC.size?`${REC.size} recording${REC.size===1?'':'s'} saved on this device.`:'No recordings yet.'}
+/* the record list: every word and letter of one language */
+function recList(l){recList.l=l;const f=fc(l),words=[];Object.keys(KG).forEach(th=>KGW(th,l).forEach(w=>words.push([KG[th].n,...w])));W[l].forEach((w,i)=>words.push(['Words '+(Math.floor(i/5)+1),...w]));
+  const letters=ITV.concat(ITC,ITX).filter(x=>x.in(l));const done=words.filter(w=>REC.has(rk(l,w[1]))).length+letters.filter(x=>REC.has(rk(l,x.in(l)))).length;
+  const row=(t,sub,alt)=>`<div class="rrow"><div><b class="${f}">${t}</b><span>${sub}</span></div>${spk(t,l,alt)}${recBtn(t,l)}${REC.has(rk(l,t))?`<button class="del" data-del="${esc(rk(l,t))}" aria-label="Delete recording">✕</button>`:''}</div>`;
+  $('sht').textContent=`Record ${nm(l)}: ${done} of ${words.length+letters.length} done`;
+  $('shb').innerHTML=`<p class="ro">Tap the red mic, say the word clearly, tap again to stop. Green = recorded. Best done by a native ${nm(l)} speaker.</p><h3>Words</h3>`+words.map(w=>row(w[1],`${w[4]} ${w[2]} — ${w[3]} · ${w[0]}`,w[5])).join('')+`<h3>Letters</h3>`+letters.map(x=>row(x.in(l),`${x.r||'(no vowel)'} — ${esc(x.h)}`,altOf(x))).join('');
+  $('sh').style.display='flex';document.body.style.overflow='hidden'}
+/* share recordings between phones: export a file, import it on another device */
+function b64(blob){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(blob)})}
+async function exportRec(){if(!REC.size)return toast('No recordings to export yet.');const clips=[];for(const k of REC){const b=await getClip(k);if(b)clips.push({k,d:await b64(b)})}
+  const blob=new Blob([JSON.stringify({app:'akshara',v:1,clips})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='akshara-voices.json';document.body.appendChild(a);a.click();a.remove();toast(`Exported ${clips.length} recordings. Send the file to another phone and import it there.`)}
+async function importRec(file){try{const j=JSON.parse(await file.text());if(j.app!=='akshara')throw 0;let n=0;
+  for(const c of j.clips){const b=await (await fetch(c.d)).blob();await new Promise(r=>{tx('readwrite').put(b,c.k).onsuccess=r});REC.add(c.k);delete URLS[c.k];n++}
+  markRec();recCount();toast(`Imported ${n} recordings.`)}catch(e){toast('That file is not an Akshara voices file.')}}
+$('rSc').innerHTML=chipL('rl',S.to);
+$('info').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.rl){$('rSc').innerHTML=chipL('rl',b.dataset.rl);recList(b.dataset.rl)}if(b.id==='rExp')exportRec();if(b.id==='rImp')$('rFile').click()});
+$('rFile').addEventListener('change',e=>{const f=e.target.files[0];if(f)importRec(f);e.target.value=''});
+levels();chart();combos();mixed();vstat();recCount();
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js')}catch(e){}
 }
 </script>
+<div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

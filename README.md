@@ -37,4 +37,7 @@ Keep them short (about three letters) with no joined consonants so each letter c
 
 ## Sound
 
+**Real voices:** Info → Record real voices. A native speaker taps the mic beside each word or letter and says it; the app then plays that recording instead of the phone voice. Recordings stay on the device; Export / Import moves them between phones (a `.json` file).
+
+
 Uses the phone's built-in text-to-speech. Install voices on Android at Settings → Text-to-speech → Google → install voice data (Tamil, Malayalam, Kannada, Telugu, Hindi, Marathi, Urdu). Missing voices fall back to the Hindi voice.
