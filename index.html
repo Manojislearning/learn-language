@@ -151,6 +151,7 @@ table.bk td button:active{background:light-dark(#fff3c4,#3a2f0a)}
 .mic{width:48px;height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--red);flex:none;display:grid;place-items:center;margin-left:6px}.mic.has{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.mic.on{background:var(--red);border-color:var(--red);color:#fff;animation:p 1s infinite}
 .rrow{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid var(--line)}.rrow>div{flex:1}.rrow b{font-size:26px;font-weight:500;margin-right:8px}.rrow span{font-size:13px;color:var(--mut);display:block;line-height:1.3}.del{border:0;background:none;color:var(--mut);min-width:40px;min-height:44px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.gl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.gl span{background:light-dark(#fff3c4,#3a2f0a);border-radius:8px;padding:0 8px;font-size:14px}
 #ov,#sh{position:fixed;inset:0;background:var(--bg);z-index:10;display:none;flex-direction:column}#sh{z-index:12}
 .pic{font-size:96px;text-align:center;line-height:1.2;margin:0 0 6px}.pic.sm{font-size:64px}
 .strip{display:flex;gap:6px;justify-content:center;font-size:34px;margin:4px 0 12px}.strip span{padding:0 12px;border-radius:10px;background:var(--soft);border:2px solid var(--line)}.strip span.on{background:var(--yel);border-color:var(--yeld);color:#2a1a00}
@@ -339,7 +340,63 @@ function aksharas(w,l,ov){
     const h=signs.length?`${chr(l,o)} (${base.r}) + ${signs.map(g=>'◌'+chr(l,g.off)+' '+(g.r!==undefined?(g.off===0x4D?'(no vowel)':'('+g.r+')'):g.h)).join(' + ')}`:(c?`${base.r}: ${c.h}`:`vowel ${base.r}`);
     return{key:'w'+p.join('-'),item:c?itC(c,signs.find(g=>SRS.includes(g))||SRS[0]):itV(v),r,h,t,in:x=>x===l?t:(x==='ur'&&signs.some(g=>g.off<4))?'':render(base,signs,x)}}).filter(Boolean)}
 /* levels */
+/* Kannada → Tamil bridge (shown when learning Tamil): sound rules, shared words, letters, spoken sentences; and texting phrases */
+const BRP={
+hp:{note:'Old p- became h- in Kannada but stayed p- in Tamil. See ಹ at the start of a Kannada word? Try ப in Tamil.',p:[['ಹಾಲು','hālu','பால்','pāl','milk','🥛'],['ಹಲ್ಲು','hallu','பல்','pal','tooth','🦷'],['ಹುಲಿ','huli','புலி','puli','tiger','🐅'],['ಹಾವು','hāvu','பாம்பு','pāmbu','snake','🐍'],['ಹೂವು','hūvu','பூ','pū','flower','🌸'],['ಹಣ','haṇa','பணம்','paṇam','money','💰'],['ಹತ್ತು','hattu','பத்து','pattu','ten','🔟'],['ಹಸು','hasu','பசு','pasu','cow','🐄'],['ಹೆಣ್ಣು','heṇṇu','பெண்','peṇ','woman','👩']]},
+bv:{note:'Kannada b- at the start of a word is often v- in Tamil: ಬಾ (bā) → வா (vā), "come".',p:[['ಬಾ','bā','வா','vā','come','👋'],['ಬಾಯಿ','bāyi','வாய்','vāy','mouth','👄'],['ಬೆಣ್ಣೆ','beṇṇe','வெண்ணெய்','veṇṇey','butter','🧈'],['ಬೆಳ್ಳಿ','beḷḷi','வெள்ளி','veḷḷi','silver','🥈'],['ಬಲೆ','bale','வலை','valai','net','🕸️'],['ಬೇಡ','bēḍa','வேண்டாம்','vēṇḍām','don\'t want / no need','🙅']]},
+eai:{note:'A Kannada word ending in -e often ends in -ai in Tamil, and Kannada ಳ (ḷ) is often Tamil ழ (ḻ).',p:[['ತಲೆ','tale','தலை','talai','head','👤'],['ಮಳೆ','maḷe','மழை','maḻai','rain','🌧️'],['ಎಲೆ','ele','இலை','ilai','leaf','🍃'],['ಅಲೆ','ale','அலை','alai','wave','🌊'],['ಕಲೆ','kale','கலை','kalai','art','🎨'],['ಬಾಳೆ','bāḷe','வாழை','vāḻai','banana (plant)','🍌'],['ಕೋಳಿ','kōḷi','கோழி','kōḻi','hen','🐔'],['ಹಳೆಯ','haḷeya','பழைய','paḻaiya','old','🏚️']]},
+du:{note:'Kannada adds -u at the end of many words; Tamil stops on the consonant with a pulli (்).',p:[['ಕಾಲು','kālu','கால்','kāl','leg','🦶'],['ಮೀನು','mīnu','மீன்','mīṉ','fish','🐟'],['ಕಣ್ಣು','kaṇṇu','கண்','kaṇ','eye','👁️'],['ಮಣ್ಣು','maṇṇu','மண்','maṇ','soil','🟫'],['ಕಲ್ಲು','kallu','கல்','kal','stone','🪨'],['ನಾನು','nānu','நான்','nāṉ','I','🙋'],['ಊರು','ūru','ஊர்','ūr','town','🏘️'],['ನೀರು','nīru','நீர்','nīr','water','💧']]},
+same1:{note:'These are almost the same in both languages. Learn the Tamil spelling.',p:[['ಅಮ್ಮ','amma','அம்மா','ammā','mother','👩'],['ಅಪ್ಪ','appa','அப்பா','appā','father','👨'],['ಅಕ್ಕ','akka','அக்கா','akkā','elder sister','👧'],['ಅಣ್ಣ','aṇṇa','அண்ணா','aṇṇā','elder brother','👦'],['ಕೈ','kai','கை','kai','hand','✋'],['ಮರ','mara','மரம்','maram','tree','🌳'],['ಮಗ','maga','மகன்','magaṉ','son','👶'],['ಮಗಳು','magaḷu','மகள்','magaḷ','daughter','👧']]},
+same2:{note:'Numbers and small words: nearly the same sounds.',p:[['ಇಲ್ಲ','illa','இல்லை','illai','no / not','🚫'],['ಸರಿ','sari','சரி','sari','okay','👌'],['ಒಂದು','ondu','ஒன்று','oṉṟu','one','1️⃣'],['ಎರಡು','eraḍu','இரண்டு','iraṇḍu','two','2️⃣'],['ಮೂರು','mūru','மூன்று','mūṉṟu','three','3️⃣'],['ಆರು','āru','ஆறு','āṟu','six','6️⃣'],['ಏಳು','ēḷu','ஏழு','ēḻu','seven','7️⃣'],['ಎಂಟು','eṇṭu','எட்டு','eṭṭu','eight','8️⃣']]},
+let:{note:'Tamil has fewer letters. Several Kannada letters are written with one Tamil letter.',let:1,p:[['ಕ','ka','க','ka','same letter'],['ಖ','kha','க','ka','Tamil has no kha: uses க'],['ಗ','ga','க','ga','Tamil writes g with க'],['ಘ','gha','க','ga','no gha: uses க'],['ಚ','ca','ச','ca / sa','same letter'],['ಜ','ja','ஜ','ja','grantha letter ஜ'],['ಟ','ṭa','ட','ṭa','same letter'],['ಡ','ḍa','ட','ḍa','Tamil writes ḍ with ட'],['ತ','ta','த','ta','same letter'],['ದ','da','த','da','Tamil writes d with த'],['ಪ','pa','ப','pa','same letter'],['ಬ','ba','ப','ba','Tamil writes b with ப'],['ಭ','bha','ப','ba','no bha: uses ப'],['ಶ','śa','ஷ','ṣa','Tamil uses ஷ (or ச) for sh'],['ಹ','ha','ஹ','ha','grantha letter ஹ'],['ಣ','ṇa','ண','ṇa','same letter'],['ಳ','ḷa','ள','ḷa','same letter'],['ನ','na','ந','na','Tamil also has ன for n inside words']]}};
+/* sentences: [Tamil, said as, meaning, word meanings, Kannada, Kannada said as] */
+const BRS={
+talk1:{e:'🗣️',note:'Everyday spoken Kannada next to spoken Tamil. Both put the verb last.',s:[
+['நான் வரேன்','nāṉ varēṉ','I am coming','நான்=I|வரேன்=am coming','ನಾನು ಬರ್ತೀನಿ','nānu bartīni'],
+['நான் போறேன்','nāṉ pōṟēṉ','I am going','நான்=I|போறேன்=am going','ನಾನು ಹೋಗ್ತೀನಿ','nānu hōgtīni'],
+['சாப்பிட்டீங்களா?','sāppiṭṭīṅgaḷā?','Did you eat?','சாப்பிட்டீங்களா?=did you (polite) eat','ಊಟ ಆಯ್ತಾ?','ūṭa āytā?'],
+['எப்படி இருக்கீங்க?','eppaḍi irukkīṅga?','How are you?','எப்படி=how|இருக்கீங்க?=are you (polite)','ಹೇಗಿದ್ದೀರಾ?','hēgiddīrā?'],
+['நல்லா இருக்கேன்','nallā irukkēṉ','I am fine','நல்லா=well|இருக்கேன்=I am','ಚೆನ್ನಾಗಿದ್ದೀನಿ','cennāgiddīni'],
+['எனக்கு தெரியாது','eṉakku teriyādu','I don\'t know','எனக்கு=to me|தெரியாது=not known','ನನಗೆ ಗೊತ್ತಿಲ್ಲ','nanage gottilla']]},
+talk2:{e:'🛺',note:'Useful lines for shops, autos and new friends.',s:[
+['இது எவ்வளவு?','idu evvaḷavu?','How much is this?','இது=this|எவ்வளவு?=how much','ಇದು ಎಷ್ಟು?','idu eṣṭu?'],
+['நீங்க எங்கே போறீங்க?','nīṅga eṅgē pōṟīṅga?','Where are you going?','நீங்க=you (polite)|எங்கே=where|போறீங்க?=are going','ನೀವು ಎಲ್ಲಿಗೆ ಹೋಗ್ತಿದ್ದೀರಾ?','nīvu ellige hōgtiddīrā?'],
+['தண்ணீர் வேணும்','taṇṇīr vēṇum','I want water','தண்ணீர்=water|வேணும்=want','ನೀರು ಬೇಕು','nīru bēku'],
+['கொஞ்சம் மெதுவா பேசுங்க','koñjam metuvā pēsuṅga','Please speak a little slowly','கொஞ்சம்=a little|மெதுவா=slowly|பேசுங்க=please speak','ಸ್ವಲ್ಪ ನಿಧಾನವಾಗಿ ಮಾತಾಡಿ','svalpa nidhānavāgi mātāḍi'],
+['வாங்க, உட்காருங்க','vāṅga, uṭkāruṅga','Come in, please sit','வாங்க=come (polite)|உட்காருங்க=please sit','ಬನ್ನಿ, ಕೂತ್ಕೊಳ್ಳಿ','banni, kūtkoḷḷi'],
+['எனக்கு தமிழ் கொஞ்சம் தெரியும்','eṉakku tamiḻ koñjam teriyum','I know a little Tamil','எனக்கு=to me|தமிழ்=Tamil|கொஞ்சம்=a little|தெரியும்=known','ನನಗೆ ತಮಿಳು ಸ್ವಲ್ಪ ಗೊತ್ತು','nanage tamiḷu svalpa gottu']]},
+tx1:{e:'💌',note:'Spoken Tamil for texting someone close. They use நீ / உன் (informal you).',s:[
+['உன்னை மிஸ் பண்றேன்','uṉṉai mis paṇṟēṉ','I miss you','உன்னை=you|மிஸ் பண்றேன்=I miss'],
+['உன்னை ரொம்ப பிடிக்கும்','uṉṉai romba piḍikkum','I like you a lot','உன்னை=you|ரொம்ப=very much|பிடிக்கும்=(I) like'],
+['நான் உன்னை காதலிக்கிறேன்','nāṉ uṉṉai kādalikkiṟēṉ','I love you','நான்=I|உன்னை=you|காதலிக்கிறேன்=love'],
+['உன் நினைப்பாவே இருக்கு','uṉ niṉaippāvē irukku','I keep thinking of you','உன்=your|நினைப்பாவே=thoughts only|இருக்கு=there are'],
+['சாப்பிட்டியா?','sāppiṭṭiyā?','Did you eat? (caring)','சாப்பிட்டியா?=did you eat'],
+['சீக்கிரம் பார்க்கலாம்','sīkkiram pārkkalām','Let\'s meet soon','சீக்கிரம்=soon|பார்க்கலாம்=let\'s see each other'],
+['நீ என் உயிர்','nī eṉ uyir','You are my life','நீ=you|என்=my|உயிர்=life'],
+['குட் நைட், இனிய கனவுகள்','guḍ naiṭ, iṉiya kaṉavugaḷ','Good night, sweet dreams','குட் நைட்=good night|இனிய=sweet|கனவுகள்=dreams']]},
+tx2:{e:'😉',note:'Playful, teasing lines.',s:[
+['நீ ரொம்ப அழகா இருக்க','nī romba aḻagā irukka','You look really beautiful','நீ=you|ரொம்ப=very|அழகா=beautiful|இருக்க=you are'],
+['உன் சிரிப்பு செம','uṉ sirippu sema','Your smile is awesome','உன்=your|சிரிப்பு=smile|செம=awesome (slang)'],
+['என்ன பண்ற?','eṉṉa paṇṟa?','What are you doing?','என்ன=what|பண்ற?=are you doing'],
+['நீ இல்லாம போர் அடிக்குது','nī illāma bōr aḍikkudu','It\'s boring without you','நீ இல்லாம=without you|போர் அடிக்குது=it\'s boring'],
+['யாரை நினைச்சு சிரிக்கிற?','yārai niṉaiccu sirikkiṟa?','Who are you smiling about?','யாரை=whom|நினைச்சு=thinking of|சிரிக்கிற?=are you smiling'],
+['நீ ரொம்ப சேட்டை பண்ற','nī romba sēṭṭai paṇṟa','You\'re so naughty','சேட்டை=mischief|பண்ற=you do'],
+['உன் கண்ணு பேசுது','uṉ kaṇṇu pēsudu','Your eyes are talking','உன்=your|கண்ணு=eyes|பேசுது=are talking']]},
+tx3:{e:'🔥',note:'Bolder lines. Suggestive, not graphic.',s:[
+['உன்னை கட்டிப்பிடிக்கணும் போல இருக்கு','uṉṉai kaṭṭippiḍikkaṇum pōla irukku','I feel like hugging you','உன்னை=you|கட்டிப்பிடிக்கணும்=want to hug|போல இருக்கு=feels like'],
+['ஒரு முத்தம் தா','oru muttam tā','Give me a kiss','ஒரு=one|முத்தம்=kiss|தா=give'],
+['உன் பக்கத்துல இருக்கணும்','uṉ pakkattula irukkaṇum','I want to be next to you','உன்=your|பக்கத்துல=beside|இருக்கணும்=want to be'],
+['இன்னைக்கு நைட் ஃப்ரீயா?','iṉṉaikku naiṭ frīyā?','Free tonight?','இன்னைக்கு=today|நைட்=night|ஃப்ரீயா?=free?'],
+['நீ ரொம்ப ஹாட்டா இருக்க','nī romba hāṭṭā irukka','You look really hot','நீ=you|ஹாட்டா=hot|இருக்க=you are'],
+['என்னை ரொம்ப டெம்ப்ட் பண்ற','eṉṉai romba ṭempṭ paṇṟa','You\'re really tempting me','என்னை=me|டெம்ப்ட் பண்ற=you tempt'],
+['உன் குரல் கேட்கணும் போல இருக்கு','uṉ kural kēṭkaṇum pōla irukku','I want to hear your voice','குரல்=voice|கேட்கணும்=want to hear|போல இருக்கு=feels like']]}};
+const itP=(p,i)=>({key:'p'+i+p[2],r:p[3],m:p[4],e:p[5]||'',h:`${p[5]?p[5]+' ':''}${p[0]} (${p[1]}) → ${p[2]} (${p[3]})${p[5]?' · '+p[4]:' · '+p[4]}`,in:l=>l==='kn'?p[0]:l==='ta'?p[2]:''});
+const BRPI={};Object.keys(BRP).forEach(k=>BRPI[k]=BRP[k].p.map((p,i)=>itP(p,k+i)));
+const itS=s=>({key:'s'+s[0],t:s[0],r:s[1],m:s[2],g:s[3]?s[3].split('|').map(x=>x.split('=')):null,kn:s[4]||'',knr:s[5]||'',in:l=>l==='ta'?s[0]:l==='kn'?(s[4]||''):''});
+const BRSI={};Object.keys(BRS).forEach(k=>BRSI[k]=BRS[k].s.map(itS));
 const LV=[
+{id:'b1',sec:'Kannada → Tamil bridge',only:'ta',name:'Sound rule: ಹ → ப',k:'bp',src:'hp'},{id:'b2',only:'ta',name:'Sound rule: ಬ → வ',k:'bp',src:'bv'},{id:'b3',only:'ta',name:'Sound rule: -e → -ai',k:'bp',src:'eai'},{id:'b4',only:'ta',name:'Sound rule: drop the -u',k:'bp',src:'du'},{id:'b5',only:'ta',name:'Same words 1',k:'bp',src:'same1'},{id:'b6',only:'ta',name:'Same words 2',k:'bp',src:'same2'},{id:'b7',only:'ta',name:'Kannada letter → Tamil letter',k:'bp',src:'let'},{id:'b8',only:'ta',name:'Talk 1',k:'bs',src:'talk1'},{id:'b9',only:'ta',name:'Talk 2',k:'bs',src:'talk2'},
+{id:'t1',sec:'Texting in Tamil: love & flirting',only:'ta',name:'Sweet & romantic',k:'bs',src:'tx1'},{id:'t2',only:'ta',name:'Flirty & teasing',k:'bs',src:'tx2'},{id:'t3',only:'ta',name:'Spicy (not graphic)',k:'bs',src:'tx3'},
 {id:'v1',sec:'Letters',name:'Vowels 1',k:'v',offs:[5,6,7,8,9,10]},{id:'v2',name:'Vowels 2',k:'v',offs:[11,0x60,12,14,15,16,18,19,20,2,3]},
 {id:'c1',name:'k-group',k:'c',offs:[0x15,0x16,0x17,0x18,0x19]},{id:'c2',name:'c-group',k:'c',offs:[0x1A,0x1B,0x1C,0x1D,0x1E]},{id:'c3',name:'ṭ-group (curled)',k:'c',offs:[0x1F,0x20,0x21,0x22,0x23]},
 {id:'c4',name:'t-group (teeth)',k:'c',offs:[0x24,0x25,0x26,0x27,0x28,0x29]},{id:'c5',name:'p-group',k:'c',offs:[0x2A,0x2B,0x2C,0x2D,0x2E]},{id:'c6',name:'y r l v',k:'c',offs:[0x2F,0x30,0x31,0x32,0x33,0x34,0x35]},{id:'c7',name:'ś ṣ s h',k:'c',offs:[0x36,0x37,0x38,0x39]},
@@ -386,6 +443,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(
 
 /* ---------- levels view ---------- */
 function lvItems(L,T,F){
+  if(L.only&&L.only!==T)return [];
+  if(L.k==='bp')return BRPI[L.src];if(L.k==='bs')return BRSI[L.src];
   if(L.k==='v'||L.k==='c')return L.offs.map(byRef).filter(x=>x&&x.in(T));
   if(L.k==='x')return ITX.filter(x=>x.in(T));
   if(L.k==='s'){const cs=shuf(CRS.filter(c=>has(c,T)&&has(c,F)&&c.off!==0x15)).slice(0,2);return L.sg.flatMap(o=>{const sg=SRS.find(x=>x.off===o);return has(sg,T)?[itC(CRS[0],sg)].concat(cs.map(c=>itC(c,sg))):[]}).filter(x=>x.in(T))}
@@ -395,10 +454,9 @@ function levels(){
   $('sStreak').textContent=S.streak+' day'+(S.streak===1?'':'s');$('sXp').textContent=S.xp+' XP';
   $('pFrom').innerHTML=chipL('from',S.from,S.to);$('pTo').innerHTML=chipL('to',S.to,S.from);
   const T=S.to,c=fc(T);let h='',nx=LV.find(L=>!S.done[T+L.id]&&lvItems(L,T,S.from).length);
-  LV.forEach(L=>{if(L.sec)h+=(h?'</div>':'')+`<div class="sec">${L.sec}</div><div class="lvl">`;
-    const it=lvItems(L,T,S.from);if(!it.length)return;
-    const g=L.k==='w'?it.map(x=>x.e).join(''):(L.k==='s'?it.filter((_,i)=>i%3===0):it).slice(0,5).map(x=>x.in(T)).join(' ');
-    h+=`<button class="lc ${S.done[T+L.id]?'done':''} ${nx===L?'next':''}" data-lv="${L.id}"><b>${L.name}</b><span class="g ${c}">${g}</span><small>${L.k==='w'?it.length+' words':it.length+' letters'}</small></button>`});
+  let sec='';LV.forEach(L=>{if(L.sec)sec=L.sec;const it=lvItems(L,T,S.from);if(!it.length)return;if(sec){h+=(h?'</div>':'')+`<div class="sec">${sec}</div><div class="lvl">`;sec=''}
+    const g=L.k==='bs'?BRS[L.src].e+' '+it[0].t:L.k==='bp'?it.slice(0,2).map(x=>x.in('kn')+'→'+x.in('ta')).join(' '):L.k==='w'?it.map(x=>x.e).join(''):(L.k==='s'?it.filter((_,i)=>i%3===0):it).slice(0,5).map(x=>x.in(T)).join(' ');
+    h+=`<button class="lc ${S.done[T+L.id]?'done':''} ${nx===L?'next':''}" data-lv="${L.id}"><b>${L.name}</b><span class="g ${c}">${g}</span><small>${L.k==='bs'?it.length+' phrases':L.k==='bp'?it.length+(BRP[L.src].let?' letters':' word pairs')+' · with Kannada':L.k==='w'?it.length+' words':it.length+' letters'}</small></button>`});
   $('lvls').innerHTML=h+'</div>';vstat();
 }
 $('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
@@ -464,6 +522,14 @@ document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.cl
 /* ---------- lessons ---------- */
 function startLevel(L){
   const T=S.to,F=S.from,it=lvItems(L,T,F);let Q=[];
+  if(L.k==='bp'){const all=Object.keys(BRPI).filter(k=>!!BRP[k].let===!!BRP[L.src].let).flatMap(k=>BRPI[k]);
+    it.forEach(x=>Q.push({k:'same',x,a:'kn',b:'ta'}));shuf(it).slice(0,3).forEach(x=>Q.push({k:'same',x,a:'ta',b:'kn'}));
+    if(!BRP[L.src].let)shuf(it).slice(0,3).forEach(x=>Q.push({k:'pmean',x}));
+    const uniq=[];shuf(it).forEach(x=>{if(!uniq.some(y=>y.in('ta')===x.in('ta')||y.in('kn')===x.in('kn')))uniq.push(x)});
+    Q=shuf(Q);if(uniq.length>=3)Q.splice(Math.floor(Q.length/2),0,{k:'match',xs:uniq.slice(0,5),a:'kn',b:'ta'});
+    return run({T:'ta',F:'kn',L,learn:it,note:BRP[L.src].note,Q,pool:all,restart:()=>startLevel(L)})}
+  if(L.k==='bs'){const all=Object.keys(BRSI).flatMap(k=>BRSI[k]);it.forEach(x=>Q.push({k:'sbuild',x}));shuf(it).slice(0,3).forEach(x=>Q.push({k:'smean',x}));
+    return run({T:'ta',F:'kn',L,sents:it,note:BRS[L.src].note,Q:shuf(Q),pool:all,restart:()=>startLevel(L)})}
   if(L.k==='w'){const aks=it.flatMap(w=>w.aks);
     it.forEach(w=>{Q.push({k:'wpic',w},{k:'wbuild',w})});shuf(it).slice(0,2).forEach(w=>Q.push({k:'wmean',w}));
     shuf(aks).slice(0,3).forEach(x=>Q.push({k:'sound',x,a:T}));shuf(aks.filter(x=>x.in(F))).slice(0,2).forEach(x=>Q.push({k:'same',x,a:T,b:F}));
@@ -474,7 +540,7 @@ function startLevel(L){
   run({T,F,L,learn:L.k==='s'?it.filter((_,i)=>i%3===0):it,Q,pool,restart:()=>startLevel(L)});
 }
 let R,cur,mode,qi,hp,miss;
-function run(r){R=r;qi=0;hp=5;miss=0;$('ov').style.display='flex';document.body.style.overflow='hidden';if(r.words||r.learn)learn();else show()}
+function run(r){R=r;qi=0;hp=5;miss=0;$('ov').style.display='flex';document.body.style.overflow='hidden';if(r.words||r.learn||r.sents)learn();else show()}
 function hearts(){$('qhp').innerHTML=HEART+hp;$('qbar').style.width=(100*qi/R.Q.length)+'%'}
 function foot(st,fb,fa,lbl,dis){$('qf').className='foot'+(st?' '+st:'');$('fb').textContent=fb;$('fa').innerHTML=fa;$('qgo').textContent=lbl;$('qgo').disabled=!!dis}
 /* "See in chart": this letter across every script, and its row in the full chart, highlighted */
@@ -486,8 +552,10 @@ function chartSheet(it,label){const mk2=(r,s)=>r.in(s);let h=`<h3>${esc(label||i
   $('sht').textContent='Chart: '+(label||it.r);$('shb').innerHTML=h;$('sh').style.display='flex';$('shb').scrollTop=0}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-chart]');if(b){const it=REG[+b.dataset.chart];chartSheet(it.item||it,it.t?it.t+' ('+it.r+')':null)}});
 function learn(){mode='learn';hearts();const{T,F}=R,tc=fc(T),ff=fc(F);let h='';
+  if(R.sents){h=`<div class="lab">New in this lesson</div><p class="ro">${R.note}</p>`+R.sents.map(x=>`<div class="card"><div class="row"><div>${x.kn?`<div class="kn" style="font-size:20px">${x.kn} <span class="ro">${x.knr}</span></div>`:''}<div class="ta" style="font-size:28px;font-weight:600;line-height:1.3">${x.t}</div><div><b>${x.r}</b> — ${esc(x.m)}</div>${x.g?`<div class="gl">${x.g.map(p=>`<span>${esc(p[0])} = ${esc(p[1])}</span>`).join('')}</div>`:''}</div>${spk(x.t,'ta')}${recBtn(x.t,'ta')}</div></div>`).join('');$('qb').innerHTML=h;$('qb').scrollTop=0;return foot('','','','Start practice',false)}
+  if(R.note&&R.learn)h=`<p class="ro" style="margin-top:0">${R.note}</p>`;
   if(R.words){R.steps=[];R.words.forEach((w,wi)=>{R.steps.push({t:'w',w,wi});w.aks.forEach((a,i)=>R.steps.push({t:'a',w,a,i}));R.steps.push({t:'r',w})});R.si=0;return step()}
-  h=`<div class="lab">New in this lesson</div>`+R.learn.map(x=>`<div class="card"><div class="row"><div><span class="big ${tc}" style="font-size:44px">${x.in(T)}</span>${x.in(F)?` <span class="ro">${nm(F)}:</span> <span class="${ff}" style="font-size:30px">${x.in(F)}</span>`:''}<div><b>${x.r||'(no vowel)'}</b> — ${esc(x.h)}${x.g&&T==='ta'?' · grantha letter':''}</div>${cbtn(x)}</div>${spk(x.in(T),T,altOf(x))}${recBtn(x.in(T),T)}</div></div>`).join('');
+  h+=`<div class="lab">New in this lesson</div>`+R.learn.map(x=>`<div class="card"><div class="row"><div><span class="big ${tc}" style="font-size:44px">${x.in(T)}</span>${x.in(F)?` <span class="ro">${nm(F)}:</span> <span class="${ff}" style="font-size:30px">${x.in(F)}</span>`:''}<div><b>${x.r||'(no vowel)'}</b> — ${esc(x.h)}${x.g&&T==='ta'?' · grantha letter':''}</div>${cbtn(x)}</div>${spk(x.in(T),T,altOf(x))}${recBtn(x.in(T),T)}</div></div>`).join('');
   $('qb').innerHTML=h;$('qb').scrollTop=0;foot('','','','Start practice',false)}
 /* word lessons go one step at a time: the word with its picture, then each letter, then the word again */
 function step(){const st=R.steps[R.si],{T,F}=R,tc=fc(T),ff=fc(F),w=st.w,n=w.aks.length,rtl=T==='ur'?'dir="rtl"':'';let h='';
@@ -511,6 +579,10 @@ function show(){
   if(q.k==='match'){cur.l=shuf(q.xs);cur.r=shuf(q.xs);cur.left=-1;cur.n=0;h=`<div class="lab">Match ${nm(q.a)} to ${nm(q.b)}</div><div class="mgrid"><div class="opts">${cur.l.map((o,j)=>`<button class="op L ${fc(q.a)}" data-ml="${j}">${o.in(q.a)}</button>`).join('')}</div><div class="opts">${cur.r.map((o,j)=>`<button class="op L ${fc(q.b)}" data-mr="${j}">${o.in(q.b)}</button>`).join('')}</div></div>`}
   if(q.k==='wpic'){const w=q.w;cur.o=opts(w,R.words.concat(R.all),y=>y.w,()=>true);h=`<div class="lab">Which word is this?</div><div class="pic">${w.e}</div><div class="opts">${cur.o.map((o,j)=>`<button class="op L ${fc(R.T)}" data-o="${j}" style="font-size:28px">${o.w}</button>`).join('')}</div>`}
   if(q.k==='wmean'){const w=q.w;cur.o=opts(w,R.words.concat(R.all),y=>y.m,()=>true);h=`<div class="lab">What does this word mean?</div>${prm(w.w,R.T,w.dev,`<div class="ro">${w.r}</div>`)}<div class="opts">${cur.o.map((o,j)=>`<button class="op" data-o="${j}"><span style="font-size:30px">${o.e||''}</span><br>${o.m}</button>`).join('')}</div>`}
+  if(q.k==='pmean'){cur.o=opts(x,R.pool,y=>y.m,()=>true);h=`<div class="lab">What does this Tamil word mean?</div>${prm(x.in('ta'),'ta','')}<div class="opts">${cur.o.map((o,j)=>`<button class="op" data-o="${j}"><span style="font-size:28px">${o.e}</span><br>${esc(o.m)}</button>`).join('')}</div>`}
+  if(q.k==='smean'){cur.o=opts(x,R.pool,y=>y.m,()=>true);h=`<div class="lab">What does this mean?</div>${prm(x.t,'ta','',`<div class="ro">${x.r}</div>`)}<div class="opts" style="grid-template-columns:1fr">${cur.o.map((o,j)=>`<button class="op" data-o="${j}">${esc(o.m)}</button>`).join('')}</div>`}
+  if(q.k==='sbuild'){const w=x.t.split(' '),ex=shuf(R.pool.filter(y=>y!==x).flatMap(y=>y.t.split(' ')).filter(t=>!w.includes(t)));cur.tiles=shuf(w.concat([...new Set(ex)].slice(0,3)));cur.ans=[];
+    h=`<div class="lab">Say it in Tamil</div><div class="prm"><div>${x.kn?`<div class="kn" style="font-size:22px">${x.kn}</div>`:''}<div class="mid">${esc(x.m)}</div></div></div><div class="ansl ta" id="ansl"></div><div class="tiles">${cur.tiles.map((t,j)=>`<button class="tile ta" data-t="${j}" style="font-size:22px">${t}</button>`).join('')}</div>`}
   if(q.k==='wbuild'){const w=q.w,ex=shuf(R.pool.filter(a=>!w.aks.some(b=>b.t===a.t))).map(a=>a.t);cur.tiles=shuf(w.aks.map(a=>a.t).concat([...new Set(ex)].slice(0,3)));cur.ans=[];
     h=`<div class="lab">Build the word for "${w.m}"</div><div class="pic sm">${w.e}</div><p class="ro">Tap the ${w.aks.length} letters in reading order${R.T==='ur'?' (right to left)':''} — ${w.r}</p><div class="ansl ${fc(R.T)}" id="ansl" ${R.T==='ur'?'dir="rtl"':''}></div><div class="tiles">${cur.tiles.map((t,j)=>`<button class="tile ${fc(R.T)}" data-t="${j}">${t}</button>`).join('')}</div>`}
   $('qb').innerHTML=h;$('qb').scrollTop=0;foot('','','','Check',true);
@@ -532,15 +604,18 @@ $('qb').addEventListener('click',e=>{
 });
 function check(){
   const q=R.Q[qi],x=q.x;let right;
-  if(q.k==='wbuild')right=cur.ans.map(j=>cur.tiles[j]).join('')===q.w.aks.map(a=>a.t).join('');
+  if(q.k==='sbuild')right=cur.ans.map(j=>cur.tiles[j]).join(' ')===x.t;
+  else if(q.k==='pmean'||q.k==='smean')right=cur.o[cur.pick].m===x.m;
+  else if(q.k==='wbuild')right=cur.ans.map(j=>cur.tiles[j]).join('')===q.w.aks.map(a=>a.t).join('');
   else if(q.k==='twin'||q.k==='which')right=cur.sc[cur.pick]===q.s;
   else if(q.k==='wmean')right=cur.o[cur.pick].m===q.w.m;
   else if(q.k==='wpic')right=cur.o[cur.pick].w===q.w.w;
   else right=cur.o[cur.pick]===x;
   cur.done=1;
-  document.querySelectorAll('.op').forEach((o,j)=>{const ok=q.k==='twin'||q.k==='which'?cur.sc[j]===q.s:q.k==='wmean'?cur.o[j].m===q.w.m:q.k==='wpic'?cur.o[j].w===q.w.w:cur.o[j]===x;if(ok)o.classList.add('ok');else if(j===cur.pick)o.classList.add('no')});
+  document.querySelectorAll('.op').forEach((o,j)=>{const ok=q.k==='twin'||q.k==='which'?cur.sc[j]===q.s:q.k==='wmean'?cur.o[j].m===q.w.m:q.k==='pmean'||q.k==='smean'?cur.o[j].m===x.m:q.k==='wpic'?cur.o[j].w===q.w.w:cur.o[j]===x;if(ok)o.classList.add('ok');else if(j===cur.pick)o.classList.add('no')});
   const extra=q.k==='twin'||q.k==='which'?`This is ${nm(q.s)}. `:'';
-  const fa=q.w?wordF(q.w):extra+allF(x)+'<br>'+cbtn(x);
+  const fa=q.w?wordF(q.w):(q.k==='sbuild'||q.k==='smean')?`<span class="ta">${x.t}</span> · ${x.r} — ${esc(x.m)}${x.g?'<br><small>'+x.g.map(p=>esc(p[0])+' = '+esc(p[1])).join(' · ')+'</small>':''}`:x.key&&x.key[0]==='p'?`<span class="kn">${x.in('kn')}</span> → <span class="ta">${x.in('ta')}</span><br><small>${esc(x.h)}</small>`:extra+allF(x)+'<br>'+cbtn(x);
+  if((q.k==='sbuild'||q.k==='smean')&&right)say(x.t,'ta');
   if(q.w&&right)say(q.w.w,R.T,q.w.dev);
   if(right)foot('ok',['Correct!','Nice!','Super!','Well done!'][Math.floor(Math.random()*4)],fa,'Continue',false);
   else{hp--;miss++;R.Q.push(q);foot('no','Not quite.',fa,hp>0?'Got it':'See result',false)}
