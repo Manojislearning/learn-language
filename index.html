@@ -92,6 +92,7 @@ table.bk td button:active{background:light-dark(#fff3c4,#3a2f0a)}
 <section class="view on" id="lv">
 <div class="pair"><div class="lab2">I know</div><div class="chips" id="pFrom"></div><div class="lab2">I'm learning</div><div class="chips" id="pTo"></div></div>
 <div id="lvls"></div>
+<p class="ro" style="text-align:center" data-appv></p>
 <div class="vs" data-vs></div>
 </section>
 
@@ -140,6 +141,7 @@ table.bk td button:active{background:light-dark(#fff3c4,#3a2f0a)}
 <p class="ro" id="rCount"></p>
 <div class="two"><button class="btn y" id="rExp">Export recordings</button><button class="btn" id="rImp">Import recordings</button></div><input type="file" id="rFile" accept=".json,application/json" hidden>
 <p class="ro">Recordings stay on the phone that made them. To use a friend's recordings, they tap Export and send you the file; you tap Import. Recording needs the app opened in Chrome (not inside the Claude app).</p>
+<p><b data-appv></b> · If something new is missing, close the app fully and open it again.</p>
 <p><b>Install as an app:</b> open the page in Chrome, tap the ⋮ menu, then "Add to Home screen" or "Install app". It works offline after the first visit.</p>
 <div class="vs" data-vs></div>
 <p class="ro">If a speaker button is silent: on Android open Settings → Text-to-speech → Google and install voice data for Tamil, Malayalam, Kannada, Telugu, Hindi, Marathi and Urdu. Missing voices fall back to the Hindi voice, which reads the matching letters.</p>
@@ -457,6 +459,7 @@ function levels(){
   let sec='';LV.forEach(L=>{if(L.sec)sec=L.sec;const it=lvItems(L,T,S.from);if(!it.length)return;if(sec){h+=(h?'</div>':'')+`<div class="sec">${sec}</div><div class="lvl">`;sec=''}
     const g=L.k==='bs'?BRS[L.src].e+' '+it[0].t:L.k==='bp'?it.slice(0,2).map(x=>x.in('kn')+'→'+x.in('ta')).join(' '):L.k==='w'?it.map(x=>x.e).join(''):(L.k==='s'?it.filter((_,i)=>i%3===0):it).slice(0,5).map(x=>x.in(T)).join(' ');
     h+=`<button class="lc ${S.done[T+L.id]?'done':''} ${nx===L?'next':''}" data-lv="${L.id}"><b>${L.name}</b><span class="g ${c}">${g}</span><small>${L.k==='bs'?it.length+' phrases':L.k==='bp'?it.length+(BRP[L.src].let?' letters':' word pairs')+' · with Kannada':L.k==='w'?it.length+' words':it.length+' letters'}</small></button>`});
+  if(T!=='ta')h=`<div class="grp" style="margin-top:12px">Learning Tamil? Choose <b>Tamil</b> under "I'm learning" to see the <b>Kannada → Tamil bridge</b> and <b>Texting in Tamil</b>.</div>`+h;
   $('lvls').innerHTML=h+'</div>';vstat();
 }
 $('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
@@ -681,7 +684,12 @@ $('rSc').innerHTML=chipL('rl',S.to);
 $('info').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.rl){$('rSc').innerHTML=chipL('rl',b.dataset.rl);recList(b.dataset.rl)}if(b.id==='rExp')exportRec();if(b.id==='rImp')$('rFile').click()});
 $('rFile').addEventListener('change',e=>{const f=e.target.files[0];if(f)importRec(f);e.target.value=''});
 levels();chart();combos();mixed();vstat();recCount();
-try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js')}catch(e){}
+/* app updates: check for a new version on every launch and reload once it is ready */
+const APPV=7;
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname)){
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})}).catch(()=>{});
+  let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded&&!$('ov').style.display.includes('flex')){reloaded=true;location.reload()}})}}catch(e){}
+document.querySelectorAll('[data-appv]').forEach(e=>e.textContent='App version '+APPV);
 }
 </script>
 <div id="toast" role="status" aria-live="polite"></div>
