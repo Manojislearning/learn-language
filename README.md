@@ -13,6 +13,7 @@ Live app: https://manojislearning.github.io/learn-language/
 - **Kannada → Tamil bridge** (when learning Tamil): sound rules (ಹ→ப, ಬ→வ, -e→-ai, dropping -u), same-root words, Kannada-letter → Tamil-letter, and everyday spoken sentences side by side.
 - **Texting in Tamil**: sweet, flirty and spicy (not graphic) phrases in spoken Tamil, with word-by-word meanings.
 - **Mixed review**: *All words mixed* (10 random words from every level of the language you're learning) and *Same sound, different meaning* (look-alike words across languages, like Hindi आम mango vs Tamil ஆம் yes).
+- **Shloka in Kannada script** (when learning Sanskrit): Bhagavad Gita 2.47 in 5 lessons — the verse, word meanings in Kannada, how the words join (sandhi), and building it from memory.
 - **Chart**: every letter lined up by sound across six scripts (Devanagari letters used by only some of Hindi / Marathi / Sanskrit are tagged H, M, S), plus extra sounds like q, x, ġ, z, f. Tap a consonant to see all its vowel forms.
 - **Combos**: the full table of every consonant with every vowel sign, for any script.
 - **Mixed**: look-alike letters, sound-alike letters, Kannada–Telugu twins and Hindi–Urdu sound pairs, plus a mixed quiz.

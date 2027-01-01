@@ -156,6 +156,7 @@ table.bk td button:active{background:light-dark(#fff3c4,#3a2f0a)}
 .gl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.gl span{background:light-dark(#fff3c4,#3a2f0a);border-radius:8px;padding:0 8px;font-size:14px}
 /* Nastaliq letters hang far below the line: give Urdu room so labels never sit on them */
 .big.ur,.op.L.ur,.tile.ur,.mid.ur,.strip.ur span,.lt.ur b,.ak b.ur,.rrow b.ur{line-height:2;overflow:visible}.big.ur{padding-bottom:.45em;display:block}.prm .big.ur+.tag,.prm .big.ur+div{margin-top:6px}
+.op.kn,.op .kn{font-size:21px;line-height:1.5}
 .card.ff .row{align-items:center}.vsdiv{text-align:center;color:var(--red);font-weight:800;font-size:20px;margin:2px 0}
 #ov,#sh{position:fixed;inset:0;background:var(--bg);z-index:10;display:none;flex-direction:column}#sh{z-index:12}
 .pic{font-size:96px;text-align:center;line-height:1.2;margin:0 0 6px}.pic.sm{font-size:64px}
@@ -420,7 +421,17 @@ const FF=[
 [['ta','பால்','pāl','milk','🥛'],['hi','पाल','pāl','sail (of a boat)','⛵']],
 [['ta','வாய்','vāy','mouth','👄'],['hi','वायु','vāyu','air / wind','🌬️']]];
 const FFI=FF.flatMap((p,i)=>p.map((x,j)=>({key:'f'+i+j,pi:i,l:x[0],t:x[1],r:x[2],m:x[3],e:x[4],o:p[1-j]})));
+/* Bhagavad Gita 2.47, taught through Kannada script and Kannada meanings (shown when learning Sanskrit) */
+const SH={l1:['ಕರ್ಮಣ್ಯೇವಾಧಿಕಾರಸ್ತೇ','ಮಾ','ಫಲೇಷು','ಕದಾಚನ'],l2:['ಮಾ','ಕರ್ಮಫಲಹೇತುರ್ಭೂರ್ಮಾ','ತೇ','ಸಂಗೋಽಸ್ತ್ವಕರ್ಮಣಿ'],
+r1:'karmaṇy-evādhikāras te mā phaleṣu kadācana',r2:'mā karma-phala-hetur bhūr mā te saṅgo \'stv akarmaṇi',
+knm:'ನಿನಗೆ ಕರ್ಮ ಮಾಡುವುದರಲ್ಲಿ ಮಾತ್ರ ಅಧಿಕಾರವಿದೆ, ಅದರ ಫಲಗಳಲ್ಲಿ ಎಂದಿಗೂ ಇಲ್ಲ. ಫಲವೇ ನಿನ್ನ ಕೆಲಸಕ್ಕೆ ಕಾರಣವಾಗದಿರಲಿ; ಕೆಲಸ ಮಾಡದಿರುವುದರಲ್ಲೂ ನಿನಗೆ ಆಸಕ್ತಿ ಬೇಡ.',
+en:'Your right is to the work alone, never to its results. Do not let results be your reason for acting, and do not cling to doing nothing either.',
+wrong:['ನಿನಗೆ ಫಲಗಳಲ್ಲಿ ಮಾತ್ರ ಅಧಿಕಾರವಿದೆ, ಕೆಲಸದಲ್ಲಿ ಇಲ್ಲ.','ಕೆಲಸ ಮಾಡದೆ ಇರುವುದೇ ಅತ್ಯುತ್ತಮ ಮಾರ್ಗ.'],
+w1:[['ಕರ್ಮಣಿ','karmaṇi','ಕೆಲಸದಲ್ಲಿ','in work / in action'],['ಏವ','eva','ಮಾತ್ರ','only'],['ಅಧಿಕಾರಃ','adhikāraḥ','ಹಕ್ಕು, ಅಧಿಕಾರ','right'],['ತೇ','te','ನಿನಗೆ','to you / your'],['ಮಾ','mā','ಇಲ್ಲ','not'],['ಫಲೇಷು','phaleṣu','ಫಲಗಳಲ್ಲಿ','in the results'],['ಕದಾಚನ','kadācana','ಎಂದಿಗೂ','ever, at any time']],
+w2:[['ಮಾ','mā','ಬೇಡ','do not'],['ಕರ್ಮಫಲಹೇತುಃ','karma-phala-hetuḥ','ಕರ್ಮಫಲಕ್ಕೆ ಕಾರಣ','one who acts for the results'],['ಭೂಃ','bhūḥ','ಆಗು','be, become'],['ಮಾ','mā','ಬೇಡ','do not'],['ತೇ','te','ನಿನಗೆ','to you / your'],['ಸಂಗಃ','saṅgaḥ','ಆಸಕ್ತಿ, ಅಂಟು','attachment'],['ಅಸ್ತು','astu','ಇರಲಿ','let there be'],['ಅಕರ್ಮಣಿ','akarmaṇi','ಕೆಲಸ ಮಾಡದಿರುವುದರಲ್ಲಿ','in not acting']],
+sd:[['ಕರ್ಮಣಿ','ಏವ','ಕರ್ಮಣ್ಯೇವ','i + e → ye','ಇ ಮತ್ತು ಏ ಸೇರಿ ಯೇ ಆಗುತ್ತದೆ'],['ಏವ','ಅಧಿಕಾರಃ','ಏವಾಧಿಕಾರಃ','a + a → ā','ಅ ಮತ್ತು ಅ ಸೇರಿ ಆ ಆಗುತ್ತದೆ'],['ಅಧಿಕಾರಃ','ತೇ','ಅಧಿಕಾರಸ್ತೇ','ḥ + t → st','ವಿಸರ್ಗ (ಃ) ತ ಮುಂದೆ ಸ್ ಆಗುತ್ತದೆ'],['ಹೇತುಃ','ಭೂಃ','ಹೇತುರ್ಭೂಃ','ḥ → r before bh','ವಿಸರ್ಗ ಭ ಮುಂದೆ ರ್ ಆಗುತ್ತದೆ'],['ಭೂಃ','ಮಾ','ಭೂರ್ಮಾ','ḥ → r before m','ವಿಸರ್ಗ ಮ ಮುಂದೆ ರ್ ಆಗುತ್ತದೆ'],['ಸಂಗಃ','ಅಸ್ತು','ಸಂಗೋಽಸ್ತು','aḥ + a → o + ಽ','ಅಃ + ಅ → ಓ, ಮತ್ತು ಅ ಮಾಯವಾಗಿ ಅವಗ್ರಹ (ಽ) ಬರುತ್ತದೆ'],['ಅಸ್ತು','ಅಕರ್ಮಣಿ','ಅಸ್ತ್ವಕರ್ಮಣಿ','u + a → va','ಉ ಮತ್ತು ಅ ಸೇರಿ ವ ಆಗುತ್ತದೆ']]};
 const LV=[
+{id:'g1',sec:'Shloka in Kannada script: Bhagavad Gita 2.47',only:'sa',name:'Meet the shloka',k:'sh',part:'intro'},{id:'g2',only:'sa',name:'Words of line 1',k:'sh',part:'w1'},{id:'g3',only:'sa',name:'Words of line 2',k:'sh',part:'w2'},{id:'g4',only:'sa',name:'How words join (sandhi)',k:'sh',part:'sd'},{id:'g5',only:'sa',name:'Say the whole shloka',k:'sh',part:'all'},
 {id:'mx',sec:'Mixed review',name:'All words mixed',k:'mx'},{id:'ff',name:'Same sound, different meaning',k:'ff'},
 {id:'b1',sec:'Kannada → Tamil bridge',only:'ta',name:'Sound rule: ಹ → ப',k:'bp',src:'hp'},{id:'b2',only:'ta',name:'Sound rule: ಬ → வ',k:'bp',src:'bv'},{id:'b3',only:'ta',name:'Sound rule: -e → -ai',k:'bp',src:'eai'},{id:'b4',only:'ta',name:'Sound rule: drop the -u',k:'bp',src:'du'},{id:'b5',only:'ta',name:'Same words 1',k:'bp',src:'same1'},{id:'b6',only:'ta',name:'Same words 2',k:'bp',src:'same2'},{id:'b7',only:'ta',name:'Kannada letter → Tamil letter',k:'bp',src:'let'},{id:'b8',only:'ta',name:'Talk 1',k:'bs',src:'talk1'},{id:'b9',only:'ta',name:'Talk 2',k:'bs',src:'talk2'},
 {id:'t1',sec:'Texting in Tamil: love & flirting',only:'ta',name:'Sweet & romantic',k:'bs',src:'tx1'},{id:'t2',only:'ta',name:'Flirty & teasing',k:'bs',src:'tx2'},{id:'t3',only:'ta',name:'Spicy (not graphic)',k:'bs',src:'tx3'},
@@ -471,6 +482,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(
 /* ---------- levels view ---------- */
 function lvItems(L,T,F){
   if(L.only&&L.only!==T)return [];
+  if(L.k==='sh')return SH[L.part]||[1];
   if(L.k==='mx')return allWords(T);if(L.k==='ff')return FFI;
   if(L.k==='bp')return BRPI[L.src];if(L.k==='bs')return BRSI[L.src];
   if(L.k==='v'||L.k==='c')return L.offs.map(byRef).filter(x=>x&&x.in(T));
@@ -483,8 +495,8 @@ function levels(){
   $('pFrom').innerHTML=chipL('from',S.from,S.to);$('pTo').innerHTML=chipL('to',S.to,S.from);
   const T=S.to,c=fc(T);let h='',nx=LV.find(L=>!S.done[T+L.id]&&lvItems(L,T,S.from).length);
   let sec='';LV.forEach(L=>{if(L.sec)sec=L.sec;const it=lvItems(L,T,S.from);if(!it.length)return;if(sec){h+=(h?'</div>':'')+`<div class="sec">${sec}</div><div class="lvl">`;sec=''}
-    const g=L.k==='mx'?'🔀 '+it.slice(0,4).map(x=>x.e).join(''):L.k==='ff'?'<span class="hi">आम</span> ≠ <span class="ta">ஆம்</span>':L.k==='bs'?BRS[L.src].e+' '+it[0].t:L.k==='bp'?it.slice(0,2).map(x=>x.in('kn')+'→'+x.in('ta')).join(' '):L.k==='w'?it.map(x=>x.e).join(''):(L.k==='s'?it.filter((_,i)=>i%3===0):it).slice(0,5).map(x=>x.in(T)).join(' ');
-    h+=`<button class="lc ${S.done[T+L.id]?'done':''} ${nx===L?'next':''}" data-lv="${L.id}"><b>${L.name}</b><span class="g ${c}">${g}</span><small>${L.k==='mx'?it.length+' words · 10 each time':L.k==='ff'?FF.length+' word pairs · all languages':L.k==='bs'?it.length+' phrases':L.k==='bp'?it.length+(BRP[L.src].let?' letters':' word pairs')+' · with Kannada':L.k==='w'?it.length+' words':it.length+' letters'}</small></button>`});
+    const g=L.k==='sh'?'<span class="kn">🕉️ '+(L.part==='w2'?'ಮಾ ಕರ್ಮಫಲ…':L.part==='sd'?'ಕರ್ಮಣಿ+ಏವ':'ಕರ್ಮಣ್ಯೇವ…')+'</span>':L.k==='mx'?'🔀 '+it.slice(0,4).map(x=>x.e).join(''):L.k==='ff'?'<span class="hi">आम</span> ≠ <span class="ta">ஆம்</span>':L.k==='bs'?BRS[L.src].e+' '+it[0].t:L.k==='bp'?it.slice(0,2).map(x=>x.in('kn')+'→'+x.in('ta')).join(' '):L.k==='w'?it.map(x=>x.e).join(''):(L.k==='s'?it.filter((_,i)=>i%3===0):it).slice(0,5).map(x=>x.in(T)).join(' ');
+    h+=`<button class="lc ${S.done[T+L.id]?'done':''} ${nx===L?'next':''}" data-lv="${L.id}"><b>${L.name}</b><span class="g ${c}">${g}</span><small>${L.k==='sh'?'through Kannada':L.k==='mx'?it.length+' words · 10 each time':L.k==='ff'?FF.length+' word pairs · all languages':L.k==='bs'?it.length+' phrases':L.k==='bp'?it.length+(BRP[L.src].let?' letters':' word pairs')+' · with Kannada':L.k==='w'?it.length+' words':it.length+' letters'}</small></button>`});
   if(T!=='ta')h=`<div class="grp" style="margin-top:12px">Learning Tamil? Choose <b>Tamil</b> under "I'm learning" to see the <b>Kannada → Tamil bridge</b> and <b>Texting in Tamil</b>.</div>`+h;
   $('lvls').innerHTML=h+'</div>';vstat();
 }
@@ -553,7 +565,29 @@ document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.cl
 /* every word of one language: kindergarten + picture words (+ Tamil bridge phrases) */
 function allWords(T){const out=[];Object.keys(KG).forEach(th=>KGW(th,T).forEach(w=>out.push(w)));W[T].forEach(w=>out.push(w));
   return out.map(([w,r,m,e,dev,ov])=>({w,r,m,e,dev:dev||(DEV.includes(T)?w:toDeva(w,T)),aks:aksharas(w,T,ov)}))}
+/* shloka lessons: Kannada script, Kannada meanings, English underneath */
+function shLevel(L){const K2=t=>`<span class="kn">${t}</span>`,line=(a,r)=>`<div class="kn" style="font-size:24px;line-height:1.6;font-weight:600">${a.join(' ')}</div><div class="ro">${r}</div>`;
+  const full=`<div class="card"><div class="row"><div>${line(SH.l1,SH.r1)}${line(SH.l2,SH.r2)}</div>${spk(SH.l1.join(' ')+' '+SH.l2.join(' '),'kn')}${recBtn(SH.l1.join(' ')+' '+SH.l2.join(' '),'kn')}</div></div>`;
+  const mean=`<div class="card"><b>ಅರ್ಥ (meaning)</b><p class="kn" style="margin:4px 0;font-size:18px">${SH.knm}</p><p class="ro" style="margin:0">${SH.en}</p></div>`;
+  const wcard=w=>`<div class="card"><div class="row"><div><b class="kn" style="font-size:30px">${w[0]}</b> <span class="ro">${w[1]}</span><div class="kn" style="font-size:18px">= ${w[2]}</div><div class="ro">${w[3]}</div></div>${spk(w[0],'kn')}</div></div>`;
+  const allW=SH.w1.concat(SH.w2),mOpts=w=>{const o=[w[2]];for(const x of shuf(allW))if(o.length<4&&!o.includes(x[2]))o.push(x[2]);return o};
+  const meanQ=w=>({k:'ch',lab:`What does ${K2(w[0])} mean?`,pr:prm(w[0],'kn','',`<div class="ro">${w[1]}</div>`),opts:mOpts(w).map(K2),ans:K2(w[2]),fb:`${K2(w[0])} (${w[1]}) = ${K2(w[2])} · ${w[3]}`});
+  const buildQ=(toks,r,lab,extra)=>({k:'bd',lab,pr:`<p class="ro">${r}</p>`,tokens:toks,extra:extra||[],fb:`${K2(toks.join(' '))}<br><small>${r}</small>`});
+  const fullQ={k:'ch',lab:'What does the shloka say?',pr:'',opts:[SH.knm].concat(SH.wrong).map(K2),ans:K2(SH.knm),fb:`${K2(SH.knm)}<br><small>${SH.en}</small>`};
+  let html='',Q=[];
+  if(L.part==='intro'){html=`<div class="lab">Bhagavad Gita 2.47</div><p class="ro">One of the best-known verses of the Gita: Krishna tells Arjuna to do his duty without worrying about the results. Here it is in Kannada script. Listen, then read along.</p>${full}${mean}<p class="ro">Tip: tap the red mic and record yourself saying it, or ask someone who chants it well.</p>`;
+    Q=[fullQ,buildQ(SH.l1,SH.r1,'Put line 1 in order',['ತೇ']),buildQ(SH.l2,SH.r2,'Put line 2 in order',['ಫಲೇಷು']),fullQ]}
+  if(L.part==='w1'||L.part==='w2'){const ws=SH[L.part],uniq=ws.filter((w,i)=>ws.findIndex(x=>x[0]===w[0])===i);
+    html=`<div class="lab">Words of line ${L.part==='w1'?1:2}</div><p class="ro">In the shloka these words are joined together (sandhi). Here they are one by one, with their Kannada meaning.</p>${line(L.part==='w1'?SH.l1:SH.l2,L.part==='w1'?SH.r1:SH.r2)}`+uniq.map(wcard).join('');
+    Q=shuf(uniq.map(meanQ)).concat([buildQ(ws.map(w=>w[0]),ws.map(w=>w[1]).join(' '),`Put the words of line ${L.part==='w1'?1:2} in order`)])}
+  if(L.part==='sd'){html=`<div class="lab">How the words join</div><p class="ro">Sanskrit joins words when the sounds meet. That is why ಕರ್ಮಣಿ + ಏವ is written ಕರ್ಮಣ್ಯೇವ.</p>`+SH.sd.map(d=>`<div class="card"><div class="kn" style="font-size:24px">${d[0]} + ${d[1]} → <b>${d[2]}</b></div><div class="kn">${d[4]}</div><div class="ro">${d[3]}</div></div>`).join('');
+    Q=shuf(SH.sd.map(d=>{const o=[d[2]];for(const x of shuf(SH.sd))if(o.length<4&&!o.includes(x[2]))o.push(x[2]);return{k:'ch',lab:`${K2(d[0])} + ${K2(d[1])} = ?`,pr:'',oc:'kn',opts:o.map(K2),ans:K2(d[2]),fb:`${K2(d[0]+' + '+d[1]+' → '+d[2])}<br><small>${d[3]} · ${K2(d[4])}</small>`}}))}
+  if(L.part==='all'){html=`<div class="lab">Say the whole shloka</div><p class="ro">Read it aloud two or three times, then build it from memory.</p>${full}${mean}`;
+    const blank=(toks,i,r)=>{const o=[toks[i]];for(const x of shuf(SH.l1.concat(SH.l2)))if(o.length<4&&!o.includes(x))o.push(x);return{k:'ch',lab:'Fill in the missing part',pr:`<div class="kn" style="font-size:22px;line-height:1.6;margin-bottom:12px">${toks.map((t,j)=>j===i?'____':t).join(' ')}</div>`,oc:'kn',opts:o.map(K2),ans:K2(toks[i]),fb:`${K2(toks.join(' '))}<br><small>${r}</small>`}};
+    Q=[buildQ(SH.l1,SH.r1,'Build line 1',['ತೇ','ಸಂಗೋಽಸ್ತ್ವಕರ್ಮಣಿ']),buildQ(SH.l2,SH.r2,'Build line 2',['ಫಲೇಷು','ಕದಾಚನ']),blank(SH.l1,0,SH.r1),blank(SH.l1,3,SH.r1),blank(SH.l2,1,SH.r2),blank(SH.l2,3,SH.r2),fullQ]}
+  run({T:'kn',F:'kn',doneT:'sa',L,html,Q,pool:[],restart:()=>shLevel(L)})}
 function startLevel(L){
+  if(L.k==='sh')return shLevel(L);
   if(L.k==='mx'){const T=S.to,F=S.from,all=allWords(T),pick=shuf(all).slice(0,10),aks=pick.flatMap(w=>w.aks);let Q=[];
     pick.forEach((w,i)=>Q.push({k:['wpic','wmean','wbuild'][i%3],w}));shuf(aks.filter(x=>x.r)).slice(0,3).forEach(x=>Q.push({k:'sound',x,a:T}));
     if(T==='ta'){const ph=shuf(Object.keys(BRSI).flatMap(k=>BRSI[k])).slice(0,2);ph.forEach(x=>Q.push({k:'sbuild',x}))}
@@ -579,7 +613,7 @@ function startLevel(L){
   run({T,F,L,learn:L.k==='s'?it.filter((_,i)=>i%3===0):it,Q,pool,restart:()=>startLevel(L)});
 }
 let R,cur,mode,qi,hp,miss;
-function run(r){R=r;qi=0;hp=5;miss=0;$('ov').style.display='flex';document.body.style.overflow='hidden';if(r.ffl)learnFF();else if(r.review)show();else if(r.words||r.learn||r.sents)learn();else show()}
+function run(r){R=r;qi=0;hp=5;miss=0;$('ov').style.display='flex';document.body.style.overflow='hidden';if(r.html){mode='learn';hearts();$('qb').innerHTML=r.html;$('qb').scrollTop=0;foot('','','','Start practice',false)}else if(r.ffl)learnFF();else if(r.review)show();else if(r.words||r.learn||r.sents)learn();else show()}
 function hearts(){$('qhp').innerHTML=HEART+hp;$('qbar').style.width=(100*qi/R.Q.length)+'%'}
 function foot(st,fb,fa,lbl,dis){$('qf').className='foot'+(st?' '+st:'');$('fb').textContent=fb;$('fa').innerHTML=fa;$('qgo').textContent=lbl;$('qgo').disabled=!!dis}
 /* "See in chart": this letter across every script, and its row in the full chart, highlighted */
@@ -621,6 +655,8 @@ function show(){
   if(q.k==='match'){cur.l=shuf(q.xs);cur.r=shuf(q.xs);cur.left=-1;cur.n=0;h=`<div class="lab">Match ${nm(q.a)} to ${nm(q.b)}</div><div class="mgrid"><div class="opts">${cur.l.map((o,j)=>`<button class="op L ${fc(q.a)}" data-ml="${j}">${o.in(q.a)}</button>`).join('')}</div><div class="opts">${cur.r.map((o,j)=>`<button class="op L ${fc(q.b)}" data-mr="${j}">${o.in(q.b)}</button>`).join('')}</div></div>`}
   if(q.k==='wpic'){const w=q.w;cur.o=opts(w,R.words.concat(R.all),y=>y.w,()=>true);h=`<div class="lab">Which word is this?</div><div class="pic">${w.e}</div><div class="opts">${cur.o.map((o,j)=>`<button class="op L ${fc(R.T)}" data-o="${j}" style="font-size:28px">${o.w}</button>`).join('')}</div>`}
   if(q.k==='wmean'){const w=q.w;cur.o=opts(w,R.words.concat(R.all),y=>y.m,()=>true);h=`<div class="lab">What does this word mean?</div>${prm(w.w,R.T,w.dev,`<div class="ro">${w.r}</div>`)}<div class="opts">${cur.o.map((o,j)=>`<button class="op" data-o="${j}"><span style="font-size:30px">${o.e||''}</span><br>${o.m}</button>`).join('')}</div>`}
+  if(q.k==='ch'){cur.o=shuf(q.opts.map(m=>({m})));h=`<div class="lab">${q.lab}</div>${q.pr||''}<div class="opts" style="grid-template-columns:1fr">${cur.o.map((o,j)=>`<button class="op ${q.oc||''}" data-o="${j}" style="text-align:left">${o.m}</button>`).join('')}</div>`}
+  if(q.k==='bd'){cur.tiles=shuf(q.tokens.concat(q.extra||[]));cur.ans=[];h=`<div class="lab">${q.lab}</div>${q.pr||''}<div class="ansl kn" id="ansl"></div><div class="tiles">${cur.tiles.map((t,j)=>`<button class="tile kn" data-t="${j}" style="font-size:20px">${t}</button>`).join('')}</div>`}
   if(q.k==='ffq'){const others=shuf(FFI.filter(y=>y.pi!==x.pi));const o=[{m:x.m,e:x.e,ok:1},{m:x.o[3],e:x.o[4]}];for(const y of others){if(o.length>3)break;if(!o.some(z=>z.m===y.m))o.push({m:y.m,e:y.e})}cur.o=shuf(o);
     h=`<div class="lab">What does this mean in ${nm(x.l)}?</div>${prm(x.t,x.l,'',`${tag(x.l)} <span class="ro">${x.r}</span>`)}<div class="opts">${cur.o.map((o,j)=>`<button class="op" data-o="${j}"><span style="font-size:28px">${o.e}</span><br>${esc(o.m)}</button>`).join('')}</div>`}
   if(q.k==='pmean'){cur.o=opts(x,R.pool,y=>y.m,()=>true);h=`<div class="lab">What does this Tamil word mean?</div>${prm(x.in('ta'),'ta','')}<div class="opts">${cur.o.map((o,j)=>`<button class="op" data-o="${j}"><span style="font-size:28px">${o.e}</span><br>${esc(o.m)}</button>`).join('')}</div>`}
@@ -648,7 +684,9 @@ $('qb').addEventListener('click',e=>{
 });
 function check(){
   const q=R.Q[qi],x=q.x;let right;
-  if(q.k==='ffq')right=!!cur.o[cur.pick].ok;
+  if(q.k==='ch')right=cur.o[cur.pick].m===q.ans;
+  else if(q.k==='bd')right=cur.ans.map(j=>cur.tiles[j]).join(' ')===q.tokens.join(' ');
+  else if(q.k==='ffq')right=!!cur.o[cur.pick].ok;
   else if(q.k==='sbuild')right=cur.ans.map(j=>cur.tiles[j]).join(' ')===x.t;
   else if(q.k==='pmean'||q.k==='smean')right=cur.o[cur.pick].m===x.m;
   else if(q.k==='wbuild')right=cur.ans.map(j=>cur.tiles[j]).join('')===q.w.aks.map(a=>a.t).join('');
@@ -657,9 +695,9 @@ function check(){
   else if(q.k==='wpic')right=cur.o[cur.pick].w===q.w.w;
   else right=cur.o[cur.pick]===x;
   cur.done=1;
-  document.querySelectorAll('.op').forEach((o,j)=>{const ok=q.k==='twin'||q.k==='which'?cur.sc[j]===q.s:q.k==='ffq'?!!cur.o[j].ok:q.k==='wmean'?cur.o[j].m===q.w.m:q.k==='pmean'||q.k==='smean'?cur.o[j].m===x.m:q.k==='wpic'?cur.o[j].w===q.w.w:cur.o[j]===x;if(ok)o.classList.add('ok');else if(j===cur.pick)o.classList.add('no')});
+  document.querySelectorAll('.op').forEach((o,j)=>{const ok=q.k==='twin'||q.k==='which'?cur.sc[j]===q.s:q.k==='ch'?cur.o[j].m===q.ans:q.k==='ffq'?!!cur.o[j].ok:q.k==='wmean'?cur.o[j].m===q.w.m:q.k==='pmean'||q.k==='smean'?cur.o[j].m===x.m:q.k==='wpic'?cur.o[j].w===q.w.w:cur.o[j]===x;if(ok)o.classList.add('ok');else if(j===cur.pick)o.classList.add('no')});
   const extra=q.k==='twin'||q.k==='which'?`This is ${nm(q.s)}. `:'';
-  const fa=q.k==='ffq'?`<span class="${fc(x.l)}">${x.t}</span> (${nm(x.l)}) = ${x.e} ${esc(x.m)}<br><small>But <span class="${fc(x.o[0])}">${x.o[1]}</span> (${nm(x.o[0])}, ${x.o[2]}) = ${x.o[4]} ${esc(x.o[3])}</small>`:q.w?wordF(q.w):(q.k==='sbuild'||q.k==='smean')?`<span class="ta">${x.t}</span> · ${x.r} — ${esc(x.m)}${x.g?'<br><small>'+x.g.map(p=>esc(p[0])+' = '+esc(p[1])).join(' · ')+'</small>':''}`:x.key&&x.key[0]==='p'?`<span class="kn">${x.in('kn')}</span> → <span class="ta">${x.in('ta')}</span><br><small>${esc(x.h)}</small>`:extra+allF(x)+'<br>'+cbtn(x);
+  const fa=q.fb?q.fb:q.k==='ffq'?`<span class="${fc(x.l)}">${x.t}</span> (${nm(x.l)}) = ${x.e} ${esc(x.m)}<br><small>But <span class="${fc(x.o[0])}">${x.o[1]}</span> (${nm(x.o[0])}, ${x.o[2]}) = ${x.o[4]} ${esc(x.o[3])}</small>`:q.w?wordF(q.w):(q.k==='sbuild'||q.k==='smean')?`<span class="ta">${x.t}</span> · ${x.r} — ${esc(x.m)}${x.g?'<br><small>'+x.g.map(p=>esc(p[0])+' = '+esc(p[1])).join(' · ')+'</small>':''}`:x.key&&x.key[0]==='p'?`<span class="kn">${x.in('kn')}</span> → <span class="ta">${x.in('ta')}</span><br><small>${esc(x.h)}</small>`:extra+allF(x)+'<br>'+cbtn(x);
   if((q.k==='sbuild'||q.k==='smean')&&right)say(x.t,'ta');
   if(q.w&&right)say(q.w.w,R.T,q.w.dev);
   if(right)foot('ok',['Correct!','Nice!','Super!','Well done!'][Math.floor(Math.random()*4)],fa,'Continue',false);
@@ -668,7 +706,7 @@ function check(){
 }
 function finish(){
   mode='done';const won=hp>0;$('qbar').style.width='100%';let gain=0;
-  if(won){gain=R.L&&!S.done[R.T+R.L.id]?15:10;if(R.L)S.done[R.T+R.L.id]=1;S.xp+=gain;const t=dstr(new Date()),y=new Date();y.setDate(y.getDate()-1);if(S.last!==t){S.streak=S.last===dstr(y)?S.streak+1:1;S.last=t}save()}
+  if(won){gain=R.L&&!S.done[(R.doneT||R.T)+R.L.id]?15:10;if(R.L)S.done[(R.doneT||R.T)+R.L.id]=1;S.xp+=gain;const t=dstr(new Date()),y=new Date();y.setDate(y.getDate()-1);if(S.last!==t){S.streak=S.last===dstr(y)?S.streak+1:1;S.last=t}save()}
   $('qb').innerHTML=won?`<div class="end"><div class="big">Excellent!</div><p class="lab"><span class="ta">அருமை</span> · <span class="ml">കൊള്ളാം</span> · <span class="kn">ಚೆನ್ನಾಗಿದೆ</span> · <span class="te">బాగుంది</span> · <span class="hi">बढ़िया · छान · उत्तमम्</span> · <span class="ur">بہت خوب</span></p><p>+${gain} XP · ${miss} mistake${miss===1?'':'s'} · streak ${S.streak} day${S.streak===1?'':'s'}</p></div>`:`<div class="end"><div class="big" style="color:var(--red)">Try again</div><p>You ran out of hearts. Look at these letters in the chart, then play again.</p></div>`;
   foot('','','',won?'Back':'Play again',false);
 }
@@ -727,7 +765,7 @@ $('info').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('rFile').addEventListener('change',e=>{const f=e.target.files[0];if(f)importRec(f);e.target.value=''});
 levels();chart();combos();mixed();vstat();recCount();
 /* app updates: check for a new version on every launch and reload once it is ready */
-const APPV=9;
+const APPV=10;
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname)){
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})}).catch(()=>{});
   let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded&&!$('ov').style.display.includes('flex')){reloaded=true;location.reload()}})}}catch(e){}
