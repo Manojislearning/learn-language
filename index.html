@@ -154,6 +154,8 @@ table.bk td button:active{background:light-dark(#fff3c4,#3a2f0a)}
 .rrow{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid var(--line)}.rrow>div{flex:1}.rrow b{font-size:26px;font-weight:500;margin-right:8px}.rrow span{font-size:13px;color:var(--mut);display:block;line-height:1.3}.del{border:0;background:none;color:var(--mut);min-width:40px;min-height:44px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
 .gl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.gl span{background:light-dark(#fff3c4,#3a2f0a);border-radius:8px;padding:0 8px;font-size:14px}
+/* Nastaliq letters hang far below the line: give Urdu room so labels never sit on them */
+.big.ur,.op.L.ur,.tile.ur,.mid.ur,.strip.ur span,.lt.ur b,.ak b.ur,.rrow b.ur{line-height:2;overflow:visible}.big.ur{padding-bottom:.45em;display:block}.prm .big.ur+.tag,.prm .big.ur+div{margin-top:6px}
 .card.ff .row{align-items:center}.vsdiv{text-align:center;color:var(--red);font-weight:800;font-size:20px;margin:2px 0}
 #ov,#sh{position:fixed;inset:0;background:var(--bg);z-index:10;display:none;flex-direction:column}#sh{z-index:12}
 .pic{font-size:96px;text-align:center;line-height:1.2;margin:0 0 6px}.pic.sm{font-size:64px}
@@ -725,7 +727,7 @@ $('info').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('rFile').addEventListener('change',e=>{const f=e.target.files[0];if(f)importRec(f);e.target.value=''});
 levels();chart();combos();mixed();vstat();recCount();
 /* app updates: check for a new version on every launch and reload once it is ready */
-const APPV=8;
+const APPV=9;
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname)){
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})}).catch(()=>{});
   let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded&&!$('ov').style.display.includes('flex')){reloaded=true;location.reload()}})}}catch(e){}
