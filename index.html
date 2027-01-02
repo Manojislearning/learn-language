@@ -162,6 +162,8 @@ table.bk td button:active{background:light-dark(#fff3c4,#3a2f0a)}
 .node2.todo{background:var(--line);color:var(--mut);box-shadow:0 7px 0 light-dark(#d4c3ab,#2c2119)}.node2.done{background:var(--yel);color:#3a2a00;box-shadow:0 7px 0 var(--yeld)}
 .pn small{margin-top:12px;font-size:13px;font-weight:700;color:var(--mut);max-width:160px;text-align:center;line-height:1.2}
 .bubble{position:absolute;top:-40px;background:var(--card);border:2px solid var(--line);color:var(--uc);font-weight:800;border-radius:12px;padding:2px 14px;animation:bob 1.2s ease-in-out infinite;z-index:1}@keyframes bob{50%{transform:translateY(-5px)}}
+.endc{color:var(--red);font-weight:800}.big3{font-size:46px;line-height:1.4;display:block}.kn.big3{font-size:38px}
+#qb .lab{font-size:22px}#qb .op{font-size:19px}#qb .op.kn{font-size:22px}.fa{font-size:20px}
 .newb{display:inline-block;color:#9c2a6b;font-weight:800;font-size:14px;letter-spacing:.5px;margin:4px 0 8px}.card.intro{text-align:center}.card.intro .spk{margin:8px auto 0}.card.intro .hbtn{margin:10px auto 0}
 #onb{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;overflow-y:auto;padding:20px 0 40px}
 .ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}.ocard{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:12px;min-height:110px;box-shadow:0 4px 0 var(--line);display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left}.ocard b{font-size:38px;line-height:1.2}.ocard span{font-weight:800;font-size:17px}.ocard small{color:var(--mut);font-size:13px;line-height:1.3}.ocard.on{border-color:var(--red)}
@@ -524,7 +526,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(
 /* ---------- levels view ---------- */
 function lvItems(L,T,F){
   if(L.only&&L.only!==T)return [];if(L.hide&&L.hide())return [];
-  if(L.k==='sq')return [1];if(L.k==='dv2')return L.offs.map(byRef).filter(x=>x&&x.in('sa')&&x.in(F));
+  if(L.k==='sq'||L.k==='gm')return [1];if(L.k==='dv2')return L.offs.map(byRef).filter(x=>x&&x.in('sa')&&x.in(F));
   if(L.k==='sh')return SH[L.part]||[1];if(L.k==='dv')return dvItems(L.part);if(L.k==='rs')return L.part==='sl'?SL[L.si].w:L.part==='read'?SREAD:L.part==='end'?ENDQ:[1];
   if(L.k==='mx')return allWords(T);if(L.k==='ff')return FFI;
   if(L.k==='bp')return BRPI[L.src];if(L.k==='bs')return BRSI[L.src];
@@ -615,13 +617,52 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-help]');if
 /* ---------- Sanskrit shloka course (Duolingo-style units; simplest shloka first) ---------- */
 const SORD=[3,1,2,4,0];
 const SKL=[{id:'sk0',sec:'Start: read Devanagari',only:'sa',hide:()=>DEV.includes(S.from),name:'Vowels 1',k:'dv2',offs:[5,6,7,8,9,10]},{id:'sk1',only:'sa',hide:()=>DEV.includes(S.from),name:'Vowels 2',k:'dv2',offs:[15,16,19,20,11,2,3]},{id:'sk2',only:'sa',hide:()=>DEV.includes(S.from),name:'k and c letters',k:'dv2',offs:[0x15,0x16,0x17,0x18,0x19,0x1A,0x1B,0x1C,0x1D,0x1E]},{id:'sk3',only:'sa',hide:()=>DEV.includes(S.from),name:'ṭ and t letters',k:'dv2',offs:[0x1F,0x20,0x21,0x22,0x23,0x24,0x25,0x26,0x27,0x28]},{id:'sk4',only:'sa',hide:()=>DEV.includes(S.from),name:'p y r l v',k:'dv2',offs:[0x2A,0x2B,0x2C,0x2D,0x2E,0x2F,0x30,0x32,0x35]},{id:'sk5',only:'sa',hide:()=>DEV.includes(S.from),name:'ś ṣ s h',k:'dv2',offs:[0x36,0x37,0x38,0x39]}];
+/* grammar levels: one idea per step, big type, Kannada match */
+const GC=[{n:'ಪ್ರಥಮಾ',end:'ः',job:'who does it',kj:'ಯಾರು? (ಕರ್ತೃ)'},{n:'ದ್ವಿತೀಯಾ',end:'म्',job:'whom / what',kj:'-ಅನ್ನು'},{n:'ತೃತೀಯಾ',end:'एन',job:'by, with',kj:'-ಇಂದ (by)'},{n:'ಚತುರ್ಥೀ',end:'आय',job:'to, for',kj:'-ಗೆ / -ಕ್ಕೆ'},{n:'ಪಂಚಮೀ',end:'आत्',job:'from',kj:'-ಇಂದ (from)'},{n:'ಷಷ್ಠೀ',end:'स्य',job:'of',kj:'-ದ / -ನ'},{n:'ಸಪ್ತಮೀ',end:'ए',job:'in, on',kj:'-ಲ್ಲಿ'}];
+const GN=[{sa:'सिंह',kn:'ಸಿಂಹ',en:'the lion',e:'🦁',m:1,f:['सिंहः','सिंहम्','सिंहेन','सिंहाय','सिंहात्','सिंहस्य','सिंहे'],k:['ಸಿಂಹವು','ಸಿಂಹವನ್ನು','ಸಿಂಹದಿಂದ','ಸಿಂಹಕ್ಕೆ','ಸಿಂಹದಿಂದ','ಸಿಂಹದ','ಸಿಂಹದಲ್ಲಿ']},
+{sa:'देव',kn:'ದೇವ',en:'god',e:'🙏',m:1,f:['देवः','देवम्','देवेन','देवाय','देवात्','देवस्य','देवे'],k:['ದೇವನು','ದೇವನನ್ನು','ದೇವನಿಂದ','ದೇವನಿಗೆ','ದೇವನಿಂದ','ದೇವನ','ದೇವನಲ್ಲಿ']},
+{sa:'धन',kn:'ಹಣ',en:'money',e:'💰',m:0,f:['धनम्','धनम्','धनेन','धनाय','धनात्','धनस्य','धने'],k:['ಹಣವು','ಹಣವನ್ನು','ಹಣದಿಂದ','ಹಣಕ್ಕೆ','ಹಣದಿಂದ','ಹಣದ','ಹಣದಲ್ಲಿ']},
+{sa:'मुख',kn:'ಬಾಯಿ',en:'the mouth',e:'👄',m:0,f:['मुखम्','मुखम्','मुखेन','मुखाय','मुखात्','मुखस्य','मुखे'],k:['ಬಾಯಿ','ಬಾಯನ್ನು','ಬಾಯಿಂದ','ಬಾಯಿಗೆ','ಬಾಯಿಂದ','ಬಾಯಿಯ','ಬಾಯಲ್ಲಿ']}];
+const GEN=(n,c)=>[n.en,n.en+' (object)','by '+n.en,'for '+n.en,'from '+n.en,'of '+n.en,'in '+n.en][c];
+const GV=[['पश्यति','ನೋಡುತ್ತಾನೆ','he sees','पश्यन्ति','ನೋಡುತ್ತಾರೆ','they see','👀'],['गच्छति','ಹೋಗುತ್ತಾನೆ','he goes','गच्छन्ति','ಹೋಗುತ್ತಾರೆ','they go','🚶'],['वदति','ಹೇಳುತ್ತಾನೆ','he says','वदन्ति','ಹೇಳುತ್ತಾರೆ','they say','🗣️'],['ददाति','ಕೊಡುತ್ತಾನೆ','he gives','ददति','ಕೊಡುತ್ತಾರೆ','they give','🎁']];
+const GI=[['भवतु','ಆಗಲಿ','let it be','भवन्तु','ಆಗಲಿ (ಅವರು)','let them be','🌟'],['अस्तु','ಇರಲಿ','let it be there','सन्तु','ಇರಲಿ (ಅವರು)','let them be there','🏠'],['पश्यतु','ನೋಡಲಿ','let him see','पश्यन्तु','ನೋಡಲಿ (ಅವರು)','let them see','👀'],['गच्छतु','ಹೋಗಲಿ','let him go','गच्छन्तु','ಹೋಗಲಿ (ಅವರು)','let them go','🚶']];
+const GA=[['न','ಇಲ್ಲ','not','🚫'],['मा','ಬೇಡ','do not','✋'],['च','ಮತ್ತು','and','➕'],['हि','ಖಂಡಿತ','indeed','✔️'],['एव','ಮಾತ್ರ','only','☝️'],['अपि','ಕೂಡ','also','👥'],['इति','ಎಂದು','thus (quote ends)','💬'],['ततः','ಆಮೇಲೆ','then','➡️']];
+SKL.push({id:'gm0',sec:'Grammar: how a word works',only:'sa',name:'Stem + ending',k:'gm',g:'intro'});
+GC.forEach((c,i)=>SKL.push({id:'gm'+(i+1),only:'sa',name:`-${c.end} = ${c.job}`,k:'gm',g:'case',c:i}));
+SKL.push({id:'gv1',sec:'Grammar: action words and small words',only:'sa',name:'-ति / -न्ति = does',k:'gm',g:'verb',set:'p'},{id:'gv2',only:'sa',name:'-तु / -न्तु = let it be',k:'gm',g:'verb',set:'i'},{id:'ga1',only:'sa',name:'Small words: न मा च हि',k:'gm',g:'avy',ws:[0,1,2,3]},{id:'ga2',only:'sa',name:'Small words: एव अपि इति ततः',k:'gm',g:'avy',ws:[4,5,6,7]},{id:'g4',only:'sa',name:'Joining words (sandhi)',k:'sh',part:'sd'});
 SORD.forEach((si,u)=>{const S2=SL[si],uniq=S2.w.filter((w,i)=>S2.w.findIndex(x=>x[0]===w[0])===i);const n=Math.ceil(uniq.length/3);
   for(let j=0;j<n;j++)SKL.push({id:`q${si}w${j}`,sec:j===0?`Shloka ${u+1}: ${S2.name}`:undefined,guide:si,only:'sa',name:`New words ${j+1}`,k:'sq',mode:'w',si,ws:uniq.slice(j*3,j*3+3).map(w=>uniq.indexOf(w))});
   SKL.push({id:`q${si}l1`,only:'sa',name:'Line 1',k:'sq',mode:'l',li:0,si},{id:`q${si}l2`,only:'sa',name:'Line 2',k:'sq',mode:'l',li:1,si},{id:`q${si}all`,only:'sa',name:'The whole shloka',k:'sq',mode:'all',si})});
-SKL.push({id:'r0',sec:'Grammar: read any shloka',only:'sa',name:'How to read a shloka',k:'rs',part:'how'},{id:'r6',only:'sa',name:'Endings drill',k:'rs',part:'end'},{id:'g4',only:'sa',name:'How words join (sandhi)',k:'sh',part:'sd'},{id:'r7',only:'sa',name:'Read it yourself',k:'rs',part:'read'});
+SKL.push({id:'r6',sec:'Practice: read on your own',only:'sa',name:'Endings drill',k:'rs',part:'end'},{id:'r7',only:'sa',name:'Read new lines',k:'rs',part:'read'});
 LV.unshift(...SKL);
 const uniqW=S2=>S2.w.filter((w,i)=>S2.w.findIndex(x=>x[0]===w[0])===i);
 const MEAN=w=>S.from==='kn'?`<span class="kn">${w[2]}</span>`:esc(w[3]);
+/* grammar lessons */
+const END=(f,stem)=>f.startsWith(stem)?`${stem}<span class="endc">${f.slice(stem.length)}</span>`:f;
+const GM=(n,c)=>S.from==='kn'?`<span class="kn">${END(n.k[c],n.kn)}</span>`:esc(GEN(n,c));
+const GMt=(n,c)=>S.from==='kn'?n.k[c]+(c===2?' (by)':c===4?' (from)':''):GEN(n,c);
+function gmLevel(L){const Q=[],rule=(big,kn,en,sub)=>({k:'rule',big,kn,en,sub}),gx=(e,sa,mean,sub)=>({k:'gx',e,sa,mean,sub});
+  const caseQ=(n,c)=>{const cs=shuf([0,1,2,3,4,5,6].filter(x=>x!==c&&!(n.m===0&&c<2&&x<2))).slice(0,3).concat([c]);return{k:'ch',lab:`<span class="hi big3">${n.f[c]}</span>`,pr:'',opts:shuf(cs).map(x=>GMt(n,x)),ans:GMt(n,c),fb:`<span class="hi">${END(n.f[c],n.sa)}</span> = ${GM(n,c)} · ${GC[c].job}`,oc:S.from==='kn'?'kn':''}};
+  const revQ=(n,c)=>{const cs=[c];for(const x of shuf([0,1,2,3,4,5,6]))if(cs.length<4&&!cs.some(y=>n.f[y]===n.f[x]))cs.push(x);return{k:'ch',lab:S.from==='kn'?`<span class="kn big3">${n.k[c]}</span>`:`<span class="big3" style="font-size:28px">${esc(GEN(n,c))}</span>`,pr:'',oc:'hi',opts:shuf(cs).map(x=>n.f[x]),ans:n.f[c],fb:`<span class="hi">${END(n.f[c],n.sa)}</span> = ${GM(n,c)}`}};
+  if(L.g==='intro'){Q.push(rule('सिंह','ಸಿಂಹ','lion','stem = meaning'),rule('-स्य','-ದ','of','ending = job'),gx('🦁',END('सिंहस्य','सिंह'),GM(GN[0],5),'सिंह + स्य'),gx('🦁',END('सिंहेन','सिंह'),GM(GN[0],2),'सिंह + एन'),rule('सिंहस्य','ಸಿಂಹದ','of the lion','Kannada works the same way'));
+    Q.push(caseQ(GN[0],5),caseQ(GN[0],2),{k:'ch',lab:'Which part is the ending?',pr:`<div class="hi big3" style="margin-bottom:12px">सिंहस्य</div>`,oc:'hi',opts:['स्य','सिंह','सिं','हस्'],ans:'स्य',fb:'<span class="hi">सिंह + <span class="endc">स्य</span></span>'})}
+  if(L.g==='case'){const c=L.c,C=GC[c],ns=GN.filter(n=>c>1||n.m),sl=SL.flatMap(uniqW).filter(w=>w[4]===String(c+1)).slice(0,3);
+    Q.push(rule('-'+C.end,C.kj,C.job,C.n));ns.slice(0,3).forEach(n=>Q.push(gx(n.e,END(n.f[c],n.sa),GM(n,c))));
+    ns.forEach(n=>Q.push(caseQ(n,c)));Q.push(revQ(ns[0],c));
+    const n=ns[ns.length-1],cs=shuf([0,1,2,3,4,5,6].filter(x=>x!==c&&(n.m||x>1))).slice(0,3).concat([c]);
+    Q.push({k:'pairs',xs:cs.map(x=>({key:n.f[x],in:l=>l==='sa'?n.f[x]:l==='mean'?GM(n,x):''})),a:'sa',b:'mean'});
+    sl.forEach(w=>{const o=[MEAN(w)];for(const x of shuf(SL.flatMap(uniqW)))if(o.length<4&&!o.includes(MEAN(x)))o.push(MEAN(x));Q.push({k:'ch',lab:`<span class="hi big3">${DV(w[0])}</span>`,pr:'<p class="ro">From a shloka</p>',opts:o,ans:MEAN(w),fb:`${SA(w[0])} = ${MEAN(w)} · ${C.job}`})});
+    if(c>0)shuf([...Array(c).keys()]).slice(0,2).forEach(p=>Q.push(caseQ(shuf(GN.filter(n=>p>1||n.m))[0],p)))}
+  if(L.g==='verb'){const V2=L.set==='p'?GV:GI,one=L.set==='p'?['-ति','ಅವನು ಮಾಡುತ್ತಾನೆ','he / she does']:['-तु','ಆಗಲಿ','let it be'],many=L.set==='p'?['-न्ति','ಅವರು ಮಾಡುತ್ತಾರೆ','they do']:['-न्तु','ಆಗಲಿ (ಅವರು)','let them be'];
+    const M=(v,p)=>S.from==='kn'?`<span class="kn">${v[p?4:1]}</span>`:esc(v[p?5:2]),Mt=(v,p)=>S.from==='kn'?v[p?4:1]:v[p?5:2];
+    Q.push(rule(one[0],one[1],one[2],'one person'),rule(many[0],many[1],many[2],'many people'));V2.slice(0,3).forEach(v=>Q.push(gx(v[6],v[0],M(v,0)),gx(v[6],v[3],M(v,1))));
+    const all=V2.flatMap(v=>[[v,0],[v,1]]);shuf(all).slice(0,6).forEach(([v,p])=>{const o=[Mt(v,p)];for(const [x,q] of shuf(all))if(o.length<4&&!o.includes(Mt(x,q)))o.push(Mt(x,q));Q.push({k:'ch',lab:`<span class="hi big3">${v[p?3:0]}</span>`,pr:'',oc:S.from==='kn'?'kn':'',opts:o,ans:Mt(v,p),fb:`<span class="hi">${v[p?3:0]}</span> = ${M(v,p)}`})});
+    Q.push({k:'pairs',xs:shuf(all).slice(0,4).map(([v,p])=>({key:v[p?3:0],in:l=>l==='sa'?v[p?3:0]:l==='mean'?M(v,p):''})),a:'sa',b:'mean'})}
+  if(L.g==='avy'){const ws=L.ws.map(i=>GA[i]),M=a=>S.from==='kn'?`<span class="kn">${a[1]}</span>`:esc(a[2]),Mt=a=>S.from==='kn'?a[1]:a[2];
+    Q.push(rule('न मा च','ಬದಲಾಗದ ಪದ','words that never change','अव्यय'));ws.forEach(a=>Q.push(gx(a[3],a[0],M(a))));
+    ws.forEach(a=>{const o=[Mt(a)];for(const x of shuf(GA))if(o.length<4&&!o.includes(Mt(x)))o.push(Mt(x));Q.push({k:'ch',lab:`<span class="hi big3">${a[0]}</span>`,pr:'',oc:S.from==='kn'?'kn':'',opts:o,ans:Mt(a),fb:`<span class="hi">${a[0]}</span> = ${M(a)}`})});
+    Q.push({k:'pairs',xs:ws.map(a=>({key:a[0],in:l=>l==='sa'?a[0]:l==='mean'?M(a):''})),a:'sa',b:'mean'})}
+  run({T:'sa',F:S.from,doneT:'sa',L,Q,pool:[],restart:()=>gmLevel(L)})}
 function sqLevel(L){const S2=SL[L.si],uq=uniqW(S2),allW=SL.flatMap(uniqW),Q=[];
   const mq=w=>{const o=[MEAN(w)];for(const x of shuf(allW))if(o.length<4&&!o.includes(MEAN(x)))o.push(MEAN(x));return{k:'ch',lab:`What does ${SA(w[0])} mean?`,pr:prm(DV(w[0]),'sa','',helpB(`${KN(w[0])} · ${w[1]}`)),opts:o,ans:MEAN(w),fb:`${SA(w[0])} (${w[1]}) = ${MEAN(w)}`}};
   const rq=w=>{const o=[DV(w[0])];for(const x of shuf(allW))if(o.length<4&&!o.includes(DV(x[0])))o.push(DV(x[0]));return{k:'ch',lab:`Which word means “${MEAN(w)}”?`,pr:'',oc:'hi',opts:o,ans:DV(w[0]),fb:`${SA(w[0])} (${w[1]}) = ${MEAN(w)}`}};
@@ -696,7 +737,7 @@ function shLevel(L){const K2=t=>`<span class="kn">${t}</span>`,line=(a,r)=>`<div
     Q=[buildQ(SH.l1,SH.r1,'Build line 1',['ತೇ','ಸಂಗೋಽಸ್ತ್ವಕರ್ಮಣಿ']),buildQ(SH.l2,SH.r2,'Build line 2',['ಫಲೇಷು','ಕದಾಚನ']),blank(SH.l1,0,SH.r1),blank(SH.l1,3,SH.r1),blank(SH.l2,1,SH.r2),blank(SH.l2,3,SH.r2),fullQ]}
   run({T:'sa',F:'kn',doneT:'sa',L,html,Q,pool:[],restart:()=>shLevel(L)})}
 function startLevel(L){
-  if(L.k==='sq')return sqLevel(L);if(L.k==='dv2')return dv2Level(L);
+  if(L.k==='sq')return sqLevel(L);if(L.k==='gm')return gmLevel(L);if(L.k==='dv2')return dv2Level(L);
   if(L.k==='sh')return shLevel(L);if(L.k==='rs')return rsLevel(L);if(L.k==='dv')return dvLevel(L);
   if(L.k==='mx'){const T=S.to,F=S.from,all=allWords(T),pick=shuf(all).slice(0,10),aks=pick.flatMap(w=>w.aks);let Q=[];
     pick.forEach((w,i)=>Q.push({k:['wpic','wmean','wbuild'][i%3],w}));shuf(aks.filter(x=>x.r)).slice(0,3).forEach(x=>Q.push({k:'sound',x,a:T}));
@@ -767,6 +808,8 @@ function show(){
   if(q.k==='wmean'){const w=q.w;cur.o=opts(w,R.words.concat(R.all),y=>y.m,()=>true);h=`<div class="lab">What does this word mean?</div>${prm(w.w,R.T,w.dev,`<div class="ro">${w.r}</div>`)}<div class="opts">${cur.o.map((o,j)=>`<button class="op" data-o="${j}"><span style="font-size:30px">${o.e||''}</span><br>${o.m}</button>`).join('')}</div>`}
   if(q.k==='intro'){if(q.w){const w=q.w;h=`<div class="newb">NEW WORD</div><div class="card intro"><div class="hi" style="font-size:60px;line-height:1.3">${DV(w[0])}</div>${spk(DV(w[0]),'sa')}<div class="ro" style="margin-top:6px">${w[1]}</div><div style="font-size:24px;font-weight:700;margin-top:4px">${MEAN(w)}</div>${S.from==='kn'?'':`<div class="ro">${esc(w[3])}</div>`}<div class="ro" style="margin-top:6px"><span class="kn">${ENDS[w[4]].n}</span> · ${ENDS[w[4]].job}</div>${helpB(KN(w[0])+' (Kannada script)')}</div>`;setTimeout(()=>say(DV(w[0]),'sa'),250)}
     else{const x=q.x;h=`<div class="newb">NEW LETTER</div><div class="card intro"><div class="hi" style="font-size:72px;line-height:1.3">${x.in('sa')}</div>${spk(x.in('sa'),'sa')}<div style="font-size:24px;font-weight:700">${x.r||'(no vowel)'}</div><div class="ro">${esc(x.h)}</div><div style="margin-top:8px">${nm(R.F)}: <span class="${fc(R.F)}" style="font-size:34px">${x.in(R.F)}</span></div></div>`;setTimeout(()=>say(x.in('sa'),'sa'),250)}}
+  if(q.k==='rule')h=`<div class="newb">RULE</div><div class="card intro"><div class="hi" style="font-size:68px;line-height:1.3;font-weight:600">${q.big}</div><div class="kn" style="font-size:30px;font-weight:700">${q.kn}</div><div style="font-size:20px;color:var(--mut)">${q.en}</div>${q.sub?`<div class="ro" style="margin-top:8px">${q.sub}</div>`:''}</div>`;
+  if(q.k==='gx'){h=`<div class="newb">EXAMPLE</div><div class="card intro"><div style="font-size:52px">${q.e}</div><div class="hi" style="font-size:58px;line-height:1.3">${q.sa}</div>${spk(q.sa.replace(/<[^>]+>/g,''),'sa')}<div style="font-size:32px;margin-top:6px">${q.mean}</div>${q.sub?`<div class="ro">${q.sub}</div>`:''}</div>`;setTimeout(()=>say(q.sa.replace(/<[^>]+>/g,''),'sa'),250)}
   if(q.k==='lintro'){const S2=q.S2,ls=q.i<0?[0,1]:[q.i];h=`<div class="newb">${q.i<0?'THE WHOLE SHLOKA':'LINE '+(q.i+1)}</div><div class="card intro">${ls.map(i=>`<div class="hi" style="font-size:26px;line-height:1.7;font-weight:600">${DV(S2.l[i])}</div><div class="ro">${S2.r[i]}</div>`).join('')}${spk(ls.map(i=>DV(S2.l[i])).join(' '),'sa')}${q.i<0?helpB(S.from==='kn'?`<span class="kn">${S2.knm}</span>`:esc(S2.en),'Help: meaning'):''}</div><p class="ro">Read it aloud. Words you learned: ${uniqW(S2).slice(0,8).map(w=>`<span class="hi">${DV(w[0])}</span> = ${MEAN(w)}`).join(' · ')}</p>`}
   if(q.k==='pairs'){cur.l=shuf(q.xs);cur.r=shuf(q.xs);cur.left=-1;cur.n=0;h=`<div class="lab">Tap the pairs</div><div class="mgrid"><div class="opts">${cur.l.map((o,j)=>`<button class="op L hi" data-ml="${j}" style="font-size:26px">${o.in('sa')}</button>`).join('')}</div><div class="opts">${cur.r.map((o,j)=>`<button class="op" data-mr="${j}" style="font-size:18px">${o.in('mean')}</button>`).join('')}</div></div>`}
   if(q.k==='ch'){cur.o=shuf(q.opts.map(m=>({m})));h=`<div class="lab">${q.lab}</div>${q.pr||''}<div class="opts" style="grid-template-columns:1fr">${cur.o.map((o,j)=>`<button class="op ${q.oc||''}" data-o="${j}" style="text-align:left">${o.m}</button>`).join('')}</div>`}
@@ -780,7 +823,7 @@ function show(){
   if(q.k==='wbuild'){const w=q.w,ex=shuf(R.pool.filter(a=>!w.aks.some(b=>b.t===a.t))).map(a=>a.t);cur.tiles=shuf(w.aks.map(a=>a.t).concat([...new Set(ex)].slice(0,3)));cur.ans=[];
     h=`<div class="lab">Build the word for "${w.m}"</div><div class="pic sm">${w.e}</div><p class="ro">Tap the ${w.aks.length} letters in reading order${R.T==='ur'?' (right to left)':''} — ${w.r}</p><div class="ansl ${fc(R.T)}" id="ansl" ${R.T==='ur'?'dir="rtl"':''}></div><div class="tiles">${cur.tiles.map((t,j)=>`<button class="tile ${fc(R.T)}" data-t="${j}">${t}</button>`).join('')}</div>`}
   $('qb').innerHTML=h;$('qb').scrollTop=0;foot('','','','Check',true);
-  if(q.k==='intro'||q.k==='lintro'){cur.done=1;qi++;hearts();foot('','','','Continue',false)}
+  if(q.k==='intro'||q.k==='lintro'||q.k==='rule'||q.k==='gx'){cur.done=1;qi++;hearts();foot('','','','Continue',false)}
   if(q.say)setTimeout(()=>say(q.say,'sa'),250);
   if(q.k==='same'||q.k==='sound')setTimeout(()=>sayIt(x,q.a),200);
 }
@@ -892,7 +935,7 @@ $('course').onclick=()=>onb(1);
 levels();chart();combos();mixed();vstat();recCount();
 if(!S.onb)onb(1);
 /* app updates: check for a new version on every launch and reload once it is ready */
-const APPV=13;
+const APPV=14;
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname)){
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})}).catch(()=>{});
   let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded&&!$('ov').style.display.includes('flex')){reloaded=true;location.reload()}})}}catch(e){}
