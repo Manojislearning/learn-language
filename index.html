@@ -87,7 +87,7 @@ table.bk td button:active{background:light-dark(#fff3c4,#3a2f0a)}
 .fam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;margin:12px 0}
 .fam div{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 2px}.fam b{display:block;font-size:30px;font-weight:500}.fam span{font-size:12px;color:var(--mut)}
 
-.vrow{display:grid;grid-template-columns:78px 1fr 1fr;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:17px}.vrow:first-child{border-top:0}.vrow b{font-size:22px}.vrow.two2{grid-template-columns:1fr 1fr}.revb{display:flex;align-items:center;gap:12px;margin-top:4px}
+.vrow{display:grid;grid-template-columns:78px 1fr 1fr;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:17px}.vrow:first-child{border-top:0}.vrow b{font-size:22px}.vrow.two2{grid-template-columns:1fr 1fr}.frow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:7px 0;border-top:1px solid var(--line);font-size:20px}.frow:first-child{border-top:0}.revb{display:flex;align-items:center;gap:12px;margin-top:4px}
 #info p{margin:0 0 12px}#info b{color:var(--red)}
 </style>
 <main class="wrap">
@@ -686,7 +686,7 @@ function dv2Level(L){const F=S.from,it=L.offs.map(byRef).filter(x=>x&&x.in('sa')
   it.forEach(x=>Q.push({k:'intro',x}));it.forEach(x=>Q.push({k:'same',x,a:F,b:'sa'}));shuf(it).slice(0,3).forEach(x=>Q.push({k:'same',x,a:'sa',b:F}));
   const q=Q.slice(0,it.length).concat(shuf(Q.slice(it.length)));if(it.length>=3)q.push({k:'match',xs:shuf(it).slice(0,5),a:F,b:'sa'});
   run({T:'sa',F,doneT:'sa',L,Q:q,pool:ITV.concat(ITC).filter(x=>x.in('sa')&&x.in(F)),restart:()=>dv2Level(L)})}
-function guideHtml(si){if(si==='vib')return vibGuide();const S2=SL[si];return `<div class="hi" style="font-size:24px;line-height:1.7;font-weight:600">${S2.l.map(DV).join('<br>')}</div><p class="ro">${S2.src}</p><div class="card">${S.from==='kn'?`<p class="kn" style="margin:0 0 4px">${S2.knm}</p>`:''}<p class="ro" style="margin:0">${S2.en}</p></div><h3>Words and their endings</h3>`+uniqW(S2).map(w=>`<div class="rrow"><div><b class="hi">${DV(w[0])}</b><span>${w[1]} · ${MEAN(w)} · <span class="kn">${ENDS[w[4]].n}</span> (${ENDS[w[4]].job})</span></div></div>`).join('')}
+function guideHtml(si){if(si==='vib')return vibGuide();if(si==='fam')return famGuide();const S2=SL[si];return `<div class="hi" style="font-size:24px;line-height:1.7;font-weight:600">${S2.l.map(DV).join('<br>')}</div><p class="ro">${S2.src}</p><div class="card">${S.from==='kn'?`<p class="kn" style="margin:0 0 4px">${S2.knm}</p>`:''}<p class="ro" style="margin:0">${S2.en}</p></div><h3>Words and their endings</h3>`+uniqW(S2).map(w=>`<div class="rrow"><div><b class="hi">${DV(w[0])}</b><span>${w[1]} · ${MEAN(w)} · <span class="kn">${ENDS[w[4]].n}</span> (${ENDS[w[4]].job})</span></div></div>`).join('')}
 /* Read original Sanskrit: text in Devanagari; Kannada script, meanings and endings appear only under Help */
 const DV=t=>toDeva(t,'kn'),SA=t=>`<span class="hi">${DV(t)}</span>`,KN=t=>`<span class="kn">${t}</span>`;
 const helpB=(inner,label)=>`<button class="hbtn" data-help>${label||'Help · ಸಹಾಯ'}</button><div class="help" hidden>${inner}</div>`;
@@ -726,11 +726,19 @@ const mkC=(id,a)=>a.map((x,i)=>({id:id+i,e:x[0],sa:x[1],kn:x[2]}));
 FT.pr1=mkC('pr1',[['🚶','अहम् गच्छामि','ನಾನು ಹೋಗುತ್ತೇನೆ'],['🚶','त्वम् गच्छसि','ನೀನು ಹೋಗುತ್ತೀಯೆ'],['🚶','सः गच्छति','ಅವನು ಹೋಗುತ್ತಾನೆ'],['🚶‍♀️','सा गच्छति','ಅವಳು ಹೋಗುತ್ತಾಳೆ'],['📖','अहम् पठामि','ನಾನು ಓದುತ್ತೇನೆ'],['📖','त्वम् पठसि','ನೀನು ಓದುತ್ತೀಯೆ'],['👀','अहम् पश्यामि','ನಾನು ನೋಡುತ್ತೇನೆ'],['👀','त्वम् पश्यसि','ನೀನು ನೋಡುತ್ತೀಯೆ']]);
 FT.pr2=mkC('pr2',[['🚶','वयम् गच्छामः','ನಾವು ಹೋಗುತ್ತೇವೆ'],['🚶','यूयम् गच्छथ','ನೀವು ಹೋಗುತ್ತೀರಿ'],['🚶','ते गच्छन्ति','ಅವರು ಹೋಗುತ್ತಾರೆ'],['📖','वयम् पठामः','ನಾವು ಓದುತ್ತೇವೆ'],['📖','यूयम् पठथ','ನೀವು ಓದುತ್ತೀರಿ'],['📖','ते पठन्ति','ಅವರು ಓದುತ್ತಾರೆ']]);
 FT.past=mkC('past',[['🚶','सः गतवान्','ಅವನು ಹೋದನು'],['🎁','सः दत्तवान्','ಅವನು ಕೊಟ್ಟನು'],['👀','सः दृष्टवान्','ಅವನು ನೋಡಿದನು'],['📖','सः पठितवान्','ಅವನು ಓದಿದನು'],['📣','सः आहूतवान्','ಅವನು ಕರೆದನು'],['🚶‍♀️','सा गतवती','ಅವಳು ಹೋದಳು'],['🎁','सा दत्तवती','ಅವಳು ಕೊಟ್ಟಳು']]);
+/* word families: one ending, one idea (time, place, manner, from where, who) */
+FT.fda=mkC('fda',[['❓','कदा','ಯಾವಾಗ?'],['⏳','यदा','ಯಾವಾಗ …ಓ'],['👉','तदा','ಆಗ'],['♾️','सर्वदा','ಯಾವಾಗಲೂ'],['1️⃣','एकदा','ಒಮ್ಮೆ'],['🚪','कदाचन','ಯಾವತ್ತಾದರೂ']]);
+FT.ftra=mkC('ftra',[['❓','कुत्र','ಎಲ್ಲಿ?'],['📍','यत्र','ಎಲ್ಲಿ …ಓ'],['👉','तत्र','ಅಲ್ಲಿ'],['👇','अत्र','ಇಲ್ಲಿ'],['🌍','सर्वत्र','ಎಲ್ಲಾ ಕಡೆ'],['↗️','अन्यत्र','ಬೇರೆ ಕಡೆ']]);
+FT.ftha=mkC('ftha',[['❓','कथम्','ಹೇಗೆ?'],['🪞','यथा','ಹೇಗೆ …ಓ'],['👉','तथा','ಹಾಗೆ'],['👇','एवम्','ಹೀಗೆ'],['💯','सर्वथा','ಎಲ್ಲಾ ರೀತಿಯಲ್ಲೂ'],['🔀','अन्यथा','ಬೇರೆ ರೀತಿ / ಇಲ್ಲದಿದ್ದರೆ']]);
+FT.ftah=mkC('ftah',[['❓','कुतः','ಎಲ್ಲಿಂದ?'],['📍','यतः','ಎಲ್ಲಿಂದ …ಓ / ಏಕೆಂದರೆ'],['👉','ततः','ಅಲ್ಲಿಂದ / ಆಮೇಲೆ'],['👇','इतः','ಇಲ್ಲಿಂದ'],['🌍','सर्वतः','ಎಲ್ಲಾ ಕಡೆಯಿಂದ'],['↗️','अन्यतः','ಬೇರೆ ಕಡೆಯಿಂದ']]);
+FT.fkah=mkC('fkah',[['👨','कः','ಯಾರು? (ಗಂಡು)'],['👩','का','ಯಾರು? (ಹೆಣ್ಣು)'],['❓','किम्','ಏನು?'],['🔗','यः','ಯಾರು …ಓ'],['👉','सः','ಅವನು'],['📕','कस्य','ಯಾರ?'],['📗','यस्य','ಯಾರ …ಓ'],['📘','तस्य','ಅವನ']]);
 /* sentences: [Kannada, Sanskrit words, index of the noun to practise, its case (0-6), other forms of that noun, why] */
 const ST={
  s1:[['ರಾಮ ಹೋಗುತ್ತಾನೆ','रामः गच्छति',0,0,'रामम् रामाय रामस्य','ಹೋಗುವವನು ರಾಮ, ಅದಕ್ಕೆ ಪ್ರಥಮಾ: रामः'],['ರಾಮ ಕೃಷ್ಣನನ್ನು ನೋಡುತ್ತಾನೆ','रामः कृष्णम् पश्यति',1,1,'कृष्णः कृष्णाय कृष्णस्य','ಕೃಷ್ಣನನ್ನು = कृष्णम्'],['ಕೃಷ್ಣ ರಾಮನನ್ನು ಕರೆದನು','कृष्णः रामम् आहूतवान्',1,1,'रामः रामाय रामस्य','ರಾಮನನ್ನು = रामम्'],['ರಾಮ ಪುಸ್ತಕವನ್ನು ಓದುತ್ತಾನೆ','रामः पुस्तकम् पठति',1,1,'पुस्तकस्य पुस्तकाय पुस्तके','ಪುಸ್ತಕವನ್ನು = पुस्तकम्']],
  s2:[['ಕೃಷ್ಣ ರಾಮನಿಗೆ ಹಣ್ಣನ್ನು ಕೊಟ್ಟನು','कृष्णः रामाय फलम् दत्तवान्',1,3,'रामम् रामः रामस्य','ರಾಮನಿಗೆ = रामाय'],['ರಾಮ ಕೃಷ್ಣನಿಗೆ ಹಣ್ಣನ್ನು ಕೊಟ್ಟನು','रामः कृष्णाय फलम् दत्तवान्',1,3,'कृष्णम् कृष्णः कृष्णस्य','ಕೃಷ್ಣನಿಗೆ = कृष्णाय'],['ರಾಮನ ಪುಸ್ತಕ','रामस्य पुस्तकम्',0,5,'रामाय रामः रामम्','ರಾಮನ = रामस्य'],['ಕೃಷ್ಣನ ಹಣ್ಣು','कृष्णस्य फलम्',0,5,'कृष्णाय कृष्णः कृष्णम्','ಕೃಷ್ಣನ = कृष्णस्य'],['ಗುರು ರಾಮನಿಗೆ ಪುಸ್ತಕವನ್ನು ಕೊಡುತ್ತಾನೆ','गुरुः रामाय पुस्तकम् ददाति',1,3,'रामस्य रामम् रामे','ರಾಮನಿಗೆ = रामाय']],
  s3:[['ರಾಮ ಕೈಯಿಂದ ಬರೆಯುತ್ತಾನೆ','रामः हस्तेन लिखति',1,2,'हस्तस्य हस्ते हस्तम्','ಕೈಯಿಂದ (ಕೈ ಬಳಸಿ, by) = हस्तेन'],['ಮರದಿಂದ ಹಣ್ಣು ಬೀಳುತ್ತದೆ','वृक्षात् फलम् पतति',0,4,'वृक्षस्य वृक्षे वृक्षम्','ಮರದಿಂದ (ಮರದ ಕಡೆಯಿಂದ, from) = वृक्षात्'],['ರಾಮ ಹಳ್ಳಿಯಿಂದ ಬರುತ್ತಾನೆ','रामः ग्रामात् आगच्छति',1,4,'ग्रामस्य ग्रामे ग्रामम्','ಹಳ್ಳಿಯಿಂದ (from) = ग्रामात्'],['ಸಿಂಹ ಕಾಡಿನಲ್ಲಿ ವಾಸಿಸುತ್ತದೆ','सिंहः वने वसति',1,6,'वनस्य वनात् वनम्','ಕಾಡಿನಲ್ಲಿ = वने'],['ರಾಮ ಕಾಡಿಗೆ ಹೋಗುತ್ತಾನೆ','रामः वनम् गच्छति',1,1,'वने वनस्य वनात्','ಗಮನಿಸಿ: ಕನ್ನಡದಲ್ಲಿ "ಕಾಡಿಗೆ", ಆದರೆ ಸಂಸ್ಕೃತದಲ್ಲಿ ಹೋಗುವ ಜಾಗಕ್ಕೆ ದ್ವಿತೀಯಾ: वनम्']]};
+/* fill-in only (no case, no free word order): swapping the halves would change the meaning */
+ST.s4=[['ಗುರು ಹೇಗೋ ಶಿಷ್ಯ ಹಾಗೆ','यथा गुरुः तथा शिष्यः',2,null,'तदा तत्र ततः','यथा … तथा = ಹೇಗೋ … ಹಾಗೆ'],['ರಾಮ ಎಲ್ಲಿದ್ದಾನೋ ಅಲ್ಲಿ ಸೀತೆ','यत्र रामः तत्र सीता',0,null,'यदा यथा यतः','यत्र … तत्र = ಎಲ್ಲೋ … ಅಲ್ಲಿ'],['ರಾಮ ಯಾವಾಗ ಹೋಗುತ್ತಾನೋ ಆಗ ಸೀತೆ ಹೋಗುತ್ತಾಳೆ','यदा रामः गच्छति तदा सीता गच्छति',3,null,'तत्र तथा ततः','यदा … तदा = ಯಾವಾಗಲೋ … ಆಗ'],['ರಾಮ ಎಲ್ಲಿ ವಾಸಿಸುತ್ತಾನೆ?','रामः कुत्र वसति',1,null,'कदा कथम् कुतः','कुत्र = ಎಲ್ಲಿ?'],['ನೀವು ಎಲ್ಲಿಂದ ಬರುತ್ತೀರಿ?','भवान् कुतः आगच्छति',1,null,'कुत्र कदा कथम्','कुतः = ಎಲ್ಲಿಂದ? · भवान् = ನೀವು (ಗೌರವ)'],['ನೀವು ಯಾವಾಗ ಹೋಗುತ್ತೀರಿ?','भवान् कदा गच्छति',1,null,'कुत्र कुतः कथम्','कदा = ಯಾವಾಗ?']];
 const STC={};Object.keys(ST).forEach(k=>ST[k].forEach((s,i)=>STC[k+i]=s));
 const KS=(t,z)=>`<span class="kn" style="font-size:${z||26}px;font-weight:700">${t}</span>`,HS=t=>`<span class="hi">${t}</span>`;
 /* every card the daily review can ask; g = the group its wrong answers come from */
@@ -743,7 +751,7 @@ const wrongs=(c,key)=>{const o=[];for(const x of shuf(c.g))if(o.length<3&&x.sa!=
 const cardFb=c=>`${HS(c.sa)} = <span class="kn">${c.kn}</span>${c.c!==undefined?`<br><small class="kn">${GC[c.c].n} · ${GC[c.c].kj}</small>`:''}`;
 const q2k=c=>({k:'ch',card:c.id,lab:'<span class="kn">ಇದರ ಅರ್ಥ ಏನು?</span>',pr:prm(c.sa,'sa','',' '),oc:'kn',opts:[c,...wrongs(c,'kn')].map(x=>x.kn),ans:c.kn,fb:cardFb(c)});
 const q2s=c=>({k:'ch',card:c.id,lab:'<span class="kn">ಸಂಸ್ಕೃತದಲ್ಲಿ ಹೇಳಿ</span>',pr:`<div style="margin-bottom:12px">${KS(c.kn)}</div>`,oc:'hi',opts:[c,...wrongs(c,'sa')].map(x=>x.sa),ans:c.sa,fb:cardFb(c)});
-const sFb=s=>`${HS(s[1])}<br><small class="kn">${s[5]} · ${GC[s[3]].n}</small>`;
+const sFb=s=>`${HS(s[1])}<br><small class="kn">${s[5]}${s[3]===null?'':' · '+GC[s[3]].n}</small>`;
 const qFill=id=>{const s=STC[id],t=s[1].split(' ');return{k:'ch',card:id,lab:'<span class="kn">ಸರಿಯಾದ ರೂಪ ಆರಿಸಿ</span>',pr:`<div style="margin-bottom:12px">${KS(s[0],22)}<div class="hi" style="font-size:26px;line-height:1.7">${t.map((x,j)=>j===s[2]?'＿＿':x).join(' ')}</div></div>`,oc:'hi',opts:[t[s[2]],...s[4].split(' ')],ans:t[s[2]],fb:sFb(s)}};
 const qBuild=id=>{const s=STC[id];return{k:'bd',any:1,card:id,cls:'hi',lab:'<span class="kn">ಸಂಸ್ಕೃತದಲ್ಲಿ ವಾಕ್ಯ ಮಾಡಿ</span>',pr:`<div style="margin-bottom:12px">${KS(s[0],24)}</div>`,tokens:s[1].split(' '),extra:shuf(s[4].split(' ')).slice(0,2),fb:sFb(s)}};
 const vibTable=(g,only)=>`<div class="card">${g.filter(c=>!only||only.includes(c.c)).map(c=>`<div class="vrow"><span class="kn ro">${GC[c.c].n}</span><b class="hi">${c.sa}</b><span class="kn">${c.kn}</span></div>`).join('')}</div>`;
@@ -756,7 +764,7 @@ function vbLevel(L){let Q=[];
     Q.push(...shuf(g.flat()).slice(0,6).map(q2s))}
   if(L.g==='list'){const g=FT[L.src];L.rules.forEach(r=>Q.push(plain(...r)));g.slice(0,L.ex||4).forEach(c=>Q.push({k:'gx',e:c.e,sa:c.sa,mean:`<span class="kn">${c.kn}</span>`}));Q.push(...shuf(g).slice(0,5).map(q2k));
     Q.push({k:'pairs',xs:shuf(g).slice(0,4).map(c=>({key:c.id,in:l=>l==='sa'?c.sa:l==='mean'?`<span class="kn">${c.kn}</span>`:''})),a:'sa',b:'mean'});Q.push(...shuf(g).slice(0,5).map(q2s))}
-  if(L.g==='sent'){const ids=ST[L.src].map((_,i)=>L.src+i);if(L.rule)Q.push(plain(...L.rule));Q.push(...ids.map(qFill),...shuf(ids).map(qBuild))}
+  if(L.g==='sent'){const ids=ST[L.src].map((_,i)=>L.src+i);if(L.rule)Q.push(plain(...L.rule));Q.push(...ids.map(qFill),...(L.mix?shuf(L.mix.flatMap(m=>FT[m])).slice(0,6).map(q2s):shuf(ids).map(qBuild)))}
   run({T:'sa',F:'kn',doneT:'sa',L,Q,pool:[],restart:()=>vbLevel(L)})}
 const VB=(id,name,o)=>({id,only:'sa',name,k:'vb',...o});
 const U1=[VB('vb1','ರಾಮ: 4 ರೂಪ',{sec:'ವಿಭಕ್ತಿ ಅಭ್ಯಾಸ · Vibhakti practice',guide:'vib',g:'form',src:['rama'],cs:[0,1,3,5],rule:['राम + स्य','ರಾಮ + ನ','Kannada and Sanskrit both add endings','रामः · रामम् · रामाय · रामस्य']}),
@@ -769,7 +777,14 @@ const U2=[VB('vb6','ನಾನು, ನೀನು, ಅವನು',{sec:'ಯಾರು
  VB('vb8','ಆಗಿ ಹೋದದ್ದು: -वान्',{g:'list',src:'past',ex:6,rules:[['-वान्','-ದನು','he did (past)','गतवान् = ಹೋದನು'],['-वती','-ದಳು','she did (past)','गतवती = ಹೋದಳು']]}),
  VB('vb9','ಬಹುವಚನ: ಹುಡುಗರು, ಮರಗಳು',{sec:'ಇನ್ನಷ್ಟು ರೂಪಗಳು · More forms',guide:'vib',g:'form',src:['balP','vrkP'],cs:[0,1,2,3,5,6],rule:['बालकः → बालकाः','ಹುಡುಗ → ಹುಡುಗರು','one → many','चतुर्थी and पञ्चमी look the same: बालकेभ्यः']}),
  VB('vb10','ಸ್ತ್ರೀಲಿಂಗ: ಸೀತೆ, ವಿದ್ಯೆ',{g:'form',src:['sita','vidy'],cs:[0,1,2,3,5,6],rule:['सीता → सीतायै','ಸೀತೆ → ಸೀತೆಗೆ','Words ending in -आ have their own endings','पञ्चमी and षष्ठी look the same: सीतायाः']})];
-LV.splice(LV.findIndex(L=>L.id==='gm7')+1,0,...U1);
+const U3=[VB('vf1','ಸಮಯ: कदा यदा तदा',{sec:'ಪದಗಳ ಕುಟುಂಬ · Word families',guide:'fam',g:'list',src:'fda',ex:6,rules:[['-दा','ಸಮಯ','time','क- asks · य- joins · त- answers'],['मा … कदाचन','ಎಂದಿಗೂ ಬೇಡ','never','Gita 2.47: मा फलेषु कदाचन']]}),
+ VB('vf2','ಜಾಗ: कुत्र यत्र तत्र',{g:'list',src:'ftra',ex:6,rules:[['-त्र','ಜಾಗ','place','Gita 18.78: यत्र योगेश्वरः कृष्णः']]}),
+ VB('vf3','ರೀತಿ: कथम् यथा तथा',{g:'list',src:'ftha',ex:6,rules:[['-था','ರೀತಿ','manner','यथा … तथा = ಹೇಗೋ … ಹಾಗೆ']]}),
+ VB('vf4','ಎಲ್ಲಿಂದ: कुतः यतः ततः',{g:'list',src:'ftah',ex:6,rules:[['-तः','-ಇಂದ','from','कुतः = ಎಲ್ಲಿಂದ?']]}),
+ VB('vf5','ಯಾರು: कः यः सः',{g:'list',src:'fkah',ex:8,rules:[['कः · यः · सः','ಯಾರು? · ಯಾರೋ · ಅವನು','who? · the one who · he','They take vibhaktis too: कस्य · यस्य · तस्य']]}),
+ VB('vf6','ವಾಕ್ಯದಲ್ಲಿ ಬಳಸಿ',{g:'sent',src:'s4',mix:['fda','ftra','ftha','ftah'],rule:['यथा … तथा','ಹೇಗೋ … ಹಾಗೆ','य- and त- words work in pairs','Spot this pair in a shloka and you know how its halves connect']})];
+LV.splice(LV.findIndex(L=>L.id==='gm7')+1,0,...U1,...U3);
+function famGuide(){const row=a=>`<div class="frow">${a.map(x=>`<span class="hi">${x}</span>`).join('')}</div>`;return `<p class="kn">ಮೊದಲ ಅಕ್ಷರ: क = ಪ್ರಶ್ನೆ, य = ಜೋಡಣೆ (…ಓ), त = ಉತ್ತರ. ಕೊನೆ: -दा ಸಮಯ, -त्र ಜಾಗ, -था ರೀತಿ, -तः ಇಂದ.</p><div class="card">`+[['कदा','यदा','तदा','सर्वदा'],['कुत्र','यत्र','तत्र','सर्वत्र'],['कथम्','यथा','तथा','सर्वथा'],['कुतः','यतः','ततः','सर्वतः'],['कः','यः','सः','—']].map(row).join('')+'</div>'+['fda','ftra','ftha','ftah','fkah'].map(k=>`<div class="card">${FT[k].map(c=>`<div class="vrow two2"><b class="hi">${c.sa}</b><span class="kn">${c.kn}</span></div>`).join('')}</div>`).join('')}
 LV.splice(LV.findIndex(L=>L.id==='g4')+1,0,...U2);
 function vibGuide(){return `<p class="kn">ಪದದ ಕೊನೆ ಅದರ ಕೆಲಸ ಹೇಳುತ್ತದೆ. ಕನ್ನಡದ -ಅನ್ನು, -ಗೆ, -ನ ಹಾಗೆಯೇ.</p>`+[['ರಾಮ (ಪುಲ್ಲಿಂಗ, ಏಕವಚನ)','rama'],['ಹುಡುಗರು (ಪುಲ್ಲಿಂಗ, ಬಹುವಚನ)','balP'],['ಸೀತೆ (ಸ್ತ್ರೀಲಿಂಗ, ಏಕವಚನ)','sita']].map(([t,s])=>`<h3 class="kn">${t}</h3>${vibTable(FT[s])}`).join('')+`<h3 class="kn">ಕ್ರಿಯಾಪದ: ಹೋಗು</h3><div class="card">${FT.pr1.slice(0,4).concat(FT.pr2.slice(0,3)).map(c=>`<div class="vrow two2"><b class="hi">${c.sa}</b><span class="kn">${c.kn}</span></div>`).join('')}</div><p class="ro">When you read real texts, a final म् before a consonant is usually written as a dot: रामम् पश्यति → रामं पश्यति.</p>`}
 /* daily review: a card comes back after 1, 3, 7, 14, 30, then 60 days; a mistake starts it again */
@@ -781,7 +796,7 @@ if(!S.srSeed){S.srSeed=1;const t=dayN();GN.forEach(n=>[0,1,2,3,4,5,6].forEach(c=
 function grade(q,right){if(!q.card||!valid(q.card)||q.seen)return;q.seen=1;const t=dayN(),c=S.sr[q.card];
   if(!right)S.sr[q.card]=[0,t+1];else if(!c)S.sr[q.card]=[0,t+GAP[0]];else if(c[1]<=t){const b=Math.min(c[0]+1,GAP.length-1);S.sr[q.card]=[b,t+GAP[b]]}save()}
 const dueIds=()=>{const t=dayN();return Object.keys(S.sr).filter(id=>valid(id)&&S.sr[id][1]<=t).sort((a,b)=>S.sr[a][1]-S.sr[b][1]||S.sr[a][0]-S.sr[b][0])};
-const cardQ=id=>STC[id]?(Math.random()<.5?qFill:qBuild)(id):(S.sr[id]&&S.sr[id][0]>0?q2s:q2k)(CARD[id]);
+const cardQ=id=>STC[id]?(STC[id][3]===null||Math.random()<.5?qFill:qBuild)(id):(S.sr[id]&&S.sr[id][0]>0?q2s:q2k)(CARD[id]);
 function review(){const ids=dueIds().slice(0,12);if(!ids.length)return levels();run({T:'sa',F:'kn',doneT:'sa',Q:shuf(ids).map(cardQ),pool:[],restart:review})}
 function revBox(){const all=Object.keys(S.sr).filter(valid).length;if(S.to!=='sa'||!all)return '';const n=dueIds().length;
   return `<div class="card revb"><div style="flex:1"><b class="kn">ಇವತ್ತಿನ ಪುನರಾವರ್ತನೆ</b><div class="ro">${n?`${n} to review, so you don't forget them`:'All done for today. New ones come back tomorrow or later.'}</div></div>${n?'<button class="btn" data-review style="width:auto">Start</button>':''}</div>`}
@@ -1012,7 +1027,7 @@ $('course').onclick=()=>onb(1);
 levels();chart();combos();mixed();vstat();recCount();
 if(!S.onb)onb(1);
 /* app updates: check for a new version on every launch and reload once it is ready */
-const APPV=15;
+const APPV=16;
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname)){
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})}).catch(()=>{});
   let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded&&!$('ov').style.display.includes('flex')){reloaded=true;location.reload()}})}}catch(e){}

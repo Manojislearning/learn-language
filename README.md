@@ -12,6 +12,7 @@ Live app: https://manojislearning.github.io/learn-language/
 - **Sanskrit shlokas** (start here): Devanagari letters (skipped if you already read Devanagari), then grammar levels (stem + ending, the 7 endings with Kannada matches, -ति/-न्ति, -तु/-न्तु, small words, sandhi), then 5 shlokas from simplest to hardest (Gurur Brahma → Sarve bhavantu → Vidya dadati → Udyamena → Gita 2.47), each as New words → Line 1 → Line 2 → Whole shloka, with a Guide per unit. Meanings in Kannada if you pick Kannada, otherwise English.
 
 - **Sanskrit vibhakti practice, through Kannada**: tables for राम (one), बालक / वृक्ष (many) and सीता / विद्या (feminine), sentences built from Kannada (any word order is accepted), अहम् / त्वम् / सः verb endings, past -वान् / -वती, and a Guide button with every table.
+- **Sanskrit word families**: कदा / यदा / तदा (time), कुत्र (place), कथम् (manner), कुतः (from where), कः (who), then fill-in sentences with यथा … तथा pairs.
 - **Daily review** (ಇವತ್ತಿನ ಪುನರಾವರ್ತನೆ): Sanskrit forms, words and sentences you have answered come back after 1, 3, 7, 14, 30 and 60 days; a mistake starts that card again.
 
 - **Levels**: pick a script you know and one you're learning. Levels go from vowels → consonant groups (k, c, ṭ, t, p, y r l v, ś ṣ s h) → vowel signs → 20 picture words per language (4 levels). Each word is shown with a picture, then taught one letter at a time, with a "See in chart" button for every letter.
