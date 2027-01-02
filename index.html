@@ -87,6 +87,7 @@ table.bk td button:active{background:light-dark(#fff3c4,#3a2f0a)}
 .fam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;margin:12px 0}
 .fam div{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 2px}.fam b{display:block;font-size:30px;font-weight:500}.fam span{font-size:12px;color:var(--mut)}
 
+.op.kp{font-size:84px!important;line-height:1.2;min-height:130px;text-align:center}.op.kp:disabled{opacity:.4}
 .vrow{display:grid;grid-template-columns:78px 1fr 1fr;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:17px}.vrow:first-child{border-top:0}.vrow b{font-size:22px}.vrow.two2{grid-template-columns:1fr 1fr}.frow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:7px 0;border-top:1px solid var(--line);font-size:20px}.frow:first-child{border-top:0}.revb{display:flex;align-items:center;gap:12px;margin-top:4px}
 #info p{margin:0 0 12px}#info b{color:var(--red)}
 </style>
@@ -527,7 +528,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(
 
 /* ---------- levels view ---------- */
 function lvItems(L,T,F){
-  if(L.only&&L.only!==T)return [];if(L.hide&&L.hide())return [];
+  if(L.only&&L.only!==T)return [];if(T==='sa'&&!!L.kid!==!!S.kid)return [];if(L.k==='kid')return [1];if(L.hide&&L.hide())return [];
   if(L.k==='sq'||L.k==='gm'||L.k==='vb'||L.k==='ck')return [1];if(L.k==='dv2')return L.offs.map(byRef).filter(x=>x&&x.in('sa')&&x.in(F));
   if(L.k==='sh')return SH[L.part]||[1];if(L.k==='dv')return dvItems(L.part);if(L.k==='rs')return L.part==='sl'?SL[L.si].w:L.part==='read'?SREAD:L.part==='end'?ENDQ:[1];
   if(L.k==='mx')return allWords(T);if(L.k==='ff')return FFI;
@@ -546,10 +547,10 @@ function levels(){
     if(pend){u++;k=0;const col=UCOL[u%UCOL.length];GUIDES[u]=pend.guide!==undefined?pend.guide:null;h+=(u?'</div>':'')+`<div class="unit2" style="background:${col}"><div style="flex:1"><b>${pend.stl||'Unit '+(u+1)}</b><span>${pend.sec}</span></div>${GUIDES[u]!==null?`<button class="gbtn" data-guide="${u}" aria-label="Guidebook">Guide</button>`:''}</div><div class="path" style="--uc:${col}">`;pend=null}
     const off=[0,-55,-85,-55,0,55,85,55][k%8],d=S.done[T+L.id],cur=L===nx;k++;
     h+=`<div class="pn" style="transform:translateX(${off}px)">${cur?'<div class="bubble">START</div>':''}<button class="node2 ${d?'done':cur?'':'todo'}" data-lv="${L.id}" aria-label="${esc(L.name)}${d?', done':''}">${d?'✓':locked(L)?'🔒':L.k==='ck'||L.mode==='all'||L.k==='mx'?'♛':'★'}</button><small>${esc(L.name)}</small></div>`});
-  $('lvls').innerHTML=revBox()+planBtn()+h+'</div>';vstat();
+  $('lvls').innerHTML=kidBtn()+(S.to==='sa'&&S.kid?'':revBox()+planBtn())+h+'</div>';vstat();
 }
 $('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
-  if(b.dataset.review!==undefined)return review();if(b.dataset.plan!==undefined)return planSheet();
+  if(b.dataset.review!==undefined)return review();if(b.dataset.plan!==undefined)return planSheet();if(b.dataset.kid!==undefined){S.kid=+b.dataset.kid;save();return levels()}
   if(b.dataset.guide!==undefined){const g=GUIDES[+b.dataset.guide];$('sht').textContent='Guidebook';$('shb').innerHTML=guideHtml(g);$('sh').style.display='flex';document.body.style.overflow='hidden';return}
   if(b.dataset.from){S.from=b.dataset.from;save();levels()}if(b.dataset.to){S.to=b.dataset.to;S.bs=LI[S.to].sc;S.xs=S.to;save();levels();combos();mixed()}
   if(b.dataset.lv){const L=LV.find(x=>x.id===b.dataset.lv);locked(L)?lockSheet(L):startLevel(L)}});
@@ -850,6 +851,26 @@ function lockSheet(L){const n=L.af?L.st:L.st-1;$('sht').textContent='ಹಂತ '
 function planSheet(){$('sht').textContent='ಸಂಸ್ಕೃತ ಕಲಿಯುವ ದಾರಿ';$('shb').innerHTML='<p class="kn">ಪ್ರತಿ ಹಂತ ಹಿಂದಿನದರ ಮೇಲೆ ನಿಲ್ಲುತ್ತದೆ. ಕೊನೆಯ ಪರೀಕ್ಷೆ ಪಾಸ್ ಆದರೆ ಮುಂದಿನದು ತೆರೆಯುತ್ತದೆ.</p>'+PLAN.map((P,i)=>`<div class="card"><b class="kn">${passed(i)?'✓ ':''}ಹಂತ ${i}: ${P.t}</b><div class="kn">${P.can}</div>${P.sh!==undefined?`<div class="ro">ಶ್ಲೋಕ: ${SL[P.sh].name}</div>`:''}</div>`).join('');$('sh').style.display='flex';document.body.style.overflow='hidden'}
 $('shb').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;$('shx').click();startLevel(LV.find(L=>L.id===b.dataset.go))});
 const planBtn=()=>S.to==='sa'?'<button class="hbtn kn" data-plan style="width:100%;margin:4px 0 8px">ಕಲಿಯುವ ದಾರಿ ನೋಡಿ · See the plan</button>':'';
+/* ---------- Sanskrit for small children: pictures and sound, about two minutes a level, no hearts, no grammar words ---------- */
+const KID=[['ಪ್ರಾಣಿಗಳು 1',[['गजः','ಆನೆ','🐘'],['सिंहः','ಸಿಂಹ','🦁'],['अश्वः','ಕುದುರೆ','🐴'],['वानरः','ಕೋತಿ','🐵']]],
+['ಪ್ರಾಣಿಗಳು 2',[['धेनुः','ಹಸು','🐄'],['शुनकः','ನಾಯಿ','🐶'],['मार्जारः','ಬೆಕ್ಕು','🐱'],['मत्स्यः','ಮೀನು','🐟']]],
+['ಪಕ್ಷಿಗಳು',[['मयूरः','ನವಿಲು','🦚'],['शुकः','ಗಿಳಿ','🦜'],['हंसः','ಹಂಸ','🦢'],['कुक्कुटः','ಕೋಳಿ','🐓']]],
+['ತಿನ್ನೋದು, ಕುಡಿಯೋದು',[['फलम्','ಹಣ್ಣು','🍎'],['जलम्','ನೀರು','💧'],['दुग्धम्','ಹಾಲು','🥛'],['अन्नम्','ಅನ್ನ','🍚']]],
+['ಆಕಾಶ ಮತ್ತು ತೋಟ',[['सूर्यः','ಸೂರ್ಯ','☀️'],['चन्द्रः','ಚಂದ್ರ','🌙'],['वृक्षः','ಮರ','🌳'],['पुष्पम्','ಹೂವು','🌸']]],
+['ನನ್ನ ದೇಹ',[['नेत्रम्','ಕಣ್ಣು','👁️'],['कर्णः','ಕಿವಿ','👂'],['हस्तः','ಕೈ','✋'],['पादः','ಕಾಲು','🦶']]],
+['ನನ್ನ ಮನೆ',[['गृहम्','ಮನೆ','🏠'],['पुस्तकम्','ಪುಸ್ತಕ','📖'],['दीपः','ದೀಪ','🪔'],['घण्टा','ಗಂಟೆ','🔔']]]];
+const KALL=KID.flatMap(x=>x[1]),toKn=t=>t.replace(/[\u0900-\u0963]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x380));
+KID.forEach((x,i)=>LV.push({id:'kd'+i,kid:1,only:'sa',name:x[0],k:'kid',set:i,...(i?{}:{sec:'ಚಿತ್ರ ನೋಡಿ, ಪದ ಕೇಳಿ',stl:'ಮಕ್ಕಳ ಹಂತ 1'})}));
+LV.push({id:'kdall',kid:1,only:'sa',name:'ದೊಡ್ಡ ಆಟ',k:'kid',set:-1,mode:'all'});
+function kidLevel(L){const pick=(w,pool,n)=>({k:'kpic',w,o:shuf([w,...shuf(pool.filter(x=>x!==w)).slice(0,n-1)])}),Q=[];
+  if(L.set<0)shuf(KALL).slice(0,10).forEach(w=>Q.push(pick(w,KALL,4)));
+  else{const ws=KID[L.set][1];ws.forEach((w,i)=>{Q.push({k:'knew',w},pick(w,i?ws.slice(0,i):KALL.filter(x=>!ws.includes(x)),2))});shuf(ws).forEach(w=>Q.push(pick(w,ws,4)))}
+  run({T:'sa',F:'kn',doneT:'sa',L,kid:1,Q,pool:[],restart:()=>kidLevel(L)})}
+/* tap a picture: right moves on by itself, wrong says the word again and lets the child try once more */
+function kidTap(b,q){const w=q.o[+b.dataset.kp];if(w!==q.w){if(!b.classList.contains('no'))miss++;b.classList.add('no');b.disabled=true;say(q.w[0],'sa');return}
+  b.classList.add('ok');cur.done=1;qi++;hearts();say(w[0],'sa');foot('ok','ಶಭಾಷ್! 🎉',`${w[2]} <span class="hi">${w[0]}</span> = <span class="kn">${w[1]}</span>`,'ಮುಂದೆ',false);
+  const r=R,at=qi,c=cur;setTimeout(()=>{if(R===r&&qi===at&&cur===c&&mode==='q'&&$('ov').style.display==='flex')$('qgo').click()},1600)}
+const kidBtn=()=>S.to==='sa'?`<div class="chips" style="margin-bottom:8px"><button class="chip kn" data-kid="0" aria-pressed="${!S.kid}">ದೊಡ್ಡವರಿಗೆ</button><button class="chip kn" data-kid="1" aria-pressed="${!!S.kid}">🧒 ಮಕ್ಕಳಿಗೆ</button></div>`+(S.kid?'<p class="ro kn" style="margin:0 0 8px">ದಿನಕ್ಕೆ ಒಂದು ಆಟ ಸಾಕು, ಸುಮಾರು ಎರಡು ನಿಮಿಷ. ಫೋನ್ ಧ್ವನಿ ಸರಿ ಇಲ್ಲದಿದ್ದರೆ, ಹೊಸ ಪದದ ಪಕ್ಕದ ಮೈಕ್ ಒತ್ತಿ ನಿಮ್ಮ ಧ್ವನಿ ಸೇರಿಸಿ.</p>':''):'';
 /* Devanagari letters, learned from Kannada */
 function dvLevel(L){const it=dvItems(L.part),Q=[];
   it.forEach(x=>Q.push({k:'same',x,a:'kn',b:'sa'}));shuf(it).slice(0,5).forEach(x=>Q.push({k:'same',x,a:'sa',b:'kn'}));
@@ -877,7 +898,7 @@ function shLevel(L){const K2=t=>`<span class="kn">${t}</span>`,line=(a,r)=>`<div
     Q=[buildQ(SH.l1,SH.r1,'Build line 1',['ತೇ','ಸಂಗೋಽಸ್ತ್ವಕರ್ಮಣಿ']),buildQ(SH.l2,SH.r2,'Build line 2',['ಫಲೇಷು','ಕದಾಚನ']),blank(SH.l1,0,SH.r1),blank(SH.l1,3,SH.r1),blank(SH.l2,1,SH.r2),blank(SH.l2,3,SH.r2),fullQ]}
   run({T:'sa',F:'kn',doneT:'sa',L,html,Q,pool:[],restart:()=>shLevel(L)})}
 function startLevel(L){
-  if(L.k==='vb')return vbLevel(L);if(L.k==='ck')return ckLevel(L);if(L.k==='sq')return sqLevel(L);if(L.k==='gm')return gmLevel(L);if(L.k==='dv2')return dv2Level(L);
+  if(L.k==='kid')return kidLevel(L);if(L.k==='vb')return vbLevel(L);if(L.k==='ck')return ckLevel(L);if(L.k==='sq')return sqLevel(L);if(L.k==='gm')return gmLevel(L);if(L.k==='dv2')return dv2Level(L);
   if(L.k==='sh')return shLevel(L);if(L.k==='rs')return rsLevel(L);if(L.k==='dv')return dvLevel(L);
   if(L.k==='mx'){const T=S.to,F=S.from,all=allWords(T),pick=shuf(all).slice(0,10),aks=pick.flatMap(w=>w.aks);let Q=[];
     pick.forEach((w,i)=>Q.push({k:['wpic','wmean','wbuild'][i%3],w}));shuf(aks.filter(x=>x.r)).slice(0,3).forEach(x=>Q.push({k:'sound',x,a:T}));
@@ -905,7 +926,7 @@ function startLevel(L){
 }
 let R,cur,mode,qi,hp,miss;
 function run(r){R=r;qi=0;hp=5;miss=0;$('ov').style.display='flex';document.body.style.overflow='hidden';if(r.html){mode='learn';hearts();$('qb').innerHTML=r.html;$('qb').scrollTop=0;foot('','','','Start practice',false)}else if(r.ffl)learnFF();else if(r.review)show();else if(r.words||r.learn||r.sents)learn();else show()}
-function hearts(){$('qhp').innerHTML=HEART+hp;$('qbar').style.width=(100*qi/R.Q.length)+'%'}
+function hearts(){$('qhp').innerHTML=R.kid?'⭐':HEART+hp;$('qbar').style.width=(100*qi/R.Q.length)+'%'}
 function foot(st,fb,fa,lbl,dis){$('qf').className='foot'+(st?' '+st:'');$('fb').textContent=fb;$('fa').innerHTML=fa;$('qgo').textContent=lbl;$('qgo').disabled=!!dis}
 /* "See in chart": this letter across every script, and its row in the full chart, highlighted */
 const REG=[];const cbtn=it=>{if(!it)return '';REG.push(it);return `<button class="cbtn" data-chart="${REG.length-1}">See in chart</button>`};
@@ -949,6 +970,8 @@ function show(){
   if(q.k==='intro'){if(q.w){const w=q.w;h=`<div class="newb">NEW WORD</div><div class="card intro"><div class="hi" style="font-size:60px;line-height:1.3">${DV(w[0])}</div>${spk(DV(w[0]),'sa')}<div class="ro" style="margin-top:6px">${w[1]}</div><div style="font-size:24px;font-weight:700;margin-top:4px">${MEAN(w)}</div>${S.from==='kn'?'':`<div class="ro">${esc(w[3])}</div>`}<div class="ro" style="margin-top:6px"><span class="kn">${ENDS[w[4]].n}</span> · ${ENDS[w[4]].job}</div>${helpB(KN(w[0])+' (Kannada script)')}</div>`;setTimeout(()=>say(DV(w[0]),'sa'),250)}
     else{const x=q.x;h=`<div class="newb">NEW LETTER</div><div class="card intro"><div class="hi" style="font-size:72px;line-height:1.3">${x.in('sa')}</div>${spk(x.in('sa'),'sa')}<div style="font-size:24px;font-weight:700">${x.r||'(no vowel)'}</div><div class="ro">${esc(x.h)}</div><div style="margin-top:8px">${nm(R.F)}: <span class="${fc(R.F)}" style="font-size:34px">${x.in(R.F)}</span></div></div>`;setTimeout(()=>say(x.in('sa'),'sa'),250)}}
   if(q.k==='rule')h=`<div class="newb">RULE</div><div class="card intro"><div class="hi" style="font-size:68px;line-height:1.3;font-weight:600">${q.big}</div><div class="kn" style="font-size:30px;font-weight:700">${q.kn}</div><div style="font-size:20px;color:var(--mut)">${q.en}</div>${q.sub?`<div class="ro" style="margin-top:8px">${q.sub}</div>`:''}</div>`;
+  if(q.k==='knew'||q.k==='kpic'){const w=q.w;h=q.k==='knew'?`<div class="card intro"><div style="font-size:120px;line-height:1.25">${w[2]}</div><div class="hi" style="font-size:44px;line-height:1.4">${w[0]}</div><div class="kn" style="font-size:22px">${toKn(w[0])} = <b>${w[1]}</b></div><div style="display:flex;gap:12px;justify-content:center;margin-top:10px">${spk(w[0],'sa')}${recBtn(w[0],'sa')}</div></div>`
+    :`<div style="text-align:center;margin-bottom:14px"><button class="spk lg2" style="margin:0 auto" data-say="${w[0]}" data-s="sa" aria-label="Play">${SPK}</button><div class="hi" style="font-size:36px;line-height:1.5">${w[0]}</div><div class="kn ro" style="font-size:20px">${toKn(w[0])}</div></div><div class="opts">${q.o.map((o,j)=>`<button class="op kp" data-kp="${j}" aria-label="${o[1]}">${o[2]}</button>`).join('')}</div>`;setTimeout(()=>say(w[0],'sa'),300)}
   if(q.k==='tbl')h=`<div class="newb">TABLE</div><div class="pic sm">${q.e}</div>${q.html}<p class="ro kn">ಒಮ್ಮೆ ಜೋರಾಗಿ ಓದಿ, ಆಮೇಲೆ ಮುಂದೆ ಹೋಗಿ.</p>`;
   if(q.k==='gx'){h=`<div class="newb">EXAMPLE</div><div class="card intro"><div style="font-size:52px">${q.e}</div><div class="hi" style="font-size:58px;line-height:1.3">${q.sa}</div>${spk(q.sa.replace(/<[^>]+>/g,''),'sa')}<div style="font-size:32px;margin-top:6px">${q.mean}</div>${q.sub?`<div class="ro">${q.sub}</div>`:''}</div>`;setTimeout(()=>say(q.sa.replace(/<[^>]+>/g,''),'sa'),250)}
   if(q.k==='lintro'){const S2=q.S2,ls=q.i<0?[0,1]:[q.i];h=`<div class="newb">${q.i<0?'THE WHOLE SHLOKA':'LINE '+(q.i+1)}</div><div class="card intro">${ls.map(i=>`<div class="hi" style="font-size:26px;line-height:1.7;font-weight:600">${DV(S2.l[i])}</div><div class="ro">${S2.r[i]}</div>`).join('')}${spk(ls.map(i=>DV(S2.l[i])).join(' '),'sa')}${q.i<0?helpB(S.from==='kn'?`<span class="kn">${S2.knm}</span>`:esc(S2.en),'Help: meaning'):''}</div><p class="ro">Read it aloud. Words you learned: ${uniqW(S2).slice(0,8).map(w=>`<span class="hi">${DV(w[0])}</span> = ${MEAN(w)}`).join(' · ')}</p>`}
@@ -964,6 +987,7 @@ function show(){
   if(q.k==='wbuild'){const w=q.w,ex=shuf(R.pool.filter(a=>!w.aks.some(b=>b.t===a.t))).map(a=>a.t);cur.tiles=shuf(w.aks.map(a=>a.t).concat([...new Set(ex)].slice(0,3)));cur.ans=[];
     h=`<div class="lab">Build the word for "${w.m}"</div><div class="pic sm">${w.e}</div><p class="ro">Tap the ${w.aks.length} letters in reading order${R.T==='ur'?' (right to left)':''} — ${w.r}</p><div class="ansl ${fc(R.T)}" id="ansl" ${R.T==='ur'?'dir="rtl"':''}></div><div class="tiles">${cur.tiles.map((t,j)=>`<button class="tile ${fc(R.T)}" data-t="${j}">${t}</button>`).join('')}</div>`}
   $('qb').innerHTML=h;$('qb').scrollTop=0;foot('','','','Check',true);
+  if(q.k==='kpic')foot('','','','ಚಿತ್ರ ಒತ್ತಿ',true);if(q.k==='knew'){cur.done=1;qi++;hearts();foot('','','','ಮುಂದೆ',false)}
   if(q.k==='intro'||q.k==='lintro'||q.k==='rule'||q.k==='tbl'||q.k==='gx'){cur.done=1;qi++;hearts();foot('','','','Continue',false)}
   if(q.say)setTimeout(()=>say(q.say,'sa'),250);
   if(q.k==='same'||q.k==='sound')setTimeout(()=>sayIt(x,q.a),200);
@@ -973,7 +997,7 @@ const wordF=w=>`${w.e} <span class="${fc(R.T)}">${w.w}</span> · ${w.r} — ${w.
 function drawAns(){$('ansl').innerHTML=cur.ans.map((j,p)=>`<button class="tile ${fc(R.T)}" data-a="${p}">${cur.tiles[j]}</button>`).join('');document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('used',cur.ans.includes(+b.dataset.t)));$('qgo').disabled=!cur.ans.length}
 $('qb').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(mode!=='q'||cur.done)return;const q=R.Q[qi];
+  if(mode!=='q'||cur.done)return;const q=R.Q[qi];if(b.dataset.kp!==undefined)return kidTap(b,q);
   if(b.dataset.o!==undefined){document.querySelectorAll('.op').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');cur.pick=+b.dataset.o;$('qgo').disabled=false;if(q.k==='same')sayIt(cur.o[cur.pick],q.b);if(q.k==='conf')sayIt(cur.o[cur.pick],q.a)}
   if(b.dataset.t!==undefined){cur.ans.push(+b.dataset.t);drawAns();const a=R.pool.find(p=>p.t===cur.tiles[+b.dataset.t]);say(cur.tiles[+b.dataset.t],R.T,altOf(a))}
   if(b.dataset.a!==undefined){cur.ans.splice(+b.dataset.a,1);drawAns()}
@@ -1009,7 +1033,8 @@ function finish(){
   mode='done';const won=hp>0;$('qbar').style.width='100%';let gain=0;
   if(won){gain=R.L&&!S.done[(R.doneT||R.T)+R.L.id]?15:10;if(R.L)S.done[(R.doneT||R.T)+R.L.id]=1;S.xp+=gain;const t=dstr(new Date()),y=new Date();y.setDate(y.getDate()-1);if(S.last!==t){S.streak=S.last===dstr(y)?S.streak+1:1;S.last=t}save()}
   $('qb').innerHTML=won?`<div class="end"><div class="big">Excellent!</div><p class="lab"><span class="ta">அருமை</span> · <span class="ml">കൊള്ളാം</span> · <span class="kn">ಚೆನ್ನಾಗಿದೆ</span> · <span class="te">బాగుంది</span> · <span class="hi">बढ़िया · छान · उत्तमम्</span> · <span class="ur">بہت خوب</span></p><p>+${gain} XP · ${miss} mistake${miss===1?'':'s'} · streak ${S.streak} day${S.streak===1?'':'s'}</p></div>`:`<div class="end"><div class="big" style="color:var(--red)">Try again</div><p>You ran out of hearts. Look at these letters in the chart, then play again.</p></div>`;
-  foot('','','',won?'Back':'Play again',false);
+  if(R.kid)$('qb').innerHTML=`<div class="end"><div style="font-size:72px">${miss<2?'⭐⭐⭐':miss<5?'⭐⭐':'⭐'}</div><div class="big kn">ಶಭಾಷ್!</div><p class="hi" style="font-size:24px">उत्तमम्</p></div>`;
+  foot('','','',R.kid?'ಆಯ್ತು':won?'Back':'Play again',false);
 }
 $('qgo').onclick=()=>{
   if(mode==='learn'){if(R.steps&&R.si<R.steps.length-1){R.si++;return step()}R.steps=null;return show()}
@@ -1077,7 +1102,7 @@ $('course').onclick=()=>onb(1);
 levels();chart();combos();mixed();vstat();recCount();
 if(!S.onb)onb(1);
 /* app updates: check for a new version on every launch and reload once it is ready */
-const APPV=18;
+const APPV=19;
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname)){
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})}).catch(()=>{});
   let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded&&!$('ov').style.display.includes('flex')){reloaded=true;location.reload()}})}}catch(e){}
