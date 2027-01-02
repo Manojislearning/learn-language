@@ -9,7 +9,7 @@ Live app: https://manojislearning.github.io/learn-language/
 ## What's inside
 
 - **Duolingo-style**: first pick *what you want to learn* and *which language you know*; lessons sit on one path, grouped into units, each short lesson with new-word cards, quick questions, tap-the-pairs and building lines. Change course any time from the language button in the header.
-- **Sanskrit shlokas** (start here): Devanagari letters (skipped if you already read Devanagari), then grammar levels (stem + ending, the 7 endings with Kannada matches, -ति/-न्ति, -तु/-न्तु, small words, sandhi), then 5 shlokas from simplest to hardest (Gurur Brahma → Sarve bhavantu → Vidya dadati → Udyamena → Gita 2.47), each as New words → Line 1 → Line 2 → Whole shloka, with a Guide per unit. Meanings in Kannada if you pick Kannada, otherwise English.
+- **Sanskrit in stages (ಹಂತ 0–7)**: letters → first sentences → to / of → by / from / in → verbs → word families → plural, feminine and sandhi → reading alone. Each stage uses only what came before (`PLAN` in `index.html`), ends with a test that includes never-seen words and lines, and then opens a shloka readable with that grammar (Gurur Brahma, Udyamena, Sarve bhavantu, Vidya dadati, Gita 2.47). Passing a stage's test unlocks the next one; a locked level can still be opened. Meanings in Kannada.
 
 - **Sanskrit vibhakti practice, through Kannada**: tables for राम (one), बालक / वृक्ष (many) and सीता / विद्या (feminine), sentences built from Kannada (any word order is accepted), अहम् / त्वम् / सः verb endings, past -वान् / -वती, and a Guide button with every table.
 - **Sanskrit word families**: कदा / यदा / तदा (time), कुत्र (place), कथम् (manner), कुतः (from where), कः (who), then fill-in sentences with यथा … तथा pairs.
