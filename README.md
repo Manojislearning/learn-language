@@ -8,6 +8,9 @@ Live app: https://manojislearning.github.io/learn-language/
 
 ## What's inside
 
+- **Duolingo-style**: first pick *what you want to learn* and *which language you know*; lessons sit on one path, grouped into units, each short lesson with new-word cards, quick questions, tap-the-pairs and building lines. Change course any time from the language button in the header.
+- **Sanskrit shlokas** (start here): Devanagari letters (skipped if you already read Devanagari), then 5 shlokas from simplest to hardest (Gurur Brahma → Sarve bhavantu → Vidya dadati → Udyamena → Gita 2.47), each as New words → Line 1 → Line 2 → Whole shloka, with a Guide per unit. Meanings in Kannada if you pick Kannada, otherwise English.
+
 - **Levels**: pick a script you know and one you're learning. Levels go from vowels → consonant groups (k, c, ṭ, t, p, y r l v, ś ṣ s h) → vowel signs → 20 picture words per language (4 levels). Each word is shown with a picture, then taught one letter at a time, with a "See in chart" button for every letter.
 - **Kindergarten**: numbers 1–10, colours, body parts, fruits and family (the usual LKG/UKG themes), in every language, with pictures and letter-by-letter teaching.
 - **Kannada → Tamil bridge** (when learning Tamil): sound rules (ಹ→ப, ಬ→வ, -e→-ai, dropping -u), same-root words, Kannada-letter → Tamil-letter, and everyday spoken sentences side by side.

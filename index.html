@@ -43,8 +43,8 @@ header svg.k{position:absolute;inset:0;width:100%;height:100%;opacity:.2}
 </style>
 <header>
 <svg class="k" aria-hidden="true"><defs><pattern id="kp" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="18" cy="18" r="2.2" fill="#fff"/><path d="M18 6 L30 18 L18 30 L6 18Z" fill="none" stroke="#fff" stroke-width="1.4"/><circle cx="0" cy="0" r="7" fill="none" stroke="#fff" stroke-width="1.2"/><circle cx="36" cy="36" r="7" fill="none" stroke="#fff" stroke-width="1.2"/><circle cx="36" cy="0" r="7" fill="none" stroke="#fff" stroke-width="1.2"/><circle cx="0" cy="36" r="7" fill="none" stroke="#fff" stroke-width="1.2"/></pattern></defs><rect width="100%" height="100%" fill="url(#kp)"/></svg>
-<div class="hd"><h1>Akshara<small><span class="ta">அ</span> <span class="ml">അ</span> <span class="kn">ಅ</span> <span class="te">అ</span> <span class="hi">अ</span> <span class="ur" style="line-height:1">ا</span> — one sound, many scripts</small></h1><div class="st"><span id="sStreak">0 days</span><span id="sXp">0 XP</span></div></div>
-<div class="tabs"><button data-tab="lv" aria-pressed="true">Levels</button><button data-tab="chart" aria-pressed="false">Chart</button><button data-tab="cmb" aria-pressed="false">Combos</button><button data-tab="mix" aria-pressed="false">Mixed</button><button data-tab="info" aria-pressed="false">Info</button></div>
+<div class="hd"><h1>Akshara<small><span class="ta">அ</span> <span class="ml">അ</span> <span class="kn">ಅ</span> <span class="te">అ</span> <span class="hi">अ</span> <span class="ur" style="line-height:1">ا</span> — one sound, many scripts</small></h1><button class="course" id="course" aria-label="Change course"></button><div class="st"><span id="sStreak">0 days</span><span id="sXp">0 XP</span></div></div>
+<div class="tabs"><button data-tab="lv" aria-pressed="true">Learn</button><button data-tab="chart" aria-pressed="false">Chart</button><button data-tab="cmb" aria-pressed="false">Combos</button><button data-tab="mix" aria-pressed="false">Mixed</button><button data-tab="info" aria-pressed="false">Info</button></div>
 </header>
 
 <style>
@@ -90,7 +90,7 @@ table.bk td button:active{background:light-dark(#fff3c4,#3a2f0a)}
 </style>
 <main class="wrap">
 <section class="view on" id="lv">
-<div class="pair"><div class="lab2">I know</div><div class="chips" id="pFrom"></div><div class="lab2">I'm learning</div><div class="chips" id="pTo"></div></div>
+<div id="pFrom" hidden></div><div id="pTo" hidden></div>
 <div id="lvls"></div>
 <p class="ro" style="text-align:center" data-appv></p>
 <div class="vs" data-vs></div>
@@ -153,6 +153,18 @@ table.bk td button:active{background:light-dark(#fff3c4,#3a2f0a)}
 .mic{width:48px;height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--red);flex:none;display:grid;place-items:center;margin-left:6px}.mic.has{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.mic.on{background:var(--red);border-color:var(--red);color:#fff;animation:p 1s infinite}
 .rrow{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid var(--line)}.rrow>div{flex:1}.rrow b{font-size:26px;font-weight:500;margin-right:8px}.rrow span{font-size:13px;color:var(--mut);display:block;line-height:1.3}.del{border:0;background:none;color:var(--mut);min-width:40px;min-height:44px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+@media(max-width:480px){.hd h1 small{display:none}}
+.course{border:0;background:rgba(0,0,0,.2);color:#fff;border-radius:99px;padding:4px 12px;font-weight:800;font-size:15px;min-height:40px;white-space:nowrap}.course span{font-size:18px}
+.unit2{border-radius:18px;padding:14px 16px;color:#fff;margin:22px 0 10px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 0 rgba(0,0,0,.18)}.unit2 b{display:block;font-size:13px;opacity:.9}.unit2 span{font-size:19px;font-weight:800;line-height:1.2;display:block}
+.gbtn{border:2px solid rgba(255,255,255,.7);background:rgba(255,255,255,.15);color:#fff;border-radius:12px;min-height:44px;padding:4px 12px;font-weight:800;flex:none}
+.path{display:flex;flex-direction:column;align-items:center;gap:26px;padding:16px 0 18px}.pn{position:relative;display:flex;flex-direction:column;align-items:center}
+.node2{width:76px;height:70px;border-radius:50%;border:0;background:var(--uc);color:#fff;font-size:30px;box-shadow:0 7px 0 rgba(0,0,0,.28);display:grid;place-items:center}.node2:active{transform:translateY(4px);box-shadow:0 3px 0 rgba(0,0,0,.28)}
+.node2.todo{background:var(--line);color:var(--mut);box-shadow:0 7px 0 light-dark(#d4c3ab,#2c2119)}.node2.done{background:var(--yel);color:#3a2a00;box-shadow:0 7px 0 var(--yeld)}
+.pn small{margin-top:12px;font-size:13px;font-weight:700;color:var(--mut);max-width:160px;text-align:center;line-height:1.2}
+.bubble{position:absolute;top:-40px;background:var(--card);border:2px solid var(--line);color:var(--uc);font-weight:800;border-radius:12px;padding:2px 14px;animation:bob 1.2s ease-in-out infinite;z-index:1}@keyframes bob{50%{transform:translateY(-5px)}}
+.newb{display:inline-block;color:#9c2a6b;font-weight:800;font-size:14px;letter-spacing:.5px;margin:4px 0 8px}.card.intro{text-align:center}.card.intro .spk{margin:8px auto 0}.card.intro .hbtn{margin:10px auto 0}
+#onb{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;overflow-y:auto;padding:20px 0 40px}
+.ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}.ocard{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:12px;min-height:110px;box-shadow:0 4px 0 var(--line);display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left}.ocard b{font-size:38px;line-height:1.2}.ocard span{font-weight:800;font-size:17px}.ocard small{color:var(--mut);font-size:13px;line-height:1.3}.ocard.on{border-color:var(--red)}
 .gl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.gl span{background:light-dark(#fff3c4,#3a2f0a);border-radius:8px;padding:0 8px;font-size:14px}
 /* Nastaliq letters hang far below the line: give Urdu room so labels never sit on them */
 .big.ur,.op.L.ur,.tile.ur,.mid.ur,.strip.ur span,.lt.ur b,.ak b.ur,.rrow b.ur{line-height:2;overflow:visible}.big.ur{padding-bottom:.45em;display:block}.prm .big.ur+.tag,.prm .big.ur+div{margin-top:6px}
@@ -204,6 +216,7 @@ table.bk td button:active{background:light-dark(#fff3c4,#3a2f0a)}
 <div id="shb"></div>
 </div>
 
+<div id="onb" role="dialog" aria-modal="true" aria-label="Choose a course"><div class="wrap" id="onbb"></div></div>
 <script>
 {
 /* ---------- languages and scripts ---------- */
@@ -461,7 +474,6 @@ const SREAD=[
 ['ಸಿಂಹಸ್ಯ ಮುಖೇ ಮೃಗಃ ನ ಪ್ರವಿಶತಿ','siṃhasya mukhe mṛgaḥ na praviśati','ಸಿಂಹದ ಬಾಯಲ್ಲಿ ಜಿಂಕೆ ಪ್ರವೇಶಿಸುವುದಿಲ್ಲ','A deer does not enter the lion\'s mouth','ಸಿಂಹಸ್ಯ (ಷಷ್ಠೀ: ಸಿಂಹದ) + ಮುಖೇ (ಸಪ್ತಮೀ: ಬಾಯಲ್ಲಿ) + ಮೃಗಃ (ಜಿಂಕೆ) + ನ (ಇಲ್ಲ) + ಪ್ರವಿಶತಿ (-ತಿ: ಪ್ರವೇಶಿಸುತ್ತದೆ)']];
 const ENDQ=[['-ಸ್ಯ','ಸಿಂಹಸ್ಯ','6'],['-ಏನ','ಉದ್ಯಮೇನ','3'],['-ಐಃ','ಮನೋರಥೈಃ','3'],['-ಆತ್','ಧನಾತ್','5'],['-ಏ','ಮುಖೇ','7'],['-ಎಷು','ಫಲೇಷು','7'],['-ಮ್','ಧನಮ್','2'],['-ಏ','ಗುರವೇ','4'],['-ಃ','ಗುರುಃ','1'],['-ಆಃ','ಮೃಗಾಃ','1'],['-ತಿ','ದದಾತಿ','v'],['-ಅಂತಿ','ಸಿಧ್ಯಂತಿ','v'],['-ಅಂತು','ಭವಂತು','v']];
 const LV=[
-{id:'d1',sec:'Read original Sanskrit (Devanagari · help in Kannada)',only:'sa',name:'Devanagari letters 1',k:'dv',part:1},{id:'d2',only:'sa',name:'Devanagari letters 2',k:'dv',part:2},{id:'r0',only:'sa',name:'How to read a shloka',k:'rs',part:'how'},{id:'r1',only:'sa',name:'Shloka 1',k:'rs',part:'sl',si:0},{id:'r2',only:'sa',name:'Shloka 2',k:'rs',part:'sl',si:1},{id:'r3',only:'sa',name:'Shloka 3',k:'rs',part:'sl',si:2},{id:'r4',only:'sa',name:'Shloka 4',k:'rs',part:'sl',si:3},{id:'r5',only:'sa',name:'Shloka 5',k:'rs',part:'sl',si:4},{id:'g4',only:'sa',name:'How words join (sandhi)',k:'sh',part:'sd'},{id:'r6',only:'sa',name:'Endings drill',k:'rs',part:'end'},{id:'r7',only:'sa',name:'Read it yourself: new lines',k:'rs',part:'read'},
 {id:'mx',sec:'Mixed review',name:'All words mixed',k:'mx'},{id:'ff',name:'Same sound, different meaning',k:'ff'},
 {id:'b1',sec:'Kannada → Tamil bridge',only:'ta',name:'Sound rule: ಹ → ப',k:'bp',src:'hp'},{id:'b2',only:'ta',name:'Sound rule: ಬ → வ',k:'bp',src:'bv'},{id:'b3',only:'ta',name:'Sound rule: -e → -ai',k:'bp',src:'eai'},{id:'b4',only:'ta',name:'Sound rule: drop the -u',k:'bp',src:'du'},{id:'b5',only:'ta',name:'Same words 1',k:'bp',src:'same1'},{id:'b6',only:'ta',name:'Same words 2',k:'bp',src:'same2'},{id:'b7',only:'ta',name:'Kannada letter → Tamil letter',k:'bp',src:'let'},{id:'b8',only:'ta',name:'Talk 1',k:'bs',src:'talk1'},{id:'b9',only:'ta',name:'Talk 2',k:'bs',src:'talk2'},
 {id:'t1',sec:'Texting in Tamil: love & flirting',only:'ta',name:'Sweet & romantic',k:'bs',src:'tx1'},{id:'t2',only:'ta',name:'Flirty & teasing',k:'bs',src:'tx2'},{id:'t3',only:'ta',name:'Spicy (not graphic)',k:'bs',src:'tx3'},
@@ -511,7 +523,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(
 
 /* ---------- levels view ---------- */
 function lvItems(L,T,F){
-  if(L.only&&L.only!==T)return [];
+  if(L.only&&L.only!==T)return [];if(L.hide&&L.hide())return [];
+  if(L.k==='sq')return [1];if(L.k==='dv2')return L.offs.map(byRef).filter(x=>x&&x.in('sa')&&x.in(F));
   if(L.k==='sh')return SH[L.part]||[1];if(L.k==='dv')return dvItems(L.part);if(L.k==='rs')return L.part==='sl'?SL[L.si].w:L.part==='read'?SREAD:L.part==='end'?ENDQ:[1];
   if(L.k==='mx')return allWords(T);if(L.k==='ff')return FFI;
   if(L.k==='bp')return BRPI[L.src];if(L.k==='bs')return BRSI[L.src];
@@ -520,17 +533,19 @@ function lvItems(L,T,F){
   if(L.k==='s'){const cs=shuf(CRS.filter(c=>has(c,T)&&has(c,F)&&c.off!==0x15)).slice(0,2);return L.sg.flatMap(o=>{const sg=SRS.find(x=>x.off===o);return has(sg,T)?[itC(CRS[0],sg)].concat(cs.map(c=>itC(c,sg))):[]}).filter(x=>x.in(T))}
   return L.ws.map(i=>(L.src?KGW(L.src,T):W[T])[i]).map(([w,r,m,e,dev,ov])=>({w,r,m,e,dev:dev||(DEV.includes(T)?w:toDeva(w,T)),aks:aksharas(w,T,ov)}));
 }
+const UCOL=['#c8102e','#1d5fa8','#1f7a3a','#9c2a6b','#d4560b','#0b6e6e'];let GUIDES=[];
 function levels(){
   $('sStreak').textContent=S.streak+' day'+(S.streak===1?'':'s');$('sXp').textContent=S.xp+' XP';
-  $('pFrom').innerHTML=chipL('from',S.from,S.to);$('pTo').innerHTML=chipL('to',S.to,S.from);
-  const T=S.to,c=fc(T);let h='',nx=LV.find(L=>!S.done[T+L.id]&&lvItems(L,T,S.from).length);
-  let sec='';LV.forEach(L=>{if(L.sec)sec=L.sec;const it=lvItems(L,T,S.from);if(!it.length)return;if(sec){h+=(h?'</div>':'')+`<div class="sec">${sec}</div><div class="lvl">`;sec=''}
-    const g=L.k==='dv'?'<span class="kn">'+it[0].in('kn')+'</span> → <span class="hi">'+it.slice(0,4).map(x=>x.in('sa')).join(' ')+'</span>':L.k==='rs'?'<span class="hi">'+(L.part==='sl'?'🕉️ '+DV(SL[L.si].l[0].split(' ')[0]):L.part==='read'?'📖 गुरुः विद्यां…':L.part==='end'?'-स्य -एन -आत्':'पद + प्रत्यय')+'</span>':L.k==='sh'?'<span class="kn">🕉️ '+(L.part==='w2'?'ಮಾ ಕರ್ಮಫಲ…':L.part==='sd'?'ಕರ್ಮಣಿ+ಏವ':'ಕರ್ಮಣ್ಯೇವ…')+'</span>':L.k==='mx'?'🔀 '+it.slice(0,4).map(x=>x.e).join(''):L.k==='ff'?'<span class="hi">आम</span> ≠ <span class="ta">ஆம்</span>':L.k==='bs'?BRS[L.src].e+' '+it[0].t:L.k==='bp'?it.slice(0,2).map(x=>x.in('kn')+'→'+x.in('ta')).join(' '):L.k==='w'?it.map(x=>x.e).join(''):(L.k==='s'?it.filter((_,i)=>i%3===0):it).slice(0,5).map(x=>x.in(T)).join(' ');
-    h+=`<button class="lc ${S.done[T+L.id]?'done':''} ${nx===L?'next':''}" data-lv="${L.id}"><b>${L.name}</b><span class="g ${c}">${g}</span><small>${L.k==='dv'?it.length+' letters · from Kannada':L.k==='rs'?(L.part==='sl'?SL[L.si].name:L.part==='read'?'8 new lines to read':L.part==='end'?'what each ending means':'the 4-step method'):L.k==='sh'?'through Kannada':L.k==='mx'?it.length+' words · 10 each time':L.k==='ff'?FF.length+' word pairs · all languages':L.k==='bs'?it.length+' phrases':L.k==='bp'?it.length+(BRP[L.src].let?' letters':' word pairs')+' · with Kannada':L.k==='w'?it.length+' words':it.length+' letters'}</small></button>`});
-  if(T!=='ta')h=`<div class="grp" style="margin-top:12px">Learning Tamil? Choose <b>Tamil</b> under "I'm learning" to see the <b>Kannada → Tamil bridge</b> and <b>Texting in Tamil</b>.</div>`+h;
+  const T=S.to;$('course').innerHTML=`<span class="${fc(T)}">${({ta:'அ',ml:'അ',kn:'ಅ',te:'అ',hi:'अ',mr:'अ',sa:'ॐ',ur:'ا'})[T]}</span> ${nm(T)} ▾`;
+  let h='',u=-1,pend=null,k=0;GUIDES=[];const vis=LV.filter(L=>lvItems(L,T,S.from).length),nx=vis.find(L=>!S.done[T+L.id]);
+  LV.forEach(L=>{if(L.sec)pend=L;if(!vis.includes(L))return;
+    if(pend){u++;k=0;const col=UCOL[u%UCOL.length];GUIDES[u]=pend.guide!==undefined?pend.guide:null;h+=(u?'</div>':'')+`<div class="unit2" style="background:${col}"><div style="flex:1"><b>Unit ${u+1}</b><span>${pend.sec}</span></div>${GUIDES[u]!==null?`<button class="gbtn" data-guide="${u}" aria-label="Guidebook">Guide</button>`:''}</div><div class="path" style="--uc:${col}">`;pend=null}
+    const off=[0,-55,-85,-55,0,55,85,55][k%8],d=S.done[T+L.id],cur=L===nx;k++;
+    h+=`<div class="pn" style="transform:translateX(${off}px)">${cur?'<div class="bubble">START</div>':''}<button class="node2 ${d?'done':cur?'':'todo'}" data-lv="${L.id}" aria-label="${esc(L.name)}${d?', done':''}">${d?'✓':L.mode==='all'||L.k==='mx'?'♛':'★'}</button><small>${esc(L.name)}</small></div>`});
   $('lvls').innerHTML=h+'</div>';vstat();
 }
 $('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.guide!==undefined){const g=GUIDES[+b.dataset.guide];$('sht').textContent='Guidebook';$('shb').innerHTML=guideHtml(g);$('sh').style.display='flex';document.body.style.overflow='hidden';return}
   if(b.dataset.from){S.from=b.dataset.from;save();levels()}if(b.dataset.to){S.to=b.dataset.to;S.bs=LI[S.to].sc;S.xs=S.to;save();levels();combos();mixed()}
   if(b.dataset.lv)startLevel(LV.find(L=>L.id===b.dataset.lv))});
 
@@ -597,6 +612,36 @@ function allWords(T){const out=[];Object.keys(KG).forEach(th=>KGW(th,T).forEach(
   return out.map(([w,r,m,e,dev,ov])=>({w,r,m,e,dev:dev||(DEV.includes(T)?w:toDeva(w,T)),aks:aksharas(w,T,ov)}))}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-help]');if(b){const h=b.nextElementSibling;if(h){h.hidden=!h.hidden;b.textContent=h.hidden?b.textContent.replace('Hide','Help'):b.textContent.replace('Help','Hide')}}const a=e.target.closest('[data-helpall]');if(a){const hs=[...document.querySelectorAll('#qb .help')],show=hs.some(x=>x.hidden);hs.forEach(x=>x.hidden=!show);a.textContent=show?'Hide all help':'Show all help'}});
 /* shloka lessons: Kannada script, Kannada meanings, English underneath */
+/* ---------- Sanskrit shloka course (Duolingo-style units; simplest shloka first) ---------- */
+const SORD=[3,1,2,4,0];
+const SKL=[{id:'sk0',sec:'Start: read Devanagari',only:'sa',hide:()=>DEV.includes(S.from),name:'Vowels 1',k:'dv2',offs:[5,6,7,8,9,10]},{id:'sk1',only:'sa',hide:()=>DEV.includes(S.from),name:'Vowels 2',k:'dv2',offs:[15,16,19,20,11,2,3]},{id:'sk2',only:'sa',hide:()=>DEV.includes(S.from),name:'k and c letters',k:'dv2',offs:[0x15,0x16,0x17,0x18,0x19,0x1A,0x1B,0x1C,0x1D,0x1E]},{id:'sk3',only:'sa',hide:()=>DEV.includes(S.from),name:'ṭ and t letters',k:'dv2',offs:[0x1F,0x20,0x21,0x22,0x23,0x24,0x25,0x26,0x27,0x28]},{id:'sk4',only:'sa',hide:()=>DEV.includes(S.from),name:'p y r l v',k:'dv2',offs:[0x2A,0x2B,0x2C,0x2D,0x2E,0x2F,0x30,0x32,0x35]},{id:'sk5',only:'sa',hide:()=>DEV.includes(S.from),name:'ś ṣ s h',k:'dv2',offs:[0x36,0x37,0x38,0x39]}];
+SORD.forEach((si,u)=>{const S2=SL[si],uniq=S2.w.filter((w,i)=>S2.w.findIndex(x=>x[0]===w[0])===i);const n=Math.ceil(uniq.length/3);
+  for(let j=0;j<n;j++)SKL.push({id:`q${si}w${j}`,sec:j===0?`Shloka ${u+1}: ${S2.name}`:undefined,guide:si,only:'sa',name:`New words ${j+1}`,k:'sq',mode:'w',si,ws:uniq.slice(j*3,j*3+3).map(w=>uniq.indexOf(w))});
+  SKL.push({id:`q${si}l1`,only:'sa',name:'Line 1',k:'sq',mode:'l',li:0,si},{id:`q${si}l2`,only:'sa',name:'Line 2',k:'sq',mode:'l',li:1,si},{id:`q${si}all`,only:'sa',name:'The whole shloka',k:'sq',mode:'all',si})});
+SKL.push({id:'r0',sec:'Grammar: read any shloka',only:'sa',name:'How to read a shloka',k:'rs',part:'how'},{id:'r6',only:'sa',name:'Endings drill',k:'rs',part:'end'},{id:'g4',only:'sa',name:'How words join (sandhi)',k:'sh',part:'sd'},{id:'r7',only:'sa',name:'Read it yourself',k:'rs',part:'read'});
+LV.unshift(...SKL);
+const uniqW=S2=>S2.w.filter((w,i)=>S2.w.findIndex(x=>x[0]===w[0])===i);
+const MEAN=w=>S.from==='kn'?`<span class="kn">${w[2]}</span>`:esc(w[3]);
+function sqLevel(L){const S2=SL[L.si],uq=uniqW(S2),allW=SL.flatMap(uniqW),Q=[];
+  const mq=w=>{const o=[MEAN(w)];for(const x of shuf(allW))if(o.length<4&&!o.includes(MEAN(x)))o.push(MEAN(x));return{k:'ch',lab:`What does ${SA(w[0])} mean?`,pr:prm(DV(w[0]),'sa','',helpB(`${KN(w[0])} · ${w[1]}`)),opts:o,ans:MEAN(w),fb:`${SA(w[0])} (${w[1]}) = ${MEAN(w)}`}};
+  const rq=w=>{const o=[DV(w[0])];for(const x of shuf(allW))if(o.length<4&&!o.includes(DV(x[0])))o.push(DV(x[0]));return{k:'ch',lab:`Which word means “${MEAN(w)}”?`,pr:'',oc:'hi',opts:o,ans:DV(w[0]),fb:`${SA(w[0])} (${w[1]}) = ${MEAN(w)}`}};
+  const lq=w=>{const o=[DV(w[0])];for(const x of shuf(uq))if(o.length<4&&!o.includes(DV(x[0])))o.push(DV(x[0]));return{k:'ch',lab:'Tap what you hear',say:DV(w[0]),pr:`<div class="prm" style="justify-content:center"><button class="spk lg2" data-say="${DV(w[0])}" data-s="sa" aria-label="Play">${SPK}</button></div>`,oc:'hi',opts:o,ans:DV(w[0]),fb:`${SA(w[0])} (${w[1]}) = ${MEAN(w)}`}};
+  const toks=l=>DV(l).split(' ').filter(t=>t!=='।'&&t!=='॥'),other=SL[SORD[(SORD.indexOf(L.si)+1)%SORD.length]];
+  const bq=i=>({k:'bd',cls:'hi',lab:`Put line ${i+1} in order`,pr:helpB(`${KN(S2.l[i])}<div class="ro">${S2.r[i]}</div>`),tokens:toks(S2.l[i]),extra:[toks(other.l[i])[0]],fb:`<span class="hi">${DV(S2.l[i])}</span><br><small>${S2.r[i]}</small>`});
+  const fq=(i,p)=>{const t=toks(S2.l[i]),o=[t[p]];for(const x of shuf(toks(S2.l[0]).concat(toks(S2.l[1]))))if(o.length<4&&!o.includes(x))o.push(x);return{k:'ch',lab:'Fill in the missing word',pr:`<div class="hi" style="font-size:24px;line-height:1.7;margin-bottom:12px">${t.map((x,j)=>j===p?'＿＿':x).join(' ')}</div>`,oc:'hi',opts:o,ans:t[p],fb:`<span class="hi">${t.join(' ')}</span><br><small>${S2.r[i]}</small>`}};
+  const wq=()=>{const wrong=shuf(SL.filter(x=>x!==S2)).slice(0,2);const mk=x=>S.from==='kn'?`<span class="kn">${x.knm}</span>`:esc(x.en);return{k:'ch',lab:'What does the shloka say?',pr:`<div class="hi" style="font-size:21px;line-height:1.7;margin-bottom:10px">${S2.l.map(DV).join('<br>')}</div>`,opts:[S2].concat(wrong).map(mk),ans:mk(S2),fb:`${mk(S2)}<br><small>${S2.en}</small>`}};
+  if(L.mode==='w'){const ws=L.ws.map(i=>uq[i]);ws.forEach(w=>{Q.push({k:'intro',w},mq(w))});
+    if(ws.length>1)Q.push({k:'pairs',xs:ws.map(w=>({key:w[0],in:l=>l==='sa'?DV(w[0]):l==='mean'?MEAN(w):''})),a:'sa',b:'mean'});
+    shuf(ws).forEach(w=>Q.push(rq(w)));if(V.hi||V.sa)Q.push(lq(shuf(ws)[0]));
+    const prev=uq.slice(0,Math.min(...L.ws));shuf(prev).slice(0,2).forEach(w=>Q.push(mq(w)))}
+  if(L.mode==='l'){const i=L.li,t=toks(S2.l[i]);Q.push({k:'lintro',i,S2},bq(i),fq(i,0),fq(i,t.length-1),bq(i))}
+  if(L.mode==='all')Q.push({k:'lintro',i:-1,S2},wq(),bq(0),bq(1),fq(0,1),fq(1,2),wq());
+  run({T:'sa',F:S.from,doneT:'sa',L,Q,pool:[],restart:()=>sqLevel(L)})}
+function dv2Level(L){const F=S.from,it=L.offs.map(byRef).filter(x=>x&&x.in('sa')&&x.in(F)),Q=[];
+  it.forEach(x=>Q.push({k:'intro',x}));it.forEach(x=>Q.push({k:'same',x,a:F,b:'sa'}));shuf(it).slice(0,3).forEach(x=>Q.push({k:'same',x,a:'sa',b:F}));
+  const q=Q.slice(0,it.length).concat(shuf(Q.slice(it.length)));if(it.length>=3)q.push({k:'match',xs:shuf(it).slice(0,5),a:F,b:'sa'});
+  run({T:'sa',F,doneT:'sa',L,Q:q,pool:ITV.concat(ITC).filter(x=>x.in('sa')&&x.in(F)),restart:()=>dv2Level(L)})}
+function guideHtml(si){const S2=SL[si];return `<div class="hi" style="font-size:24px;line-height:1.7;font-weight:600">${S2.l.map(DV).join('<br>')}</div><p class="ro">${S2.src}</p><div class="card">${S.from==='kn'?`<p class="kn" style="margin:0 0 4px">${S2.knm}</p>`:''}<p class="ro" style="margin:0">${S2.en}</p></div><h3>Words and their endings</h3>`+uniqW(S2).map(w=>`<div class="rrow"><div><b class="hi">${DV(w[0])}</b><span>${w[1]} · ${MEAN(w)} · <span class="kn">${ENDS[w[4]].n}</span> (${ENDS[w[4]].job})</span></div></div>`).join('')}
 /* Read original Sanskrit: text in Devanagari; Kannada script, meanings and endings appear only under Help */
 const DV=t=>toDeva(t,'kn'),SA=t=>`<span class="hi">${DV(t)}</span>`,KN=t=>`<span class="kn">${t}</span>`;
 const helpB=(inner,label)=>`<button class="hbtn" data-help>${label||'Help · ಸಹಾಯ'}</button><div class="help" hidden>${inner}</div>`;
@@ -651,6 +696,7 @@ function shLevel(L){const K2=t=>`<span class="kn">${t}</span>`,line=(a,r)=>`<div
     Q=[buildQ(SH.l1,SH.r1,'Build line 1',['ತೇ','ಸಂಗೋಽಸ್ತ್ವಕರ್ಮಣಿ']),buildQ(SH.l2,SH.r2,'Build line 2',['ಫಲೇಷು','ಕದಾಚನ']),blank(SH.l1,0,SH.r1),blank(SH.l1,3,SH.r1),blank(SH.l2,1,SH.r2),blank(SH.l2,3,SH.r2),fullQ]}
   run({T:'sa',F:'kn',doneT:'sa',L,html,Q,pool:[],restart:()=>shLevel(L)})}
 function startLevel(L){
+  if(L.k==='sq')return sqLevel(L);if(L.k==='dv2')return dv2Level(L);
   if(L.k==='sh')return shLevel(L);if(L.k==='rs')return rsLevel(L);if(L.k==='dv')return dvLevel(L);
   if(L.k==='mx'){const T=S.to,F=S.from,all=allWords(T),pick=shuf(all).slice(0,10),aks=pick.flatMap(w=>w.aks);let Q=[];
     pick.forEach((w,i)=>Q.push({k:['wpic','wmean','wbuild'][i%3],w}));shuf(aks.filter(x=>x.r)).slice(0,3).forEach(x=>Q.push({k:'sound',x,a:T}));
@@ -719,6 +765,10 @@ function show(){
   if(q.k==='match'){cur.l=shuf(q.xs);cur.r=shuf(q.xs);cur.left=-1;cur.n=0;h=`<div class="lab">Match ${nm(q.a)} to ${nm(q.b)}</div><div class="mgrid"><div class="opts">${cur.l.map((o,j)=>`<button class="op L ${fc(q.a)}" data-ml="${j}">${o.in(q.a)}</button>`).join('')}</div><div class="opts">${cur.r.map((o,j)=>`<button class="op L ${fc(q.b)}" data-mr="${j}">${o.in(q.b)}</button>`).join('')}</div></div>`}
   if(q.k==='wpic'){const w=q.w;cur.o=opts(w,R.words.concat(R.all),y=>y.w,()=>true);h=`<div class="lab">Which word is this?</div><div class="pic">${w.e}</div><div class="opts">${cur.o.map((o,j)=>`<button class="op L ${fc(R.T)}" data-o="${j}" style="font-size:28px">${o.w}</button>`).join('')}</div>`}
   if(q.k==='wmean'){const w=q.w;cur.o=opts(w,R.words.concat(R.all),y=>y.m,()=>true);h=`<div class="lab">What does this word mean?</div>${prm(w.w,R.T,w.dev,`<div class="ro">${w.r}</div>`)}<div class="opts">${cur.o.map((o,j)=>`<button class="op" data-o="${j}"><span style="font-size:30px">${o.e||''}</span><br>${o.m}</button>`).join('')}</div>`}
+  if(q.k==='intro'){if(q.w){const w=q.w;h=`<div class="newb">NEW WORD</div><div class="card intro"><div class="hi" style="font-size:60px;line-height:1.3">${DV(w[0])}</div>${spk(DV(w[0]),'sa')}<div class="ro" style="margin-top:6px">${w[1]}</div><div style="font-size:24px;font-weight:700;margin-top:4px">${MEAN(w)}</div>${S.from==='kn'?'':`<div class="ro">${esc(w[3])}</div>`}<div class="ro" style="margin-top:6px"><span class="kn">${ENDS[w[4]].n}</span> · ${ENDS[w[4]].job}</div>${helpB(KN(w[0])+' (Kannada script)')}</div>`;setTimeout(()=>say(DV(w[0]),'sa'),250)}
+    else{const x=q.x;h=`<div class="newb">NEW LETTER</div><div class="card intro"><div class="hi" style="font-size:72px;line-height:1.3">${x.in('sa')}</div>${spk(x.in('sa'),'sa')}<div style="font-size:24px;font-weight:700">${x.r||'(no vowel)'}</div><div class="ro">${esc(x.h)}</div><div style="margin-top:8px">${nm(R.F)}: <span class="${fc(R.F)}" style="font-size:34px">${x.in(R.F)}</span></div></div>`;setTimeout(()=>say(x.in('sa'),'sa'),250)}}
+  if(q.k==='lintro'){const S2=q.S2,ls=q.i<0?[0,1]:[q.i];h=`<div class="newb">${q.i<0?'THE WHOLE SHLOKA':'LINE '+(q.i+1)}</div><div class="card intro">${ls.map(i=>`<div class="hi" style="font-size:26px;line-height:1.7;font-weight:600">${DV(S2.l[i])}</div><div class="ro">${S2.r[i]}</div>`).join('')}${spk(ls.map(i=>DV(S2.l[i])).join(' '),'sa')}${q.i<0?helpB(S.from==='kn'?`<span class="kn">${S2.knm}</span>`:esc(S2.en),'Help: meaning'):''}</div><p class="ro">Read it aloud. Words you learned: ${uniqW(S2).slice(0,8).map(w=>`<span class="hi">${DV(w[0])}</span> = ${MEAN(w)}`).join(' · ')}</p>`}
+  if(q.k==='pairs'){cur.l=shuf(q.xs);cur.r=shuf(q.xs);cur.left=-1;cur.n=0;h=`<div class="lab">Tap the pairs</div><div class="mgrid"><div class="opts">${cur.l.map((o,j)=>`<button class="op L hi" data-ml="${j}" style="font-size:26px">${o.in('sa')}</button>`).join('')}</div><div class="opts">${cur.r.map((o,j)=>`<button class="op" data-mr="${j}" style="font-size:18px">${o.in('mean')}</button>`).join('')}</div></div>`}
   if(q.k==='ch'){cur.o=shuf(q.opts.map(m=>({m})));h=`<div class="lab">${q.lab}</div>${q.pr||''}<div class="opts" style="grid-template-columns:1fr">${cur.o.map((o,j)=>`<button class="op ${q.oc||''}" data-o="${j}" style="text-align:left">${o.m}</button>`).join('')}</div>`}
   if(q.k==='bd'){const c=q.cls||'kn';cur.tiles=shuf(q.tokens.concat(q.extra||[]));cur.ans=[];h=`<div class="lab">${q.lab}</div>${q.pr||''}<div class="ansl ${c}" id="ansl"></div><div class="tiles">${cur.tiles.map((t,j)=>`<button class="tile ${c}" data-t="${j}" style="font-size:20px">${t}</button>`).join('')}</div>`}
   if(q.k==='ffq'){const others=shuf(FFI.filter(y=>y.pi!==x.pi));const o=[{m:x.m,e:x.e,ok:1},{m:x.o[3],e:x.o[4]}];for(const y of others){if(o.length>3)break;if(!o.some(z=>z.m===y.m))o.push({m:y.m,e:y.e})}cur.o=shuf(o);
@@ -730,6 +780,8 @@ function show(){
   if(q.k==='wbuild'){const w=q.w,ex=shuf(R.pool.filter(a=>!w.aks.some(b=>b.t===a.t))).map(a=>a.t);cur.tiles=shuf(w.aks.map(a=>a.t).concat([...new Set(ex)].slice(0,3)));cur.ans=[];
     h=`<div class="lab">Build the word for "${w.m}"</div><div class="pic sm">${w.e}</div><p class="ro">Tap the ${w.aks.length} letters in reading order${R.T==='ur'?' (right to left)':''} — ${w.r}</p><div class="ansl ${fc(R.T)}" id="ansl" ${R.T==='ur'?'dir="rtl"':''}></div><div class="tiles">${cur.tiles.map((t,j)=>`<button class="tile ${fc(R.T)}" data-t="${j}">${t}</button>`).join('')}</div>`}
   $('qb').innerHTML=h;$('qb').scrollTop=0;foot('','','','Check',true);
+  if(q.k==='intro'||q.k==='lintro'){cur.done=1;qi++;hearts();foot('','','','Continue',false)}
+  if(q.say)setTimeout(()=>say(q.say,'sa'),250);
   if(q.k==='same'||q.k==='sound')setTimeout(()=>sayIt(x,q.a),200);
 }
 const allF=x=>SCR.filter(s=>x.in(s.id)).map(s=>`<span class="${fc(s.id)}">${x.in(s.id)}</span>`).join(' · ')+`<br><small>${x.r||'(no vowel)'} — ${esc(x.h)}</small>`;
@@ -743,7 +795,7 @@ $('qb').addEventListener('click',e=>{
   if(b.dataset.a!==undefined){cur.ans.splice(+b.dataset.a,1);drawAns()}
   if(b.dataset.ml!==undefined){document.querySelectorAll('[data-ml]').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');cur.left=+b.dataset.ml;sayIt(cur.l[cur.left],q.a)}
   if(b.dataset.mr!==undefined&&cur.left>-1){const lb=document.querySelector(`[data-ml="${cur.left}"]`),r=cur.r[+b.dataset.mr];
-    if(cur.l[cur.left]===r){lb.className='op L gone';b.className='op L gone';cur.left=-1;sayIt(r,q.b);if(++cur.n===cur.l.length){cur.done=1;qi++;hearts();foot('ok','All matched!','','Continue',false)}}
+    if(cur.l[cur.left]===r){lb.className='op L gone';b.className='op L gone';cur.left=-1;if(q.k!=='pairs')sayIt(r,q.b);if(++cur.n===cur.l.length){cur.done=1;qi++;hearts();foot('ok','All matched!','','Continue',false)}}
     else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),500)}}
 });
 function check(){
@@ -827,9 +879,20 @@ async function importRec(file){try{const j=JSON.parse(await file.text());if(j.ap
 $('rSc').innerHTML=chipL('rl',S.to);
 $('info').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.rl){$('rSc').innerHTML=chipL('rl',b.dataset.rl);recList(b.dataset.rl)}if(b.id==='rExp')exportRec();if(b.id==='rImp')$('rFile').click()});
 $('rFile').addEventListener('change',e=>{const f=e.target.files[0];if(f)importRec(f);e.target.value=''});
+
+/* ---------- onboarding: choose what to learn and what you already know ---------- */
+const GLY={ta:'அ',ml:'അ',kn:'ಅ',te:'అ',hi:'अ',mr:'अ',sa:'ॐ',ur:'ا'},BLURB={sa:'Shlokas, from the simplest',ta:'Speak and read Tamil',kn:'Read and speak Kannada',ml:'Malayalam letters and words',te:'Telugu letters and words',hi:'Hindi letters and words',mr:'Marathi letters and words',ur:'Urdu letters and words'};
+function onb(step){const el=$('onb');el.style.display='flex';document.body.style.overflow='hidden';
+  if(step===1)$('onbb').innerHTML=`<h2 class="h">What do you want to learn?</h2><div class="ogrid">${['sa','ta','kn','ml','te','hi','mr','ur'].map(l=>`<button class="ocard ${S.to===l?'on':''}" data-oto="${l}"><b class="${fc(l)}">${GLY[l]}</b><span>${nm(l)}</span><small>${BLURB[l]}</small></button>`).join('')}</div>`;
+  else $('onbb').innerHTML=`<h2 class="h">Which language do you already know?</h2><p class="ro">${S.to==='sa'?'Pick Kannada for Kannada meanings. Other languages get English meanings.':'New letters are shown next to this one.'}</p><div class="ogrid">${LG.filter(l=>l.id!==S.to).map(l=>`<button class="ocard ${S.from===l.id?'on':''}" data-ofrom="${l.id}"><b class="${fc(l.id)}">${GLY[l.id]}</b><span>${l.n}</span></button>`).join('')}</div>`}
+$('onb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.oto){S.to=b.dataset.oto;if(S.from===S.to)S.from=S.to==='kn'?'hi':'kn';save();onb(2)}
+  if(b.dataset.ofrom){S.from=b.dataset.ofrom;S.onb=1;S.bs=LI[S.to].sc;S.xs=S.to;save();$('onb').style.display='none';document.body.style.overflow='';levels();combos();mixed();scrollTo(0,0)}});
+$('course').onclick=()=>onb(1);
 levels();chart();combos();mixed();vstat();recCount();
+if(!S.onb)onb(1);
 /* app updates: check for a new version on every launch and reload once it is ready */
-const APPV=12;
+const APPV=13;
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname)){
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})}).catch(()=>{});
   let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded&&!$('ov').style.display.includes('flex')){reloaded=true;location.reload()}})}}catch(e){}
