@@ -528,7 +528,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(
 /* ---------- levels view ---------- */
 function lvItems(L,T,F){
   if(L.only&&L.only!==T)return [];if(L.hide&&L.hide())return [];
-  if(L.k==='sq'||L.k==='gm'||L.k==='vb')return [1];if(L.k==='dv2')return L.offs.map(byRef).filter(x=>x&&x.in('sa')&&x.in(F));
+  if(L.k==='sq'||L.k==='gm'||L.k==='vb'||L.k==='ck')return [1];if(L.k==='dv2')return L.offs.map(byRef).filter(x=>x&&x.in('sa')&&x.in(F));
   if(L.k==='sh')return SH[L.part]||[1];if(L.k==='dv')return dvItems(L.part);if(L.k==='rs')return L.part==='sl'?SL[L.si].w:L.part==='read'?SREAD:L.part==='end'?ENDQ:[1];
   if(L.k==='mx')return allWords(T);if(L.k==='ff')return FFI;
   if(L.k==='bp')return BRPI[L.src];if(L.k==='bs')return BRSI[L.src];
@@ -543,16 +543,16 @@ function levels(){
   const T=S.to;$('course').innerHTML=`<span class="${fc(T)}">${({ta:'அ',ml:'അ',kn:'ಅ',te:'అ',hi:'अ',mr:'अ',sa:'ॐ',ur:'ا'})[T]}</span> ${nm(T)} ▾`;
   let h='',u=-1,pend=null,k=0;GUIDES=[];const vis=LV.filter(L=>lvItems(L,T,S.from).length),nx=vis.find(L=>!S.done[T+L.id]);
   LV.forEach(L=>{if(L.sec)pend=L;if(!vis.includes(L))return;
-    if(pend){u++;k=0;const col=UCOL[u%UCOL.length];GUIDES[u]=pend.guide!==undefined?pend.guide:null;h+=(u?'</div>':'')+`<div class="unit2" style="background:${col}"><div style="flex:1"><b>Unit ${u+1}</b><span>${pend.sec}</span></div>${GUIDES[u]!==null?`<button class="gbtn" data-guide="${u}" aria-label="Guidebook">Guide</button>`:''}</div><div class="path" style="--uc:${col}">`;pend=null}
+    if(pend){u++;k=0;const col=UCOL[u%UCOL.length];GUIDES[u]=pend.guide!==undefined?pend.guide:null;h+=(u?'</div>':'')+`<div class="unit2" style="background:${col}"><div style="flex:1"><b>${pend.stl||'Unit '+(u+1)}</b><span>${pend.sec}</span></div>${GUIDES[u]!==null?`<button class="gbtn" data-guide="${u}" aria-label="Guidebook">Guide</button>`:''}</div><div class="path" style="--uc:${col}">`;pend=null}
     const off=[0,-55,-85,-55,0,55,85,55][k%8],d=S.done[T+L.id],cur=L===nx;k++;
-    h+=`<div class="pn" style="transform:translateX(${off}px)">${cur?'<div class="bubble">START</div>':''}<button class="node2 ${d?'done':cur?'':'todo'}" data-lv="${L.id}" aria-label="${esc(L.name)}${d?', done':''}">${d?'✓':L.mode==='all'||L.k==='mx'?'♛':'★'}</button><small>${esc(L.name)}</small></div>`});
-  $('lvls').innerHTML=revBox()+h+'</div>';vstat();
+    h+=`<div class="pn" style="transform:translateX(${off}px)">${cur?'<div class="bubble">START</div>':''}<button class="node2 ${d?'done':cur?'':'todo'}" data-lv="${L.id}" aria-label="${esc(L.name)}${d?', done':''}">${d?'✓':locked(L)?'🔒':L.k==='ck'||L.mode==='all'||L.k==='mx'?'♛':'★'}</button><small>${esc(L.name)}</small></div>`});
+  $('lvls').innerHTML=revBox()+planBtn()+h+'</div>';vstat();
 }
 $('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
-  if(b.dataset.review!==undefined)return review();
+  if(b.dataset.review!==undefined)return review();if(b.dataset.plan!==undefined)return planSheet();
   if(b.dataset.guide!==undefined){const g=GUIDES[+b.dataset.guide];$('sht').textContent='Guidebook';$('shb').innerHTML=guideHtml(g);$('sh').style.display='flex';document.body.style.overflow='hidden';return}
   if(b.dataset.from){S.from=b.dataset.from;save();levels()}if(b.dataset.to){S.to=b.dataset.to;S.bs=LI[S.to].sc;S.xs=S.to;save();levels();combos();mixed()}
-  if(b.dataset.lv)startLevel(LV.find(L=>L.id===b.dataset.lv))});
+  if(b.dataset.lv){const L=LV.find(x=>x.id===b.dataset.lv);locked(L)?lockSheet(L):startLevel(L)}});
 
 /* ---------- chart ---------- */
 function table(rows,make,hk){const cols=SCR.filter(s=>S.show.includes(s.id));
@@ -650,13 +650,13 @@ function gmLevel(L){const Q=[],rule=(big,kn,en,sub)=>({k:'rule',big,kn,en,sub}),
   const revQ=(n,c)=>{const cs=[c];for(const x of shuf([0,1,2,3,4,5,6]))if(cs.length<4&&!cs.some(y=>n.f[y]===n.f[x]))cs.push(x);return{k:'ch',card:'n'+n.sa+c,lab:S.from==='kn'?`<span class="kn big3">${GMt(n,c)}</span>`:`<span class="big3" style="font-size:28px">${esc(GEN(n,c))}</span>`,pr:'',oc:'hi',opts:shuf(cs).map(x=>n.f[x]),ans:n.f[c],fb:`<span class="hi">${END(n.f[c],n.sa)}</span> = ${GM(n,c)}`}};
   if(L.g==='intro'){Q.push(rule('सिंह','ಸಿಂಹ','lion','stem = meaning'),rule('-स्य','-ದ','of','ending = job'),gx('🦁',END('सिंहस्य','सिंह'),GM(GN[0],5),'सिंह + स्य'),gx('🦁',END('सिंहेन','सिंह'),GM(GN[0],2),'सिंह + एन'),rule('सिंहस्य','ಸಿಂಹದ','of the lion','Kannada works the same way'));
     Q.push(caseQ(GN[0],5),caseQ(GN[0],2),{k:'ch',lab:'Which part is the ending?',pr:`<div class="hi big3" style="margin-bottom:12px">सिंहस्य</div>`,oc:'hi',opts:['स्य','सिंह','सिं','हस्'],ans:'स्य',fb:'<span class="hi">सिंह + <span class="endc">स्य</span></span>'})}
-  if(L.g==='case'){const c=L.c,C=GC[c],ns=GN.filter(n=>c>1||n.m),sl=SL.flatMap(uniqW).filter(w=>w[4]===String(c+1)).slice(0,3);
+  if(L.g==='case'){const c=L.c,C=GC[c],ns=GN.filter(n=>c>1||n.m),LC=[0,1,3,5,2,4,6],met=LC.slice(0,LC.indexOf(c));
     Q.push(rule('-'+C.end,C.kj,C.job,C.n));ns.slice(0,3).forEach(n=>Q.push(gx(n.e,END(n.f[c],n.sa),GM(n,c))));
     ns.forEach(n=>Q.push(caseQ(n,c)));Q.push(revQ(ns[0],c));
-    const n=ns[ns.length-1],cs=shuf([0,1,2,3,4,5,6].filter(x=>x!==c&&(n.m||x>1))).slice(0,3).concat([c]);
-    Q.push({k:'pairs',xs:cs.map(x=>({key:n.f[x],in:l=>l==='sa'?n.f[x]:l==='mean'?(S.from==='kn'?`<span class="kn">${GMt(n,x)}</span>`:esc(GMt(n,x))):''})),a:'sa',b:'mean'});
-    sl.forEach(w=>{const o=[MEAN(w)];for(const x of shuf(SL.flatMap(uniqW)))if(o.length<4&&!o.includes(MEAN(x)))o.push(MEAN(x));Q.push({k:'ch',lab:`<span class="hi big3">${DV(w[0])}</span>`,pr:'<p class="ro">From a shloka</p>',opts:o,ans:MEAN(w),fb:`${SA(w[0])} = ${MEAN(w)} · ${C.job}`})});
-    if(c>0)shuf([...Array(c).keys()]).slice(0,2).forEach(p=>Q.push(caseQ(shuf(GN.filter(n=>p>1||n.m))[0],p)))}
+    const ps=[];for(const x of shuf(ns.map(n=>[n,c])).slice(0,met.length?2:4).concat(shuf(GN.flatMap(n=>met.filter(p=>p>1||n.m).map(p=>[n,p])))))if(ps.length<4&&!ps.some(y=>y[0].f[y[1]]===x[0].f[x[1]]))ps.push(x);
+    Q.push({k:'pairs',xs:ps.map(([n,x])=>({key:n.f[x],in:l=>l==='sa'?n.f[x]:l==='mean'?(S.from==='kn'?`<span class="kn">${GMt(n,x)}</span>`:esc(GMt(n,x))):''})),a:'sa',b:'mean'});
+    shuf(DN).slice(0,2).forEach(d=>Q.push(qGuess(d,c)));
+    shuf(met).slice(0,2).forEach(p=>Q.push(caseQ(shuf(GN.filter(n=>p>1||n.m))[0],p)))}
   if(L.g==='verb'){const V2=L.set==='p'?GV:GI,one=L.set==='p'?['-ति','ಅವನು ಮಾಡುತ್ತಾನೆ','he / she does']:['-तु','ಆಗಲಿ','let it be'],many=L.set==='p'?['-न्ति','ಅವರು ಮಾಡುತ್ತಾರೆ','they do']:['-न्तु','ಆಗಲಿ (ಅವರು)','let them be'];
     const M=(v,p)=>S.from==='kn'?`<span class="kn">${v[p?4:1]}</span>`:esc(v[p?5:2]),Mt=(v,p)=>S.from==='kn'?v[p?4:1]:v[p?5:2];
     Q.push(rule(one[0],one[1],one[2],'one person'),rule(many[0],many[1],many[2],'many people'));V2.slice(0,3).forEach(v=>Q.push(gx(v[6],v[0],M(v,0)),gx(v[6],v[3],M(v,1))));
@@ -764,14 +764,14 @@ function vbLevel(L){let Q=[];
     Q.push(...shuf(g.flat()).slice(0,6).map(q2s))}
   if(L.g==='list'){const g=FT[L.src];L.rules.forEach(r=>Q.push(plain(...r)));g.slice(0,L.ex||4).forEach(c=>Q.push({k:'gx',e:c.e,sa:c.sa,mean:`<span class="kn">${c.kn}</span>`}));Q.push(...shuf(g).slice(0,5).map(q2k));
     Q.push({k:'pairs',xs:shuf(g).slice(0,4).map(c=>({key:c.id,in:l=>l==='sa'?c.sa:l==='mean'?`<span class="kn">${c.kn}</span>`:''})),a:'sa',b:'mean'});Q.push(...shuf(g).slice(0,5).map(q2s))}
-  if(L.g==='sent'){const ids=ST[L.src].map((_,i)=>L.src+i);if(L.rule)Q.push(plain(...L.rule));Q.push(...ids.map(qFill),...(L.mix?shuf(L.mix.flatMap(m=>FT[m])).slice(0,6).map(q2s):shuf(ids).map(qBuild)))}
+  if(L.g==='sent'){const ids=ST[L.src].map((_,i)=>L.src+i);if(L.rule)Q.push(plain(...L.rule));(L.nw||[]).forEach(w=>Q.push({k:'gx',e:w[0],sa:w[1],mean:`<span class="kn">${w[2]}</span>`}));Q.push(...ids.map(qFill),...(L.mix?shuf(L.mix.flatMap(m=>FT[m])).slice(0,6).map(q2s):shuf(ids).map(qBuild)))}
   run({T:'sa',F:'kn',doneT:'sa',L,Q,pool:[],restart:()=>vbLevel(L)})}
 const VB=(id,name,o)=>({id,only:'sa',name,k:'vb',...o});
 const U1=[VB('vb1','ರಾಮ: 4 ರೂಪ',{sec:'ವಿಭಕ್ತಿ ಅಭ್ಯಾಸ · Vibhakti practice',guide:'vib',g:'form',src:['rama'],cs:[0,1,3,5],rule:['राम + स्य','ರಾಮ + ನ','Kannada and Sanskrit both add endings','रामः · रामम् · रामाय · रामस्य']}),
- VB('vb2','ವಾಕ್ಯ: ಯಾರು, ಯಾರನ್ನು',{g:'sent',src:'s1',rule:['रामः गच्छति','ರಾಮ ಹೋಗುತ್ತಾನೆ','Word order is free: the ending shows the job']}),
- VB('vb3','ವಾಕ್ಯ: -ಗೆ ಮತ್ತು -ನ',{g:'sent',src:'s2'}),
+ VB('vb2','ವಾಕ್ಯ: ಯಾರು, ಯಾರನ್ನು',{g:'sent',src:'s1',nw:[['📖','पुस्तकम् पठति','ಪುಸ್ತಕವನ್ನು ಓದುತ್ತಾನೆ'],['📣','आहूतवान्','ಕರೆದನು']],rule:['रामः गच्छति','ರಾಮ ಹೋಗುತ್ತಾನೆ','Word order is free: the ending shows the job']}),
+ VB('vb3','ವಾಕ್ಯ: -ಗೆ ಮತ್ತು -ನ',{g:'sent',src:'s2',nw:[['🍎','फलम्','ಹಣ್ಣು / ಹಣ್ಣನ್ನು'],['🎁','दत्तवान्','ಕೊಟ್ಟನು'],['🧑‍🏫','गुरुः','ಗುರು']]}),
  VB('vb4','ರಾಮ: ಎಲ್ಲಾ 7 ರೂಪ',{g:'form',src:['rama'],cs:[0,1,2,3,4,5,6],rule:['रामेण · रामात्','ಎರಡೂ "ರಾಮನಿಂದ"','by Rama · from Rama','After र, न becomes ण: रामेण, but देवेन']}),
- VB('vb5','ವಾಕ್ಯ: -ಇಂದ ಮತ್ತು -ಲ್ಲಿ',{g:'sent',src:'s3'})];
+ VB('vb5','ವಾಕ್ಯ: -ಇಂದ ಮತ್ತು -ಲ್ಲಿ',{g:'sent',src:'s3',nw:[['✋','हस्त','ಕೈ'],['✍️','लिखति','ಬರೆಯುತ್ತಾನೆ'],['🌳','वृक्ष','ಮರ'],['🍂','पतति','ಬೀಳುತ್ತದೆ'],['🏘️','ग्राम','ಹಳ್ಳಿ'],['👋','आगच्छति','ಬರುತ್ತಾನೆ'],['🌲','वन','ಕಾಡು'],['🏠','वसति','ವಾಸಿಸುತ್ತಾನೆ']]})];
 const U2=[VB('vb6','ನಾನು, ನೀನು, ಅವನು',{sec:'ಯಾರು ಮಾಡುತ್ತಾರೆ? · Who does it',guide:'vib',g:'list',src:'pr1',rules:[['-मि','-ತ್ತೇನೆ','I do','अहम् = ನಾನು'],['-सि','-ತ್ತೀಯೆ','you do','त्वम् = ನೀನು'],['-ति','-ತ್ತಾನೆ / -ತ್ತಾಳೆ','he / she does','सः = ಅವನು · सा = ಅವಳು']]}),
  VB('vb7','ನಾವು, ನೀವು, ಅವರು',{g:'list',src:'pr2',ex:3,rules:[['-मः','-ತ್ತೇವೆ','we do','वयम् = ನಾವು'],['-थ','-ತ್ತೀರಿ','you all do','यूयम् = ನೀವು (many people)'],['-न्ति','-ತ್ತಾರೆ','they do','ते = ಅವರು']]}),
  VB('vb8','ಆಗಿ ಹೋದದ್ದು: -वान्',{g:'list',src:'past',ex:6,rules:[['-वान्','-ದನು','he did (past)','गतवान् = ಹೋದನು'],['-वती','-ದಳು','she did (past)','गतवती = ಹೋದಳು']]}),
@@ -782,7 +782,7 @@ const U3=[VB('vf1','ಸಮಯ: कदा यदा तदा',{sec:'ಪದಗಳ
  VB('vf3','ರೀತಿ: कथम् यथा तथा',{g:'list',src:'ftha',ex:6,rules:[['-था','ರೀತಿ','manner','यथा … तथा = ಹೇಗೋ … ಹಾಗೆ']]}),
  VB('vf4','ಎಲ್ಲಿಂದ: कुतः यतः ततः',{g:'list',src:'ftah',ex:6,rules:[['-तः','-ಇಂದ','from','कुतः = ಎಲ್ಲಿಂದ?']]}),
  VB('vf5','ಯಾರು: कः यः सः',{g:'list',src:'fkah',ex:8,rules:[['कः · यः · सः','ಯಾರು? · ಯಾರೋ · ಅವನು','who? · the one who · he','They take vibhaktis too: कस्य · यस्य · तस्य']]}),
- VB('vf6','ವಾಕ್ಯದಲ್ಲಿ ಬಳಸಿ',{g:'sent',src:'s4',mix:['fda','ftra','ftha','ftah'],rule:['यथा … तथा','ಹೇಗೋ … ಹಾಗೆ','य- and त- words work in pairs','Spot this pair in a shloka and you know how its halves connect']})];
+ VB('vf6','ವಾಕ್ಯದಲ್ಲಿ ಬಳಸಿ',{g:'sent',src:'s4',nw:[['🧑‍🎓','शिष्यः','ಶಿಷ್ಯ'],['🙏','भवान्','ನೀವು (ಗೌರವ)']],mix:['fda','ftra','ftha','ftah'],rule:['यथा … तथा','ಹೇಗೋ … ಹಾಗೆ','य- and त- words work in pairs','Spot this pair in a shloka and you know how its halves connect']})];
 LV.splice(LV.findIndex(L=>L.id==='gm7')+1,0,...U1,...U3);
 function famGuide(){const row=a=>`<div class="frow">${a.map(x=>`<span class="hi">${x}</span>`).join('')}</div>`;return `<p class="kn">ಮೊದಲ ಅಕ್ಷರ: क = ಪ್ರಶ್ನೆ, य = ಜೋಡಣೆ (…ಓ), त = ಉತ್ತರ. ಕೊನೆ: -दा ಸಮಯ, -त्र ಜಾಗ, -था ರೀತಿ, -तः ಇಂದ.</p><div class="card">`+[['कदा','यदा','तदा','सर्वदा'],['कुत्र','यत्र','तत्र','सर्वत्र'],['कथम्','यथा','तथा','सर्वथा'],['कुतः','यतः','ततः','सर्वतः'],['कः','यः','सः','—']].map(row).join('')+'</div>'+['fda','ftra','ftha','ftah','fkah'].map(k=>`<div class="card">${FT[k].map(c=>`<div class="vrow two2"><b class="hi">${c.sa}</b><span class="kn">${c.kn}</span></div>`).join('')}</div>`).join('')}
 LV.splice(LV.findIndex(L=>L.id==='g4')+1,0,...U2);
@@ -800,6 +800,49 @@ const cardQ=id=>STC[id]?(STC[id][3]===null||Math.random()<.5?qFill:qBuild)(id):(
 function review(){const ids=dueIds().slice(0,12);if(!ids.length)return levels();run({T:'sa',F:'kn',doneT:'sa',Q:shuf(ids).map(cardQ),pool:[],restart:review})}
 function revBox(){const all=Object.keys(S.sr).filter(valid).length;if(S.to!=='sa'||!all)return '';const n=dueIds().length;
   return `<div class="card revb"><div style="flex:1"><b class="kn">ಇವತ್ತಿನ ಪುನರಾವರ್ತನೆ</b><div class="ro">${n?`${n} to review, so you don't forget them`:'All done for today. New ones come back tomorrow or later.'}</div></div>${n?'<button class="btn" data-review style="width:auto">Start</button>':''}</div>`}
+/* ---------- Sanskrit in stages: each stage uses only what came before, ends with a test, then a shloka you can now read ---------- */
+/* nouns taught nowhere: the learner works out their forms from the ending alone */
+const DN=[['पर्वत','ಬೆಟ್ಟ','⛰️',['पर्वतः','पर्वतम्','पर्वतेन','पर्वताय','पर्वतात्','पर्वतस्य','पर्वते'],['ಬೆಟ್ಟವು','ಬೆಟ್ಟವನ್ನು','ಬೆಟ್ಟದಿಂದ','ಬೆಟ್ಟಕ್ಕೆ','ಬೆಟ್ಟದಿಂದ','ಬೆಟ್ಟದ','ಬೆಟ್ಟದಲ್ಲಿ']],
+['मेघ','ಮೋಡ','☁️',['मेघः','मेघम्','मेघेन','मेघाय','मेघात्','मेघस्य','मेघे'],['ಮೋಡವು','ಮೋಡವನ್ನು','ಮೋಡದಿಂದ','ಮೋಡಕ್ಕೆ','ಮೋಡದಿಂದ','ಮೋಡದ','ಮೋಡದಲ್ಲಿ']],
+['नृप','ರಾಜ','👑',['नृपः','नृपम्','नृपेण','नृपाय','नृपात्','नृपस्य','नृपे'],['ರಾಜನು','ರಾಜನನ್ನು','ರಾಜನಿಂದ','ರಾಜನಿಗೆ','ರಾಜನಿಂದ','ರಾಜನ','ರಾಜನಲ್ಲಿ']],
+['मार्ग','ದಾರಿ','🛣️',['मार्गः','मार्गम्','मार्गेण','मार्गाय','मार्गात्','मार्गस्य','मार्गे'],['ದಾರಿಯು','ದಾರಿಯನ್ನು','ದಾರಿಯಿಂದ','ದಾರಿಗೆ','ದಾರಿಯಿಂದ','ದಾರಿಯ','ದಾರಿಯಲ್ಲಿ']]].map(d=>({sa:d[0],kn:d[1],e:d[2],t:T7('d'+d[0],d[2],d[3],d[4])}));
+DN.forEach(d=>d.t.forEach(c=>c.g=d.t));
+function qGuess(d,c){const x=d.t[c];return{k:'ch',lab:'<span class="kn">ಹೊಸ ಪದ: ನೀವೇ ಊಹಿಸಿ</span>',pr:`<div style="margin-bottom:12px"><div style="font-size:20px">${d.e} ${HS(d.sa)} = <span class="kn">${d.kn}</span></div><div class="hi big3">${x.sa} = ?</div></div>`,oc:'kn',opts:[x,...wrongs(x,'kn')].map(y=>y.kn),ans:x.kn,fb:`<span class="hi">${d.sa} + ${GC[c].end}</span> → ${cardFb(x)}`}}
+const COLD={1:[['कृष्णः पुस्तकम् पठति','ಕೃಷ್ಣ ಪುಸ್ತಕವನ್ನು ಓದುತ್ತಾನೆ','ಪುಸ್ತಕ ಕೃಷ್ಣನನ್ನು ನೋಡುತ್ತದೆ','ಕೃಷ್ಣ ಪುಸ್ತಕವನ್ನು ನೋಡುತ್ತಾನೆ','ಕೃಷ್ಣ ರಾಮನನ್ನು ನೋಡುತ್ತಾನೆ'],['सिंहम् रामः पश्यति','ರಾಮ ಸಿಂಹವನ್ನು ನೋಡುತ್ತಾನೆ','ಸಿಂಹ ರಾಮನನ್ನು ನೋಡುತ್ತದೆ','ರಾಮ ಸಿಂಹವನ್ನು ಕರೆದನು','ಸಿಂಹ ಹೋಗುತ್ತದೆ']],
+2:[['रामः देवाय फलम् ददाति','ರಾಮ ದೇವನಿಗೆ ಹಣ್ಣನ್ನು ಕೊಡುತ್ತಾನೆ','ದೇವ ರಾಮನಿಗೆ ಹಣ್ಣನ್ನು ಕೊಡುತ್ತಾನೆ','ರಾಮ ದೇವನ ಹಣ್ಣನ್ನು ನೋಡುತ್ತಾನೆ','ರಾಮ ದೇವನಿಗೆ ಪುಸ್ತಕವನ್ನು ಕೊಡುತ್ತಾನೆ'],['कृष्णः रामस्य पुस्तकम् न पठति','ಕೃಷ್ಣ ರಾಮನ ಪುಸ್ತಕವನ್ನು ಓದುವುದಿಲ್ಲ','ಕೃಷ್ಣ ರಾಮನ ಪುಸ್ತಕವನ್ನು ಓದುತ್ತಾನೆ','ರಾಮ ಕೃಷ್ಣನ ಪುಸ್ತಕವನ್ನು ಓದುವುದಿಲ್ಲ','ಕೃಷ್ಣ ರಾಮನಿಗೆ ಪುಸ್ತಕವನ್ನು ಕೊಡುವುದಿಲ್ಲ']],
+3:[['सिंहः वनात् ग्रामम् आगच्छति','ಸಿಂಹ ಕಾಡಿನಿಂದ ಹಳ್ಳಿಗೆ ಬರುತ್ತದೆ','ಸಿಂಹ ಹಳ್ಳಿಯಿಂದ ಕಾಡಿಗೆ ಬರುತ್ತದೆ','ಸಿಂಹ ಕಾಡಿನಲ್ಲಿ ವಾಸಿಸುತ್ತದೆ','ಸಿಂಹ ಹಳ್ಳಿಯಲ್ಲಿ ವಾಸಿಸುತ್ತದೆ'],['रामः वृक्षे फलम् पश्यति','ರಾಮ ಮರದಲ್ಲಿ ಹಣ್ಣನ್ನು ನೋಡುತ್ತಾನೆ','ರಾಮ ಮರದಿಂದ ಹಣ್ಣನ್ನು ಕೊಡುತ್ತಾನೆ','ಮರದಿಂದ ಹಣ್ಣು ಬೀಳುತ್ತದೆ','ರಾಮ ಕಾಡಿನಲ್ಲಿ ಮರವನ್ನು ನೋಡುತ್ತಾನೆ']],
+4:[['अहम् वने वसामि','ನಾನು ಕಾಡಿನಲ್ಲಿ ವಾಸಿಸುತ್ತೇನೆ','ಅವನು ಕಾಡಿನಲ್ಲಿ ವಾಸಿಸುತ್ತಾನೆ','ನೀನು ಕಾಡಿನಲ್ಲಿ ವಾಸಿಸುತ್ತೀಯೆ','ನಾನು ಕಾಡಿಗೆ ಹೋಗುತ್ತೇನೆ'],['वयम् रामस्य पुस्तकम् पठामः','ನಾವು ರಾಮನ ಪುಸ್ತಕವನ್ನು ಓದುತ್ತೇವೆ','ನೀವು ರಾಮನ ಪುಸ್ತಕವನ್ನು ಓದುತ್ತೀರಿ','ಅವರು ರಾಮನ ಪುಸ್ತಕವನ್ನು ಓದುತ್ತಾರೆ','ನಾವು ರಾಮನಿಗೆ ಪುಸ್ತಕವನ್ನು ಕೊಡುತ್ತೇವೆ']],
+5:[['यत्र वृक्षः तत्र फलम्','ಮರ ಎಲ್ಲಿದೆಯೋ ಅಲ್ಲಿ ಹಣ್ಣು','ಮರ ಎಲ್ಲಿದೆ? ಹಣ್ಣು ಎಲ್ಲಿದೆ?','ಮರ ಯಾವಾಗಲೋ ಆಗ ಹಣ್ಣು','ಮರದಿಂದ ಹಣ್ಣು ಬೀಳುತ್ತದೆ'],['कस्य पुस्तकम् अत्र','ಯಾರ ಪುಸ್ತಕ ಇಲ್ಲಿದೆ?','ಯಾರ ಪುಸ್ತಕ ಅಲ್ಲಿದೆ?','ಅವನ ಪುಸ್ತಕ ಇಲ್ಲಿದೆ','ಪುಸ್ತಕ ಎಲ್ಲಿದೆ?']],
+6:[['गुरुः बालकेभ्यः विद्याम् ददाति','ಗುರು ಹುಡುಗರಿಗೆ ವಿದ್ಯೆಯನ್ನು ಕೊಡುತ್ತಾನೆ','ಗುರು ಹುಡುಗನಿಗೆ ವಿದ್ಯೆಯನ್ನು ಕೊಡುತ್ತಾನೆ','ಹುಡುಗರು ಗುರುವಿಗೆ ಹಣ್ಣನ್ನು ಕೊಡುತ್ತಾರೆ','ಗುರು ಹುಡುಗರ ಪುಸ್ತಕವನ್ನು ಓದುತ್ತಾನೆ'],['सीता वृक्षाणाम् फलम् पश्यति','ಸೀತೆ ಮರಗಳ ಹಣ್ಣನ್ನು ನೋಡುತ್ತಾಳೆ','ಸೀತೆ ಮರದ ಹಣ್ಣನ್ನು ನೋಡುತ್ತಾಳೆ','ಸೀತೆ ಮರಗಳನ್ನು ನೋಡುತ್ತಾಳೆ','ಸೀತೆ ಮರಗಳಲ್ಲಿ ವಾಸಿಸುತ್ತಾಳೆ']]};
+const qCold=a=>({k:'ch',lab:'<span class="kn">ಮೊದಲ ಸಲ ಓದಿ, ಅರ್ಥ ಹೇಳಿ</span>',pr:`<div class="row" style="margin-bottom:12px"><div class="hi" style="font-size:28px;line-height:1.6;font-weight:600">${a[0]}</div>${spk(a[0],'sa')}</div>`,oc:'kn',opts:a.slice(1),ans:a[1],fb:`${HS(a[0])}<br><span class="kn">${a[1]}</span>`});
+/* cs = cases first met in the stage; g = card groups; s = sentence set; sh = the shloka it unlocks */
+const PLAN=[
+{t:'ಅಕ್ಷರಗಳು · Letters',can:'ದೇವನಾಗರಿ ಓದಲು ಬರುತ್ತದೆ',ids:['sk0','sk1','sk2','sk3','sk4','sk5']},
+{t:'ಮೊದಲ ವಾಕ್ಯ · First sentences',can:'ಯಾರು, ಯಾರನ್ನು, ಏನು ಮಾಡುತ್ತಾರೆ ಅಂತ ಓದಲು ಬರುತ್ತದೆ',guide:'vib',ids:['gm0','gm1','gv1','gm2','vb2'],cs:[0,1],g:[],s:'s1'},
+{t:'-ಗೆ ಮತ್ತು -ನ · To and of',can:'ಯಾರಿಗೆ ಮತ್ತು ಯಾರ ಅಂತ ಓದಲು ಬರುತ್ತದೆ',guide:'vib',ids:['gm4','gm6','vb1','vb3','ga1'],cs:[3,5],g:[],s:'s2',sh:3},
+{t:'-ಇಂದ ಮತ್ತು -ಲ್ಲಿ · By, from, in',can:'ಏಳೂ ವಿಭಕ್ತಿ ಗುರುತಿಸಲು ಬರುತ್ತದೆ',guide:'vib',ids:['gm3','gm5','gm7','vb4','vb5'],cs:[2,4,6],g:[],s:'s3',sh:4},
+{t:'ನಾನು, ನೀನು, ಅವನು · Verbs',can:'ಕ್ರಿಯಾಪದ ನೋಡಿ ಯಾರು ಮಾಡಿದರು ಅಂತ ತಿಳಿಯುತ್ತದೆ',guide:'vib',ids:['vb6','vb7','vb8','gv2'],cs:[],g:['pr1','pr2','past'],sh:1},
+{t:'ಪದಗಳ ಕುಟುಂಬ · Word families',can:'ಯಾವಾಗ, ಎಲ್ಲಿ, ಹೇಗೆ ಅನ್ನುವ ಪದಗಳು ಗೊತ್ತಾಗುತ್ತವೆ',guide:'fam',ids:['vf1','vf2','vf3','vf4','vf5','vf6','ga2'],cs:[],g:['fda','ftra','ftha','ftah','fkah'],s:'s4',sh:2},
+{t:'ಬಹುವಚನ, ಸ್ತ್ರೀಲಿಂಗ, ಸಂಧಿ · More forms',can:'ಅಂಟಿದ ಪದಗಳನ್ನು ಬಿಡಿಸಲು ಬರುತ್ತದೆ',guide:'vib',ids:['vb9','vb10','g4'],cs:[],g:['balP','vrkP','sita','vidy'],sh:0},
+{t:'ನೀವೇ ಓದಿ · Read on your own',can:'ಹೊಸ ಸಾಲು ಓದಿ ಅರ್ಥ ಮಾಡಿಕೊಳ್ಳುವ ಅಭ್ಯಾಸ',ids:['r6','r7']}];
+const caseCards=cs=>GN.flatMap(n=>cs.filter(c=>n.m||c>1).map(c=>CARD['n'+n.sa+c]));
+const stCards=i=>caseCards(PLAN[i].cs||[]).concat((PLAN[i].g||[]).flatMap(g=>FT[g]));
+function ckLevel(L){const i=L.st,P=PLAN[i],cs=PLAN.slice(1,i+1).flatMap(p=>p.cs||[]),rnd=c=>Math.random()<.5?q2k(c):q2s(c),old=PLAN.slice(1,i).flatMap((_,j)=>stCards(j+1));
+  const now=shuf(stCards(i)).slice(0,5).map(rnd),guess=shuf(DN).slice(0,P.cs.length?3:1).map((d,j)=>qGuess(d,P.cs.length?P.cs[j%P.cs.length]:shuf(cs)[0]));
+  const sent=P.s?shuf(ST[P.s].map((_,j)=>P.s+j)).slice(0,2).map(qFill):[];
+  run({T:'sa',F:'kn',doneT:'sa',L,Q:shuf(now.concat(guess,sent,shuf(old).slice(0,3).map(rnd))).concat(COLD[i].map(qCold)),pool:[],restart:()=>ckLevel(L)})}
+/* rebuild the Sanskrit path in stage order; level ids are unchanged, so finished levels stay finished */
+{const by={};LV.forEach(L=>by[L.id]=L);const out=[];
+ PLAN.forEach((P,i)=>{P.ids.forEach((id,j)=>{const L=by[id];L.st=i;delete L.sec;delete L.guide;if(j===0){L.sec=P.t;L.stl='ಹಂತ '+i;if(P.guide)L.guide=P.guide}out.push(L)});
+  if(COLD[i])out.push({id:'ck'+i,only:'sa',name:`ಹಂತ ${i} ಪರೀಕ್ಷೆ`,k:'ck',st:i});
+  if(P.sh!==undefined)LV.filter(L=>L.k==='sq'&&L.si===P.sh).forEach((L,j)=>{L.st=i;L.af=1;if(j===0){L.sec='ಶ್ಲೋಕ: '+SL[P.sh].name;L.stl=`ಹಂತ ${i} · ಈಗ ಓದಬಹುದು`}out.push(L)})});
+ const rest=LV.filter(L=>!out.includes(L));LV.length=0;LV.push(...out,...rest)}
+const passed=i=>{if(i<0)return true;if(COLD[i])return !!S.done['sack'+i];return PLAN[i].ids.every(id=>S.done['sa'+id]||!lvItems(LV.find(L=>L.id===id),'sa',S.from).length)};
+const locked=L=>S.to==='sa'&&L.st!==undefined&&!S.done['sa'+L.id]&&L.k!=='ck'&&!passed(L.af?L.st:L.st-1);
+function lockSheet(L){const n=L.af?L.st:L.st-1;$('sht').textContent='ಹಂತ '+L.st;$('shb').innerHTML=`<p class="kn" style="font-size:19px">ಈ ಪಾಠ ಹಂತ ${n} ರ ಮೇಲೆ ನಿಂತಿದೆ. ಮೊದಲು ಆ ಹಂತ ಮುಗಿಸಿದರೆ ಇದು ಸುಲಭವಾಗುತ್ತದೆ.</p>${COLD[n]?`<button class="btn kn" data-go="ck${n}">ಹಂತ ${n} ಪರೀಕ್ಷೆ ಈಗಲೇ ಬರೆಯಿರಿ</button><p class="ro kn">ಈಗಾಗಲೇ ಗೊತ್ತಿದ್ದರೆ, ಪರೀಕ್ಷೆ ಪಾಸ್ ಮಾಡಿ ಮುಂದೆ ಹೋಗಿ.</p>`:''}<button class="hbtn kn" data-go="${L.id}">ಪರವಾಗಿಲ್ಲ, ಈಗಲೇ ತೆರೆಯಿರಿ</button>`;$('sh').style.display='flex';document.body.style.overflow='hidden'}
+function planSheet(){$('sht').textContent='ಸಂಸ್ಕೃತ ಕಲಿಯುವ ದಾರಿ';$('shb').innerHTML='<p class="kn">ಪ್ರತಿ ಹಂತ ಹಿಂದಿನದರ ಮೇಲೆ ನಿಲ್ಲುತ್ತದೆ. ಕೊನೆಯ ಪರೀಕ್ಷೆ ಪಾಸ್ ಆದರೆ ಮುಂದಿನದು ತೆರೆಯುತ್ತದೆ.</p>'+PLAN.map((P,i)=>`<div class="card"><b class="kn">${passed(i)?'✓ ':''}ಹಂತ ${i}: ${P.t}</b><div class="kn">${P.can}</div>${P.sh!==undefined?`<div class="ro">ಶ್ಲೋಕ: ${SL[P.sh].name}</div>`:''}</div>`).join('');$('sh').style.display='flex';document.body.style.overflow='hidden'}
+$('shb').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;$('shx').click();startLevel(LV.find(L=>L.id===b.dataset.go))});
+const planBtn=()=>S.to==='sa'?'<button class="hbtn kn" data-plan style="width:100%;margin:4px 0 8px">ಕಲಿಯುವ ದಾರಿ ನೋಡಿ · See the plan</button>':'';
 /* Devanagari letters, learned from Kannada */
 function dvLevel(L){const it=dvItems(L.part),Q=[];
   it.forEach(x=>Q.push({k:'same',x,a:'kn',b:'sa'}));shuf(it).slice(0,5).forEach(x=>Q.push({k:'same',x,a:'sa',b:'kn'}));
@@ -827,7 +870,7 @@ function shLevel(L){const K2=t=>`<span class="kn">${t}</span>`,line=(a,r)=>`<div
     Q=[buildQ(SH.l1,SH.r1,'Build line 1',['ತೇ','ಸಂಗೋಽಸ್ತ್ವಕರ್ಮಣಿ']),buildQ(SH.l2,SH.r2,'Build line 2',['ಫಲೇಷು','ಕದಾಚನ']),blank(SH.l1,0,SH.r1),blank(SH.l1,3,SH.r1),blank(SH.l2,1,SH.r2),blank(SH.l2,3,SH.r2),fullQ]}
   run({T:'sa',F:'kn',doneT:'sa',L,html,Q,pool:[],restart:()=>shLevel(L)})}
 function startLevel(L){
-  if(L.k==='vb')return vbLevel(L);if(L.k==='sq')return sqLevel(L);if(L.k==='gm')return gmLevel(L);if(L.k==='dv2')return dv2Level(L);
+  if(L.k==='vb')return vbLevel(L);if(L.k==='ck')return ckLevel(L);if(L.k==='sq')return sqLevel(L);if(L.k==='gm')return gmLevel(L);if(L.k==='dv2')return dv2Level(L);
   if(L.k==='sh')return shLevel(L);if(L.k==='rs')return rsLevel(L);if(L.k==='dv')return dvLevel(L);
   if(L.k==='mx'){const T=S.to,F=S.from,all=allWords(T),pick=shuf(all).slice(0,10),aks=pick.flatMap(w=>w.aks);let Q=[];
     pick.forEach((w,i)=>Q.push({k:['wpic','wmean','wbuild'][i%3],w}));shuf(aks.filter(x=>x.r)).slice(0,3).forEach(x=>Q.push({k:'sound',x,a:T}));
@@ -1027,7 +1070,7 @@ $('course').onclick=()=>onb(1);
 levels();chart();combos();mixed();vstat();recCount();
 if(!S.onb)onb(1);
 /* app updates: check for a new version on every launch and reload once it is ready */
-const APPV=16;
+const APPV=17;
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname)){
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})}).catch(()=>{});
   let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded&&!$('ov').style.display.includes('flex')){reloaded=true;location.reload()}})}}catch(e){}
