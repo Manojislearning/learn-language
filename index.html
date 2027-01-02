@@ -531,7 +531,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(
 
 /* ---------- levels view ---------- */
 function lvItems(L,T,F){
-  if(L.only&&L.only!==T)return [];if(T==='fa'&&L.only!=='fa')return [];if(L.k==='ar')return [1];if(T==='sa'&&!!L.kid!==!!S.kid)return [];if(L.k==='kid')return [1];if(L.hide&&L.hide())return [];
+  if(L.only&&L.only!==T)return [];if(L.k==='u0')return [1];if(T==='fa'&&L.only!=='fa')return [];if(L.k==='ar')return [1];if(T==='sa'&&!!L.kid!==!!S.kid)return [];if(L.k==='kid')return [1];if(L.hide&&L.hide())return [];
   if(L.k==='sq'||L.k==='gm'||L.k==='vb'||L.k==='ck')return [1];if(L.k==='dv2')return L.offs.map(byRef).filter(x=>x&&x.in('sa')&&x.in(F));
   if(L.k==='sh')return SH[L.part]||[1];if(L.k==='dv')return dvItems(L.part);if(L.k==='rs')return L.part==='sl'?SL[L.si].w:L.part==='read'?SREAD:L.part==='end'?ENDQ:[1];
   if(L.k==='mx')return allWords(T);if(L.k==='ff')return FFI;
@@ -1034,6 +1034,7 @@ function shLevel(L){const K2=t=>`<span class="kn">${t}</span>`,line=(a,r)=>`<div
     Q=[buildQ(SH.l1,SH.r1,'Build line 1',['ತೇ','ಸಂಗೋಽಸ್ತ್ವಕರ್ಮಣಿ']),buildQ(SH.l2,SH.r2,'Build line 2',['ಫಲೇಷು','ಕದಾಚನ']),blank(SH.l1,0,SH.r1),blank(SH.l1,3,SH.r1),blank(SH.l2,1,SH.r2),blank(SH.l2,3,SH.r2),fullQ]}
   run({T:'sa',F:'kn',doneT:'sa',L,html,Q,pool:[],restart:()=>shLevel(L)})}
 function startLevel(L){
+  if(L.k==='u0')return u0Level(L);
   if(L.k==='ar')return arLevel(L);if(L.k==='kid')return kidLevel(L);if(L.k==='vb')return vbLevel(L);if(L.k==='ck')return ckLevel(L);if(L.k==='sq')return sqLevel(L);if(L.k==='gm')return gmLevel(L);if(L.k==='dv2')return dv2Level(L);
   if(L.k==='sh')return shLevel(L);if(L.k==='rs')return rsLevel(L);if(L.k==='dv')return dvLevel(L);
   if(L.k==='mx'){const T=S.to,F=S.from,all=allWords(T),pick=shuf(all).slice(0,10),aks=pick.flatMap(w=>w.aks);let Q=[];
@@ -1114,7 +1115,7 @@ function show(){
   if(q.k==='knew'||q.k==='kpic'){const w=q.w;h=q.k==='knew'?`<div class="card intro"><div style="font-size:120px;line-height:1.25">${w[2]}</div><div class="hi" style="font-size:44px;line-height:1.4">${w[0]}</div><div class="kn" style="font-size:22px">${toKn(w[0])} = <b>${w[1]}</b></div><div style="display:flex;gap:12px;justify-content:center;margin-top:10px">${spk(w[0],'sa')}${recBtn(w[0],'sa')}</div></div>`
     :`<div style="text-align:center;margin-bottom:14px"><button class="spk lg2" style="margin:0 auto" data-say="${w[0]}" data-s="sa" aria-label="Play">${SPK}</button><div class="hi" style="font-size:36px;line-height:1.5">${w[0]}</div><div class="kn ro" style="font-size:20px">${toKn(w[0])}</div></div><div class="opts">${q.o.map((o,j)=>`<button class="op kp" data-kp="${j}" aria-label="${o[1]}">${o[2]}</button>`).join('')}</div>`;setTimeout(()=>say(w[0],'sa'),300)}
   if(q.k==='tbl')h=`<div class="newb">TABLE</div><div class="pic sm">${q.e}</div>${q.html}<p class="ro kn">ಒಮ್ಮೆ ಜೋರಾಗಿ ಓದಿ, ಆಮೇಲೆ ಮುಂದೆ ಹೋಗಿ.</p>`;
-  if(q.k==='gx'){h=`<div class="newb">EXAMPLE</div><div class="card intro"><div style="font-size:52px">${q.e}</div><div class="hi" style="font-size:58px;line-height:1.3">${q.sa}</div>${spk(q.sa.replace(/<[^>]+>/g,''),'sa')}<div style="font-size:32px;margin-top:6px">${q.mean}</div>${q.sub?`<div class="ro">${q.sub}</div>`:''}</div>`;setTimeout(()=>say(q.sa.replace(/<[^>]+>/g,''),'sa'),250)}
+  if(q.k==='gx'){h=`<div class="newb">EXAMPLE</div><div class="card intro"><div style="font-size:52px">${q.e}</div><div class="hi" style="font-size:58px;line-height:1.3">${q.sa}</div>${spk(q.say||q.sa.replace(/<[^>]+>/g,''),'sa')}<div style="font-size:32px;margin-top:6px">${q.mean}</div>${q.sub?`<div class="ro">${q.sub}</div>`:''}</div>`;if(!q.say)setTimeout(()=>say(q.sa.replace(/<[^>]+>/g,''),'sa'),250)}
   if(q.k==='lintro'){const S2=q.S2,ls=q.i<0?[0,1]:[q.i];h=`<div class="newb">${q.i<0?'THE WHOLE SHLOKA':'LINE '+(q.i+1)}</div><div class="card intro">${ls.map(i=>`<div class="hi" style="font-size:26px;line-height:1.7;font-weight:600">${DV(S2.l[i])}</div><div class="ro">${S2.r[i]}</div>`).join('')}${spk(ls.map(i=>DV(S2.l[i])).join(' '),'sa')}${q.i<0?helpB(S.from==='kn'?`<span class="kn">${S2.knm}</span>`:esc(S2.en),'Help: meaning'):''}</div><p class="ro">Read it aloud. Words you learned: ${uniqW(S2).slice(0,8).map(w=>`<span class="hi">${DV(w[0])}</span> = ${MEAN(w)}`).join(' · ')}</p>`}
   if(q.k==='pairs'){cur.l=shuf(q.xs);cur.r=shuf(q.xs);cur.left=-1;cur.n=0;h=`<div class="lab">Tap the pairs</div><div class="mgrid"><div class="opts">${cur.l.map((o,j)=>`<button class="op L hi" data-ml="${j}" style="font-size:26px">${q.cls?`<span class="${q.cls}">${o.in('sa')}</span>`:o.in('sa')}</button>`).join('')}</div><div class="opts">${cur.r.map((o,j)=>`<button class="op" data-mr="${j}" style="font-size:18px">${o.in('mean')}</button>`).join('')}</div></div>`}
   if(q.k==='ch'){cur.o=shuf(q.opts.map(m=>({m})));h=`<div class="lab">${q.lab}</div>${q.pr||''}<div class="opts" style="grid-template-columns:1fr">${cur.o.map((o,j)=>`<button class="op ${q.oc||''}" data-o="${j}" style="text-align:left">${o.m}</button>`).join('')}</div>`}
@@ -1232,6 +1233,41 @@ $('rSc').innerHTML=chipL('rl',S.to);
 $('info').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.rl){$('rSc').innerHTML=chipL('rl',b.dataset.rl);recList(b.dataset.rl)}if(b.id==='rExp')exportRec();if(b.id==='rImp')$('rFile').click()});
 $('rFile').addEventListener('change',e=>{const f=e.target.files[0];if(f)importRec(f);e.target.value=''});
 
+/* ---------- Urdu: Start here (simplest steps before writing and poetry) ---------- */
+/* letters: [letter, name, sound, Devanagari match]; words/phrases: [Urdu, said as, English, Kannada, Devanagari for the voice] */
+const URS={
+fam1:{note:'Same body, different dots',it:[['ب','be','b','ब'],['پ','pe','p','प'],['ت','te','t','त'],['ٹ','ṭe','ṭ','ट'],['ث','se','s (Arabic words)','स']]},
+fam2:{note:'Same body, different dots',it:[['ج','jīm','j','ज'],['چ','che','ch','च'],['ح','baṛī he','h (Arabic words)','ह'],['خ','khe','kh (throaty)','ख़']]},
+fam3:{note:'These never join the next letter',it:[['د','dāl','d','द'],['ڈ','ḍāl','ḍ','ड'],['ذ','zāl','z (Arabic words)','ज़'],['ر','re','r','र'],['ڑ','ṛe','ṛ','ड़'],['ز','ze','z','ज़']]},
+fam4:{note:'Same body, different dots',it:[['س','sīn','s','स'],['ش','shīn','sh','श'],['ص','su\'ād','s (Arabic words)','स'],['ض','zu\'ād','z (Arabic words)','ज़'],['ط','to\'e','t (Arabic words)','त'],['ع','ʿain','silent / throat','अ'],['غ','ġain','ġ (throaty g)','ग़']]},
+mark:{note:'Small marks add short vowels',it:[['بَ','zabar','ba','ब'],['بِ','zer','bi','बि'],['بُ','pesh','bu','बु'],['تَ','zabar','ta','त'],['تِ','zer','ti','ति'],['تُ','pesh','tu','तु']]},
+long:{note:'Letters add long vowels',it:[['با','alif','bā','बा'],['بی','ye','bī','बी'],['بو','vāo','bū','बू'],['تا','alif','tā','ता'],['تی','ye','tī','ती'],['نو','vāo','nau','नौ']]},
+join:{note:'Most letters join the next one. ا د ر ز و never do.',it:[['اب','ا + ب','ab (now)','अब'],['دل','د + ل','dil (heart)','दिल'],['رب','ر + ب','rab (God)','रब'],['بت','ب + ت','but (idol)','बुत'],['تب','ت + ب','tab (then)','तब'],['سب','س + ب','sab (all)','सब']]}};
+const URW={
+hi:{n:'Hello and thank you',it:[['سلام','salām','hello','ನಮಸ್ಕಾರ','सलाम'],['شکریہ','shukriyā','thank you','ಧನ್ಯವಾದ','शुक्रिया'],['ہاں','hā̃','yes','ಹೌದು','हाँ'],['نہیں','nahī̃','no','ಇಲ್ಲ','नहीं'],['جی','jī','yes (polite)','ಹೌದು (ಗೌರವದಿಂದ)','जी']]},
+me:{n:'Me and you',it:[['میں','maĩ','I','ನಾನು','मैं'],['تم','tum','you','ನೀನು','तुम'],['آپ','āp','you (polite)','ನೀವು','आप'],['وہ','voh','he / she','ಅವನು / ಅವಳು','वो'],['ہم','ham','we','ನಾವು','हम']]},
+ph:{n:'First phrases',ph:1,it:[['آپ کیسے ہیں؟','āp kaise haĩ?','How are you?','ಹೇಗಿದ್ದೀರಾ?','आप कैसे हैं'],['میں ٹھیک ہوں','maĩ ṭhīk hū̃','I am fine','ನಾನು ಚೆನ್ನಾಗಿದ್ದೀನಿ','मैं ठीक हूँ'],['آپ کا نام کیا ہے؟','āp kā nām kyā hai?','What is your name?','ನಿಮ್ಮ ಹೆಸರೇನು?','आप का नाम क्या है'],['میرا نام علی ہے','merā nām Alī hai','My name is Ali','ನನ್ನ ಹೆಸರು ಅಲಿ','मेरा नाम अली है'],['خدا حافظ','xudā hāfiz','Goodbye','ಹೋಗಿ ಬನ್ನಿ','ख़ुदा हाफ़िज़']]}};
+const URL0=[{id:'u0',sec:'Start here: how Urdu works',only:'ur',name:'Right to left',k:'u0',g:'rtl'},
+{id:'u1',only:'ur',name:'ب پ ت ٹ ث',k:'u0',g:'let',src:'fam1'},{id:'u2',only:'ur',name:'ج چ ح خ',k:'u0',g:'let',src:'fam2'},{id:'u3',only:'ur',name:'د ڈ ذ ر ڑ ز',k:'u0',g:'let',src:'fam3'},{id:'u4',only:'ur',name:'س ش ص ض ط ع غ',k:'u0',g:'let',src:'fam4'},
+{id:'u5',only:'ur',name:'Short vowels: zabar zer pesh',k:'u0',g:'let',src:'mark'},{id:'u6',only:'ur',name:'Long vowels: ا ی و',k:'u0',g:'let',src:'long'},{id:'u7',only:'ur',name:'How letters join',k:'u0',g:'let',src:'join'},
+{id:'u8',sec:'Start here: first words',only:'ur',name:'Hello and thank you',k:'u0',g:'word',src:'hi'},{id:'u9',only:'ur',name:'Me and you',k:'u0',g:'word',src:'me'},{id:'u10',only:'ur',name:'First phrases',k:'u0',g:'word',src:'ph'}];
+LV.unshift(...URL0);
+function u0Level(L){const Q=[],UR=t=>`<span class="ur">${t}</span>`;
+  if(L.g==='rtl'){Q.push({k:'rule',big:'←',kn:'ಬಲದಿಂದ ಎಡಕ್ಕೆ',en:'Urdu is read right to left'},{k:'rule',big:UR('آپ'),kn:'आ + प',en:'āp = you (polite). آ comes first, on the right.'},{k:'rule',big:UR('اب'),kn:'अ + ब',en:'ab = now. Start on the right.'});
+    Q.push({k:'ch',lab:`Which letter is read first in ${UR('آپ')}?`,pr:`<div class="big3" style="text-align:center;font-size:66px;line-height:1.6">${UR('آپ')}</div>`,oc:'ur',opts:[UR('آ'),UR('پ')],ans:UR('آ'),fb:`${UR('آپ')} = ${UR('آ')} + ${UR('پ')} · āp`},{k:'ch',lab:'Urdu is written…',pr:'',opts:['right to left','left to right'],ans:'right to left',fb:'Right to left, like Arabic and Persian.'},{k:'ch',lab:`Which letter is read first in ${UR('اب')}?`,pr:`<div class="big3" style="text-align:center;font-size:66px;line-height:1.6">${UR('اب')}</div>`,oc:'ur',opts:[UR('ا'),UR('ب')],ans:UR('ا'),fb:`${UR('اب')} = ${UR('ا')} + ${UR('ب')} · ab`})}
+  if(L.g==='let'){const d=URS[L.src],it=d.it,snd=x=>x[2];
+    Q.push({k:'rule',big:UR(it.map(x=>x[0]).join(' ')),kn:'',en:d.note});
+    it.forEach(x=>Q.push({k:'gx',e:'',sa:UR(x[0]),mean:`<b>${x[2]}</b>`,sub:`${x[1]} · <span class="hi">${x[3]}</span>`,say:x[3]}));
+    it.forEach(x=>{const o=[snd(x)];for(const y of shuf(it))if(o.length<4&&!o.includes(snd(y)))o.push(snd(y));Q.push({k:'ch',lab:'What sound?',pr:`<div class="big3" style="text-align:center;font-size:66px;line-height:1.6">${UR(x[0])}</div>`,opts:o,ans:snd(x),fb:`${UR(x[0])} = ${x[2]} · <span class="hi">${x[3]}</span>`,say:x[3]})});
+    shuf(it.filter(x=>it.filter(y=>y[2]===x[2]).length===1)).slice(0,3).forEach(x=>{const o=[x[0]];for(const y of shuf(it))if(o.length<4&&!o.includes(y[0]))o.push(y[0]);Q.push({k:'ch',lab:`Which one says “${x[2]}”?`,pr:'',oc:'ur',opts:o.map(UR),ans:UR(x[0]),fb:`${UR(x[0])} = ${x[2]}`})});
+    const uq=it.filter((x,i)=>it.findIndex(y=>y[2]===x[2])===i);if(uq.length>=3)Q.push({k:'pairs',cls:'ur',xs:shuf(uq).slice(0,4).map(x=>({key:x[0],in:l=>l==='sa'?x[0]:l==='mean'?x[2]:''}))})}
+  if(L.g==='word'){const d=URW[L.src],it=d.it,M=x=>S.from==='kn'?`<span class="kn">${x[3]}</span>`:esc(x[2]);
+    it.forEach(x=>Q.push({k:'gx',e:'',sa:UR(x[0]),mean:M(x),sub:x[1],say:x[4]}));
+    it.forEach(x=>{const o=[M(x)];for(const y of shuf(it))if(o.length<4&&!o.includes(M(y)))o.push(M(y));Q.push({k:'ch',lab:'What does it mean?',pr:`<div class="big3" style="text-align:center;font-size:66px;line-height:1.6">${UR(x[0])}</div><div class="ro">${x[1]}</div>`,opts:o,ans:M(x),fb:`${UR(x[0])} = ${M(x)} · ${x[1]}`,say:x[4]})});
+    if(d.ph)it.forEach(x=>{const w=x[0].split(' ');if(w.length>1)Q.push({k:'bd',cls:'ur',lab:`Say “${esc(x[2])}”`,pr:`<p class="ro">${x[1]}</p>`,tokens:w,extra:[],fb:`${UR(x[0])} · ${x[1]}`})});
+    else{shuf(it).slice(0,3).forEach(x=>{const o=[x[0]];for(const y of shuf(it))if(o.length<4&&!o.includes(y[0]))o.push(y[0]);Q.push({k:'ch',lab:`Which word means ${M(x)}?`,pr:'',oc:'ur',opts:o.map(UR),ans:UR(x[0]),fb:`${UR(x[0])} = ${M(x)}`})});
+      Q.push({k:'pairs',cls:'ur',xs:shuf(it).slice(0,4).map(x=>({key:x[0],in:l=>l==='sa'?x[0]:l==='mean'?M(x):''}))})}}
+  run({T:'ur',F:S.from,doneT:'ur',L,Q,pool:[],restart:()=>u0Level(L)})}
 /* ---------- onboarding: choose what to learn and what you already know ---------- */
 const GLY={fa:'ف',ta:'அ',ml:'അ',kn:'ಅ',te:'అ',hi:'अ',mr:'अ',sa:'ॐ',ur:'ا'},BLURB={fa:'Write, words, first sentences',sa:'Shlokas, from the simplest',ta:'Speak and read Tamil',kn:'Read and speak Kannada',ml:'Malayalam letters and words',te:'Telugu letters and words',hi:'Hindi letters and words',mr:'Marathi letters and words',ur:'Urdu letters and words'};
 function onb(step){const el=$('onb');el.style.display='flex';document.body.style.overflow='hidden';
@@ -1244,7 +1280,7 @@ $('course').onclick=()=>onb(1);
 levels();chart();combos();mixed();vstat();recCount();
 if(!S.onb)onb(1);
 /* app updates: check for a new version on every launch and reload once it is ready */
-const APPV=21;
+const APPV=22;
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname)){
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})}).catch(()=>{});
   let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded&&!$('ov').style.display.includes('flex')){reloaded=true;location.reload()}})}}catch(e){}

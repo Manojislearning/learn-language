@@ -8,6 +8,8 @@ Live app: https://manojislearning.github.io/learn-language/
 
 ## What's inside
 
+- **Urdu: Start here**: right to left, letters by shape family (same body, different dots), short vowel marks (zabar, zer, pesh), long vowels, how letters join, then first words (hello, thank you, I, you) and first phrases — before the writing and poetry units.
+
 - **Duolingo-style**: first pick *what you want to learn* and *which language you know*; lessons sit on one path, grouped into units, each short lesson with new-word cards, quick questions, tap-the-pairs and building lines. Change course any time from the language button in the header.
 - **Sanskrit in stages (ಹಂತ 0–7)**: letters → first sentences → to / of → by / from / in → verbs → word families → plural, feminine and sandhi → reading alone. Each stage uses only what came before (`PLAN` in `index.html`), ends with a test that includes never-seen words and lines, and then opens a shloka readable with that grammar (Gurur Brahma, Udyamena, Sarve bhavantu, Vidya dadati, Gita 2.47). Passing a stage's test unlocks the next one; a locked level can still be opened. Meanings in Kannada.
 
