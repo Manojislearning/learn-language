@@ -1,6 +1,6 @@
 # Akshara — learn Indian scripts
 
-A Duolingo-style app for learning and comparing the letters of eight languages:
+A Duolingo-style app for learning and comparing the letters of eight languages, plus a Persian course:
 **Tamil, Malayalam, Kannada, Telugu, Hindi, Marathi, Sanskrit and Urdu**.
 Hindi, Marathi and Sanskrit share the Devanagari script; Urdu uses the Perso-Arabic script (right to left).
 
@@ -16,6 +16,7 @@ Live app: https://manojislearning.github.io/learn-language/
 - **Sanskrit word families**: कदा / यदा / तदा (time), कुत्र (place), कथम् (manner), कुतः (from where), कः (who), then fill-in sentences with यथा … तथा pairs.
 - **Daily review** (ಇವತ್ತಿನ ಪುನರಾವರ್ತನೆ): Sanskrit forms, words and sentences you have answered come back after 1, 3, 7, 14, 30 and 60 days; a mistake starts that card again.
 
+- **Persian, and writing Urdu** (through English, with the Kannada meaning beside it): letters in small groups with their four shapes, finger tracing, joining letters into words, then words and first sentences. Data is in `AL`, `AG`, `AW`, `AS`. Urdu also has a unit that teaches every word of one Ghalib sher, then opens the sher (`SHER`).
 - **Levels**: pick a script you know and one you're learning. Levels go from vowels → consonant groups (k, c, ṭ, t, p, y r l v, ś ṣ s h) → vowel signs → 20 picture words per language (4 levels). Each word is shown with a picture, then taught one letter at a time, with a "See in chart" button for every letter.
 - **Kindergarten**: numbers 1–10, colours, body parts, fruits and family (the usual LKG/UKG themes), in every language, with pictures and letter-by-letter teaching.
 - **Kannada → Tamil bridge** (when learning Tamil): sound rules (ಹ→ப, ಬ→வ, -e→-ai, dropping -u), same-root words, Kannada-letter → Tamil-letter, and everyday spoken sentences side by side.
